@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/core/async",
+  "V1GreenSummer/moontensorboard" @tb,
+  "moonbitlang/core/env",
+  "walkzzz/torch/nn",
+  "walkzzz/torch/tensor",
+  "walkzzz/torch/ops",
+  "walkzzz/torch/optim",
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async" ],
+)
