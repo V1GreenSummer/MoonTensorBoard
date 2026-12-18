@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/internal/textdata"
+
+// Values
+pub fn glyph(Char) -> Bytes
+
+pub fn printable(Char) -> Bool
+
+pub fn unicode_alnum(Char) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

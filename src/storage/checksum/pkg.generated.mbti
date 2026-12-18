@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/storage/checksum"
+
+// Values
+pub fn crc(BytesView, FixedArray[UInt32], initial? : UInt32) -> UInt32
+
+pub fn crc_table(UInt32) -> FixedArray[UInt32]
+
+pub fn update(UInt32, BytesView) -> UInt32
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

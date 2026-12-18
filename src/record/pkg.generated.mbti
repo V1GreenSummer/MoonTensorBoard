@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/record"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/protobuf",
+}
+
+// Values
+pub fn append_record(@buffer.Buffer, Bytes) -> Unit
+
+pub fn clean_tag(String, compat? : Bool) -> String
+
+pub fn crc32c(BytesView) -> UInt32
+
+pub fn crc_finalize(UInt32) -> UInt32
+
+pub fn crc_update(UInt32, BytesView) -> UInt32
+
+pub fn cursor(BytesView) -> Cursor
+
+pub fn float_tensor(Array[Double], packed? : Bool, Array[Int32]) -> Proto raise LogError
+
+pub fn frame(Bytes) -> Bytes
+
+pub fn make_valid_tf_name(String) -> String
+
+pub fn masked_crc(BytesView) -> UInt32
+
+pub fn masked_crc32c(BytesView) -> UInt32
+
+pub fn msg() -> Proto
+
+pub fn plugin(Proto, String, Bytes) -> Unit
+
+pub fn proto_bytes(&@protobuf.Write, String) -> Bytes raise LogError
+
+pub fn read32(BytesView, Int32) -> UInt32
+
+pub fn read64(BytesView, Int32) -> UInt64
+
+pub fn record_length(Bytes) -> Bytes
+
+pub fn tensor_header(Int32, Array[Int32], Int32) -> Proto raise LogError
+
+pub fn u32(Int64) -> UInt32
+
+pub fn value(String, allow_empty? : Bool) -> Proto raise LogError
+
+// Errors
+pub(all) suberror LogError {
+  Invalid(String)
+  Corrupt(String)
+  Closed
+  Busy
+}
+
+pub(all) suberror RemoteError {
+  StagedWriteFailed(String, Error)
+}
+
+// Types and methods
+pub struct Cursor {
+  data : BytesView
+  mut pos : Int32
+}
+pub fn Cursor::next(Self) -> Field? raise LogError
+pub fn Cursor::take(Self, Int32) -> BytesView raise LogError
+pub fn Cursor::varint(Self) -> UInt64 raise LogError
+
+pub(all) struct Field {
+  id : Int32
+  wire : Int32
+  n : UInt64
+  data : BytesView
+}
+pub fn Field::float(Self) -> Double
+
+pub struct Proto {
+  buf : @buffer.Buffer
+}
+pub fn Proto::blob(Self, Int32, Bytes) -> Unit
+pub fn Proto::bytes(Self) -> Bytes
+pub fn Proto::f32(Self, Int32, Double) -> Unit
+pub fn Proto::f64(Self, Int32, Double) -> Unit
+pub fn Proto::key(Self, Int32, Int32) -> Unit
+pub fn Proto::num(Self, Int32, Int64) -> Unit
+pub fn Proto::str(Self, Int32, String) -> Unit
+pub fn Proto::sub(Self, Int32, Self) -> Unit
+
+// Type aliases
+
+// Traits
