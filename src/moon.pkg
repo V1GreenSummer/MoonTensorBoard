@@ -1,0 +1,14 @@
+import {
+  "V1GreenSummer/moontensorboard/embedding",
+  "V1GreenSummer/moontensorboard/event" @events,
+  "V1GreenSummer/moontensorboard/graph",
+  "V1GreenSummer/moontensorboard/media",
+  "V1GreenSummer/moontensorboard/graph/mtorch",
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/graph/onnx",
+  "V1GreenSummer/moontensorboard/graph/openvino",
+  "V1GreenSummer/moontensorboard/plugins",
+  "V1GreenSummer/moontensorboard/record",
+  "V1GreenSummer/moontensorboard/summary",
+  "V1GreenSummer/moontensorboard/writer",
+}

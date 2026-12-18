@@ -1,0 +1,205 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/writer"
+
+import {
+  "V1GreenSummer/moontensorboard/embedding",
+  "V1GreenSummer/moontensorboard/event",
+  "V1GreenSummer/moontensorboard/graph",
+  "V1GreenSummer/moontensorboard/graph/mtorch",
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/plugins",
+  "V1GreenSummer/moontensorboard/proto",
+  "V1GreenSummer/moontensorboard/record",
+  "V1GreenSummer/moontensorboard/summary",
+  "moonbitlang/core/async",
+  "moonbitlang/core/json",
+  "moonbitlang/protobuf",
+  "walkzzz/torch/nn",
+  "walkzzz/torch/tensor",
+}
+
+// Values
+pub async fn directory_check(String) -> Unit
+
+pub async fn open_file(String, overwrite? : Bool) -> ObjectWriter
+
+pub async fn with_byte_writer(String, async (AsyncByteWriter) -> Unit, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double) -> Unit
+
+pub async fn with_event_file_writer(String, async (EventFileWriter) -> Unit, max_queue_size? : Int32, flush_secs? : Double, filename_suffix? : String) -> Unit
+
+pub async fn with_global_writer(async (GlobalSummaryWriter) -> Unit, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, coalesce_process? : Bool, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+pub async fn with_object_writer(String, overwrite? : Bool, async (ObjectWriter) -> Unit) -> Unit
+
+pub async fn with_open(async (SummaryWriter) -> Unit, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+pub async fn with_record_writer(String, overwrite? : Bool, async (RecordWriter) -> Unit) -> Unit
+
+pub async fn with_writer(String, async (SummaryWriter) -> Unit, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct AsyncByteWriter {
+  // private fields
+}
+pub async fn AsyncByteWriter::close(Self) -> Unit nocancel
+pub async fn AsyncByteWriter::flush(Self) -> Unit
+pub async fn AsyncByteWriter::write(Self, Bytes) -> Unit
+
+pub struct EventFileWriter {
+  mut path : String
+  // private fields
+}
+pub async fn EventFileWriter::add_event(Self, @event.Event) -> Unit
+pub async fn EventFileWriter::add_event_proto(Self, @proto.Event) -> Unit
+pub async fn EventFileWriter::add_serialized_event(Self, Bytes) -> Unit
+pub async fn EventFileWriter::close(Self) -> Unit nocancel
+pub async fn EventFileWriter::create(@async.TaskGroup, String, max_queue_size? : Int32, flush_secs? : Double, filename_suffix? : String) -> Self
+pub async fn EventFileWriter::flush(Self) -> Unit
+pub fn EventFileWriter::get_logdir(Self) -> String
+pub fn EventFileWriter::is_open(Self) -> Bool
+pub async fn EventFileWriter::reopen(Self) -> Unit
+
+pub struct EventWriter {
+  path : String
+  // private fields
+}
+pub async fn EventWriter::add_event(Self, Bytes) -> Unit
+pub fn EventWriter::close(Self) -> Unit
+pub async fn EventWriter::create(String, filename_suffix? : String, write_to_disk? : Bool, purge_step? : Int64) -> Self
+pub async fn EventWriter::flush(Self) -> Unit
+
+pub struct EventsWriter {
+  path : String
+  // private fields
+}
+pub async fn EventsWriter::close(Self) -> Bool nocancel
+pub async fn EventsWriter::create(String, filename_suffix? : String) -> Self
+pub async fn EventsWriter::flush(Self) -> Bool
+pub async fn EventsWriter::write_event(Self, @event.Event) -> Unit
+pub async fn EventsWriter::write_event_proto(Self, @proto.Event) -> Unit
+pub async fn EventsWriter::write_serialized_event(Self, Bytes) -> Unit
+
+pub struct GlobalSummaryWriter {
+  file_writer : SummaryWriter
+  // private fields
+}
+pub async fn[T : @numeric.NumericSource] GlobalSummaryWriter::add_array_image(Self, String, T, input_warn? : (String) -> Unit, dataformats? : String, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] GlobalSummaryWriter::add_array_scalar(Self, String, T, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn GlobalSummaryWriter::add_image(Self, String, Bytes, width~ : Int32, height~ : Int32, channels? : Int32, dataformats? : String, walltime? : Double) -> Unit
+pub async fn GlobalSummaryWriter::add_scalar(Self, String, Double, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn GlobalSummaryWriter::add_text(Self, String, String, walltime? : Double) -> Unit
+pub async fn GlobalSummaryWriter::close(Self) -> Unit
+pub async fn GlobalSummaryWriter::create(String, coalesce_process? : Bool, write_to_disk? : Bool, filename_suffix? : String, purge_step? : Int64) -> Self
+pub async fn GlobalSummaryWriter::get_default() -> Self
+pub async fn GlobalSummaryWriter::get_summary_writer(String) -> Self
+pub async fn GlobalSummaryWriter::open(log_dir? : String, comment? : String, coalesce_process? : Bool, write_to_disk? : Bool, filename_suffix? : String, purge_step? : Int64) -> Self
+pub async fn GlobalSummaryWriter::shared(String) -> Self
+pub async fn GlobalSummaryWriter::start(@async.TaskGroup, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Double, coalesce_process? : Bool, write_to_disk? : Bool, filename_suffix? : String, purge_step? : Int64) -> Self
+
+pub struct ObjectWriter {
+  // private fields
+}
+pub fn ObjectWriter::bucket_and_path(Self) -> (String, String)
+pub async fn ObjectWriter::close(Self) -> Unit nocancel
+pub async fn ObjectWriter::create(String) -> Self
+pub async fn ObjectWriter::flush(Self) -> Unit
+pub async fn ObjectWriter::write(Self, Bytes) -> Unit
+
+pub struct RecordWriter {
+  // private fields
+}
+pub async fn RecordWriter::close(Self) -> Unit nocancel
+pub async fn RecordWriter::create(String, overwrite? : Bool) -> Self
+pub async fn RecordWriter::flush(Self) -> Unit
+pub async fn RecordWriter::write(Self, Bytes) -> Unit
+
+#alias(FileWriter)
+pub struct SummaryWriter {
+  logdir : String
+  mut path : String
+  // private fields
+}
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_audio(Self, String, T, sample_rate? : Int32, input_warn? : (String) -> Unit, warn? : (String) -> Unit, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_embedding(Self, String, T, labels? : Array[String], metadata_header? : Array[String], metadata? : Array[Array[String]], metadata_values? : @embedding.ProjectorMetadata, label_img? : @numeric.NumericArray, input_warn? : (String) -> Unit, notice? : (String) -> Unit, step? : Int64, coordinate? : @event.ScalarCoordinate) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_histogram(Self, String, T, bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_hparams(Self, Map[String, @plugins.HParam], Map[String, T], name? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_image(Self, String, T, input_warn? : (String) -> Unit, dataformats? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource, U : @numeric.NumericSource] SummaryWriter::add_array_image_with_boxes(Self, String, T, U, labels? : Array[String], rescale? : Double, warn? : (String) -> Unit, input_warn? : (String) -> Unit, dataformats? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_images(Self, String, Array[T], dataformats? : String, input_warn? : (String) -> Unit, notice? : (String) -> Unit, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_mesh(Self, String, T, faces? : @numeric.NumericArray, colors? : @numeric.NumericArray, input_warn? : (String) -> Unit, config? : @json.Json, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource, U : @numeric.NumericSource] SummaryWriter::add_array_pr_curve(Self, String, T, U, thresholds? : Int32, weights? : @numeric.NumericArray, input_warn? : (String) -> Unit, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_pr_curve_raw(Self, String, T, thresholds? : Int32, weights? : &@numeric.NumericSource, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_scalar(Self, String, T, display_name? : String, summary_description? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_scalars(Self, Map[String, T], main_tag? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_array_video(Self, String, T, input_warn? : (String) -> Unit, dataformats? : String, frame_rate? : Double, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_audio(Self, String, Array[Double], sample_rate? : Int32, input_warn? : (String) -> Unit, warn? : (String) -> Unit, channels? : Int32, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_custom_scalars(Self, Map[String, Map[String, @plugins.Chart]], walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_custom_scalars_marginchart(Self, Array[String], category? : String, title? : String) -> Unit
+pub async fn SummaryWriter::add_custom_scalars_multilinechart(Self, Array[String], category? : String, title? : String) -> Unit
+pub async fn SummaryWriter::add_embedding(Self, String, Array[Array[Double]], labels? : Array[String], metadata_header? : Array[String], metadata? : Array[Array[String]], metadata_values? : @embedding.ProjectorMetadata, sprite? : @numeric.Sprite, input_warn? : (String) -> Unit, notice? : (String) -> Unit, step? : Int64, coordinate? : @event.ScalarCoordinate) -> Unit
+pub async fn SummaryWriter::add_encoded_image(Self, String, Bytes, width~ : Int32, height~ : Int32, channels~ : Int32, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_event(Self, Bytes, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_event_proto(Self, @proto.Event, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @summary.FigureSource] SummaryWriter::add_figure(Self, String, T, close? : Bool, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_figures(Self, String, Array[@summary.Figure], close? : Bool, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_graph(Self, Bytes, run_metadata? : Bytes, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_graph_nodes(Self, Array[@graph.GraphNode], step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_graph_proto(Self, @proto.GraphDef, run_metadata? : &@protobuf.Write, step? : Int64, walltime? : Double) -> Unit
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_grouped_scalars(Self, String, Map[String, T], step? : @event.ScalarCoordinate, walltime? : @event.ScalarCoordinate, input_warn? : (String) -> Unit) -> Unit
+pub async fn SummaryWriter::add_histogram(Self, String, Array[Double], bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_histogram_raw(Self, String, @numeric.Histogram, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_hparams(Self, Map[String, @plugins.HParam], Map[String, Double], name? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn SummaryWriter::add_image(Self, String, Bytes, width~ : Int32, height~ : Int32, channels? : Int32, dataformats? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_image_tensor(Self, String, Bytes, shape~ : Array[Int32], dataformats? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_image_with_boxes(Self, String, Bytes, Array[@numeric.Box], width~ : Int32, height~ : Int32, dataformats? : String, thickness? : Int32, labels? : Array[String], rescale? : Double, warn? : (String) -> Unit, text_color? : Bytes, color? : Bytes, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_images(Self, String, Array[Bytes], width~ : Int32, height~ : Int32, channels? : Int32, columns? : Int32, dataformats? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_line_plot(Self, String, Array[Double], width? : Int32, height? : Int32, title? : String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_mesh(Self, String, Array[Double], batch_size? : Int32, faces? : Array[Int32], colors? : Bytes, input_warn? : (String) -> Unit, config? : @json.Json, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_mesh_components(Self, String, vertices? : @numeric.NumericArray, faces? : @numeric.NumericArray, colors? : @numeric.NumericArray, input_warn? : (String) -> Unit, config? : @json.Json, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_model(Self, (@mtorch.Trace) -> Array[@mtorch.TraceValue] raise, tuple_output? : Bool, step? : Int64, walltime? : Double) -> Array[@numeric.NumericArray]
+pub async fn SummaryWriter::add_mtorch_attention(Self, @nn.MultiheadAttention, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_fused_self_attention(Self, @tensor.Tensor, heads~ : Int32, in_proj_weight~ : @tensor.Tensor, in_proj_bias~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, out_proj_bias~ : @tensor.Tensor, attn_mask? : @tensor.Tensor, key_padding_mask? : @tensor.Tensor, need_weights? : Bool, average_attn_weights? : Bool, step? : Int64, walltime? : Double) -> (@tensor.Tensor, @tensor.Tensor?)
+pub async fn[T : @mtorch.MTorchContainer] SummaryWriter::add_mtorch_graph(Self, T, @tensor.Tensor, submodules? : Array[@nn.Sequential], transformers? : Array[@nn.TransformerBlock], module_lists? : Array[@nn.ModuleList], eval_dropout? : Bool, padding_idx? : Int32, max_norm? : Double, norm_type? : Double, scale_grad_by_freq? : Bool, sparse_grad? : (@mtorch.MTorchSparseGradient) -> Unit, flattens? : Array[(@nn.Flatten, Int32)], norms? : Array[@mtorch.MTorchNorm], batch_norms? : Array[@mtorch.MTorchBatchNorm], step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_gru_cell(Self, @nn.GRUCell, @tensor.Tensor, state? : @tensor.Tensor, step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_lstm_cell(Self, @nn.LSTMCell, @tensor.Tensor, state? : (@tensor.Tensor, @tensor.Tensor), step? : Int64, walltime? : Double) -> (@tensor.Tensor, @tensor.Tensor)
+pub async fn SummaryWriter::add_mtorch_module(Self, &@nn.Module, @tensor.Tensor, eval_dropout? : Bool, padding_idx? : Int32, max_norm? : Double, norm_type? : Double, scale_grad_by_freq? : Bool, sparse_grad? : (@mtorch.MTorchSparseGradient) -> Unit, flattens? : Array[(@nn.Flatten, Int32)], norms? : Array[@mtorch.MTorchNorm], batch_norms? : Array[@mtorch.MTorchBatchNorm], step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_packed_attention(Self, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, heads~ : Int32, in_proj_weight~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, in_proj_bias? : @tensor.Tensor, out_proj_bias? : @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_separate_attention(Self, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, heads~ : Int32, q_proj_weight~ : @tensor.Tensor, k_proj_weight~ : @tensor.Tensor, v_proj_weight~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, in_proj_bias? : @tensor.Tensor, out_proj_bias? : @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn SummaryWriter::add_mtorch_transformer(Self, @nn.TransformerBlock, @tensor.Tensor, step? : Int64, walltime? : Double) -> @tensor.Tensor
+pub async fn[T : @numeric.NumericSource] SummaryWriter::add_numeric_tensor(Self, String, T, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_onnx_graph(Self, String, step? : Int64, walltime? : Double, max_external_bytes? : Int64) -> Unit
+pub async fn SummaryWriter::add_openvino_bytes(Self, Bytes, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_openvino_graph(Self, String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_openvino_xml(Self, String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_pr_curve(Self, String, Array[Bool], Array[Double], thresholds? : Int32, weights? : Array[Double], input_warn? : (String) -> Unit, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_pr_curve_raw(Self, String, Array[Array[Double]], thresholds? : Int32, weights? : &@numeric.NumericSource, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_pr_curve_raw_components(Self, String, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, thresholds? : Int32, weights? : &@numeric.NumericSource, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_scalar(Self, String, Double, display_name? : String, summary_description? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn SummaryWriter::add_scalars(Self, Map[String, Double], main_tag? : String, step? : Int64, walltime? : Double, input_warn? : (String) -> Unit) -> Unit
+pub async fn SummaryWriter::add_summary(Self, Bytes, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_summary_proto(Self, @proto.Summary, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_tensor(Self, String, Array[Double], shape~ : Array[Int32], step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_text(Self, String, String, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_video(Self, String, Array[Bytes], width~ : Int32, height~ : Int32, fps? : Int32, frame_rate? : Double, source_channels? : Int32, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_video_tensor(Self, String, Bytes, shape~ : Array[Int32], dataformats? : String, frame_rate? : Double, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::add_videos(Self, String, Array[Array[Bytes]], width~ : Int32, height~ : Int32, channels? : Int32, dataformats? : String, fps? : Int32, frame_rate? : Double, step? : Int64, walltime? : Double) -> Unit
+pub async fn SummaryWriter::close(Self) -> Unit nocancel
+pub fn SummaryWriter::commit_scalars_export(Self, Int64) -> Unit raise @record.LogError
+pub async fn SummaryWriter::create(String, filename_suffix? : String, write_to_disk? : Bool, purge_step? : Int64) -> Self
+pub async fn SummaryWriter::export_scalars_to_json(Self, String) -> Unit
+pub async fn SummaryWriter::flush(Self) -> Unit
+pub fn SummaryWriter::get_logdir(Self) -> String
+pub async fn SummaryWriter::open(log_dir? : String, comment? : String, filename_suffix? : String, write_to_disk? : Bool, purge_step? : Int64) -> Self
+pub fn SummaryWriter::prepare_scalars_export(Self) -> (Int64, String) raise @record.LogError
+pub async fn SummaryWriter::reopen(Self) -> Unit
+pub async fn SummaryWriter::start(@async.TaskGroup, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Double, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Self
+pub fn SummaryWriter::take_scalars_json(Self) -> @json.Json raise @record.LogError
+pub fn SummaryWriter::take_scalars_text(Self) -> String raise @record.LogError
+pub fn SummaryWriter::use_metadata(Self, step? : Int64, walltime? : Double) -> Self raise @record.LogError
+pub async fn SummaryWriter::with_metadata(Self, step? : Int64, walltime? : Double, restore_on_error? : Bool, async (Self) -> Unit) -> Unit
+
+// Type aliases
+
+// Traits

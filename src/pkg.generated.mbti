@@ -1,0 +1,196 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard"
+
+import {
+  "V1GreenSummer/moontensorboard/embedding",
+  "V1GreenSummer/moontensorboard/event",
+  "V1GreenSummer/moontensorboard/graph",
+  "V1GreenSummer/moontensorboard/graph/mtorch",
+  "V1GreenSummer/moontensorboard/media",
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/plugins",
+  "V1GreenSummer/moontensorboard/record",
+  "V1GreenSummer/moontensorboard/summary",
+  "V1GreenSummer/moontensorboard/writer",
+  "moonbitlang/protobuf",
+}
+
+// Values
+pub let __version__ : String
+
+pub fn check_nan(@numeric.NumericArray, warn? : (String) -> Unit) -> @numeric.NumericArray raise @record.LogError
+
+pub fn[T : @numeric.NumericSource, U : @numeric.NumericSource] compute_curve(T, U, num_thresholds? : Int32, weights? : @numeric.NumericArray) -> @numeric.NumericArray raise @record.LogError
+
+pub fn convert_to_hwc(@numeric.NumericArray, String) -> @numeric.NumericArray raise @record.LogError
+
+pub fn convert_to_ntchw(@numeric.NumericArray, String) -> @numeric.NumericArray raise @record.LogError
+
+pub fn crc32c(BytesView) -> UInt32
+
+pub fn crc_finalize(UInt32) -> UInt32
+
+pub fn crc_update(UInt32, BytesView) -> UInt32
+
+pub fn decode_event(Bytes) -> @event.Event raise @record.LogError
+
+pub fn decode_npy(Bytes, long_double? : @numeric.LongDoubleFormat) -> @numeric.NumericArray raise @record.LogError
+
+pub async fn directory_check(String) -> Unit
+
+pub fn draw_boxes(@numeric.NumericArray, @numeric.NumericArray, labels? : Array[String]) -> @numeric.NumericArray raise @record.LogError
+
+pub fn encode_png(Bytes, width~ : Int32, height~ : Int32, channels~ : Int32) -> Bytes raise @record.LogError
+
+pub fn[T : @summary.FigureCanvas] figure_to_image(T, close? : Bool) -> @numeric.NumericArray raise
+
+pub fn figures_to_images(Array[@summary.Figure], close? : Bool) -> @numeric.NumericArray raise
+
+pub fn frame(Bytes) -> Bytes
+
+pub fn histogram(Array[Double], bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32, compat? : Bool) -> @numeric.Histogram raise @record.LogError
+
+pub async fn load_onnx_graph(String, tensorboardx? : Bool, max_external_bytes? : Int64) -> Bytes
+
+pub async fn load_openvino_graph(String, tensorboardx? : Bool) -> Bytes
+
+pub fn make_grid(@numeric.NumericArray, ncols? : Int32) -> @numeric.NumericArray raise @record.LogError
+
+pub fn make_histogram(Array[Double], bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32, compat? : Bool) -> @numeric.Histogram raise @record.LogError
+
+pub fn make_image(@numeric.NumericArray, rescale? : Double, rois? : @numeric.NumericArray, labels? : Array[String]) -> @media.SummaryImage raise @record.LogError
+
+pub fn[T : @numeric.NumericSource] make_np(T, warn? : (String) -> Unit) -> @numeric.NumericArray raise @record.LogError
+
+pub fn make_valid_tf_name(String) -> String
+
+pub fn make_video(@numeric.NumericArray, fps? : Double) -> @media.SummaryImage raise @record.LogError
+
+pub fn masked_crc32c(BytesView) -> UInt32
+
+pub fn onnx_graph(Bytes, tensorboardx? : Bool, format? : String, external_data? : Map[String, Bytes], max_external_bytes? : Int64) -> Bytes raise @record.LogError
+
+pub async fn open_file(String, overwrite? : Bool) -> @writer.ObjectWriter
+
+pub fn openvino_graph(String) -> Array[@graph.GraphNode] raise @record.LogError
+
+pub fn[T : @protobuf.Write] parse_onnx_graph(T) -> Bytes raise @record.LogError
+
+pub fn parse_onnx_graph_bytes(Bytes) -> Bytes raise @record.LogError
+
+pub fn pixels_u8(Array[Double]) -> Bytes raise @record.LogError
+
+pub fn prepare_video(@numeric.NumericArray) -> @numeric.NumericArray raise @record.LogError
+
+pub async fn read_events(String) -> Array[@event.Event]
+
+pub fn reorder_pixels(Bytes, shape~ : Array[Int32], dataformats~ : String, target~ : String) -> Bytes raise @record.LogError
+
+pub fn tensor_pixels(Array[Double]) -> Bytes raise @record.LogError
+
+pub fn u32(Int64) -> UInt32
+
+pub async fn with_byte_writer(String, async (@writer.AsyncByteWriter) -> Unit, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double) -> Unit
+
+pub async fn with_event_file_writer(String, async (@writer.EventFileWriter) -> Unit, max_queue_size? : Int32, flush_secs? : Double, filename_suffix? : String) -> Unit
+
+pub async fn with_global_writer(async (@writer.GlobalSummaryWriter) -> Unit, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, coalesce_process? : Bool, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+pub async fn with_object_writer(String, overwrite? : Bool, async (@writer.ObjectWriter) -> Unit) -> Unit
+
+pub async fn with_open(async (@writer.SummaryWriter) -> Unit, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+pub async fn with_projector(String, async (@embedding.Projector) -> Unit) -> Unit
+
+pub async fn with_record_writer(String, overwrite? : Bool, async (@writer.RecordWriter) -> Unit) -> Unit
+
+pub async fn with_writer(String, async (@writer.SummaryWriter) -> Unit, max_queue? : Int32, flush_secs? : Int32, flush_interval? : Double, filename_suffix? : String, purge_step? : Int64, write_to_disk? : Bool) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @writer {type AsyncByteWriter}
+
+pub using @numeric {type Box}
+
+pub using @plugins {type Chart}
+
+pub using @event {type Event}
+
+pub using @event {type EventData}
+
+pub using @writer {type EventFileWriter}
+
+pub using @event {type EventReader}
+
+pub using @writer {type EventWriter}
+
+pub using @writer {type EventsWriter}
+
+pub using @summary {type Figure}
+
+pub using @writer {type SummaryWriter as FileWriter}
+
+pub using @writer {type GlobalSummaryWriter}
+
+pub using @graph {type GraphNode}
+
+pub using @plugins {type HParam}
+
+pub using @numeric {type Histogram}
+
+pub using @record {type LogError}
+
+pub using @numeric {type LongDoubleFormat}
+
+pub using @mtorch {type MTorchBatchNorm}
+
+pub using @mtorch {type MTorchNorm}
+
+pub using @mtorch {type MTorchSparseGradient}
+
+pub using @numeric {type NumericArray}
+
+pub using @writer {type ObjectWriter}
+
+pub using @event {type Payload}
+
+pub using @embedding {type Projector}
+
+pub using @embedding {type ProjectorMetadata}
+
+pub using @writer {type RecordWriter}
+
+pub using @record {type RemoteError}
+
+pub using @event {type ScalarCoordinate}
+
+pub using @numeric {type Sprite}
+
+pub using @summary {type Summary}
+
+pub using @media {type SummaryImage}
+
+pub using @event {type SummaryValue}
+
+pub using @writer {type SummaryWriter}
+
+pub using @event {type Tensor}
+
+pub using @mtorch {type Trace}
+
+pub using @mtorch {type TraceValue}
+
+pub using @summary {trait FigureCanvas}
+
+pub using @summary {trait FigureSource}
+
+pub using @mtorch {trait MTorchContainer}
+
+pub using @numeric {trait NumericElement}
+
+pub using @numeric {trait NumericSource}
+
+// Traits
