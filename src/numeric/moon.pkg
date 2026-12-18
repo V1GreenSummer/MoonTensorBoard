@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/env",
+  "moonbitlang/core/math",
+  "walkzzz/torch/tensor" @mt,
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/string",
+  "matrixlt/tensor",
+  "moonbitlang/core/encoding/utf8",
+}

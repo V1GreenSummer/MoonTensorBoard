@@ -1,0 +1,152 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/numeric"
+
+import {
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn box_coordinates(NumericArray, compat? : Bool) -> (Array[Box], Array[Double]) raise @record.LogError
+
+pub fn check_double_input(Array[Double], (String) -> Unit) -> Unit
+
+pub fn check_image(Int32, Int32, Int32, allow_la? : Bool) -> Unit raise @record.LogError
+
+pub fn check_nan(NumericArray, warn? : (String) -> Unit) -> NumericArray raise @record.LogError
+
+pub fn check_video_frame(Int32, Int32, Int32) -> Unit raise @record.LogError
+
+pub fn convert_to_hwc(NumericArray, String) -> NumericArray raise @record.LogError
+
+pub fn convert_to_ntchw(NumericArray, String) -> NumericArray raise @record.LogError
+
+pub fn decode_npy(Bytes, long_double? : LongDoubleFormat) -> NumericArray raise @record.LogError
+
+pub fn decode_numbers(Int32, Bytes) -> Array[Double] raise @record.LogError
+
+pub fn grid(Array[Bytes], Int32, Int32, Int32, Int32, Int32) -> Bytes raise @record.LogError
+
+pub fn half_float(Int32) -> Double
+
+#alias(make_histogram)
+pub fn histogram(Array[Double], bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32, compat? : Bool) -> Histogram raise @record.LogError
+
+pub fn image_scale_dtype(Array[NumericArray]) -> Int32
+
+pub fn image_tiles(Bytes, Array[Int32], String) -> (Array[Bytes], Int32, Int32, Int32) raise @record.LogError
+
+pub fn interleave(Bytes, Int32, Int32, Int32, String, allow_la? : Bool, video? : Bool) -> Bytes raise @record.LogError
+
+pub fn make_grid(NumericArray, ncols? : Int32) -> NumericArray raise @record.LogError
+
+pub fn[T : NumericSource] make_np(T, warn? : (String) -> Unit) -> NumericArray raise @record.LogError
+
+pub fn narrow_float(Bytes, LongDoubleFormat) -> UInt64 raise @record.LogError
+
+pub fn pairwise_sum(Int32, Bool, (Int32) -> Double) -> Double
+
+pub fn pixels_u8(Array[Double]) -> Bytes raise @record.LogError
+
+pub fn prepare_video(NumericArray) -> NumericArray raise @record.LogError
+
+pub fn reorder_pixels(Bytes, shape~ : Array[Int32], dataformats~ : String, target~ : String) -> Bytes raise @record.LogError
+
+pub fn scalar_width(Int32) -> Int32 raise @record.LogError
+
+pub fn scaled_sample(Double, Int32, Int32) -> Double
+
+pub fn tensor_pixels(Array[Double]) -> Bytes raise @record.LogError
+
+pub fn trace_numbers(Array[Double], Array[Int32], Bool) -> NumericArray raise @record.LogError
+
+// Errors
+
+// Types and methods
+pub(all) struct Box {
+  left : Int32
+  top : Int32
+  right : Int32
+  bottom : Int32
+}
+
+pub(all) struct Histogram {
+  min : Double
+  max : Double
+  count : Double
+  sum : Double
+  sum_squares : Double
+  limits : Array[Double]
+  counts : Array[Double]
+}
+
+pub(all) enum LongDoubleFormat {
+  X87
+  Binary128
+}
+
+pub struct NumericArray {
+  dtype : Int32
+  shape : Array[Int32]
+  data : Bytes
+}
+pub fn NumericArray::broadcast_values(Self, Array[Int32], Int32) -> Array[Double] raise @record.LogError
+pub fn NumericArray::check_shape(Self) -> Unit raise @record.LogError
+pub fn NumericArray::from_bytes(Int32, Array[Int32], Bytes) -> Self raise @record.LogError
+pub fn NumericArray::from_integers(Array[Int64], shape? : Array[Int32]) -> Self raise @record.LogError
+pub fn NumericArray::from_json_values(@json.Json) -> Self raise @record.LogError
+pub fn NumericArray::from_values(Array[Double], shape? : Array[Int32]) -> Self raise @record.LogError
+pub fn NumericArray::histogram_edges(Self) -> Array[Double] raise @record.LogError
+pub fn NumericArray::layout(Self, String, String) -> Self raise @record.LogError
+pub fn NumericArray::make_histogram(Self, bins? : Int32, edges? : Array[Double], edge_tensor? : Self, estimator? : String, max_bins? : Int32) -> Histogram raise @record.LogError
+pub fn NumericArray::matrix(Self) -> Array[Array[Double]] raise @record.LogError
+pub fn NumericArray::pixels(Self) -> Bytes raise @record.LogError
+pub fn NumericArray::pr_bucket(Self, Int32, Double, Int32) -> Double
+pub fn NumericArray::renorm_rows(Self, Array[Int32], Double, Double) -> Self raise @record.LogError
+pub fn NumericArray::sample_at(Self, Int32) -> Double
+pub fn NumericArray::scalar(Self) -> Double raise @record.LogError
+pub fn NumericArray::scaled_pixels(Self, Int32) -> Bytes raise @record.LogError
+pub fn NumericArray::sprite(Self) -> Sprite raise @record.LogError
+pub fn NumericArray::to_npy(Self) -> Bytes raise @record.LogError
+pub fn NumericArray::to_numeric_array(Self) -> Self raise @record.LogError
+pub fn NumericArray::values(Self) -> Array[Double] raise @record.LogError
+pub fn NumericArray::video_bytes(Self) -> Bytes raise @record.LogError
+pub impl NumericSource for NumericArray
+
+pub(all) struct Sprite {
+  images : Array[Bytes]
+  size : Int32
+  channels : Int32
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait NumericElement {
+  fn numeric_dtype() -> Int32
+  fn append_numeric(Self, @buffer.Buffer) -> Unit
+  fn element_shape(Self) -> Array[Int32]? raise @record.LogError = _
+}
+pub impl NumericElement for Bool
+pub impl NumericElement for Byte
+pub impl NumericElement for Int32
+pub impl NumericElement for Int64
+pub impl NumericElement for UInt64
+pub impl NumericElement for Float
+pub impl NumericElement for Double
+pub impl[T : NumericElement] NumericElement for Array[T]
+
+pub(open) trait NumericSource {
+  fn to_numeric_array(Self) -> NumericArray raise @record.LogError
+}
+pub impl NumericSource for Bool
+pub impl NumericSource for Byte
+pub impl NumericSource for Int32
+pub impl NumericSource for Int64
+pub impl NumericSource for UInt64
+pub impl NumericSource for Float
+pub impl NumericSource for Double
+pub impl NumericSource for @matrixlt/tensor.Tensor
+pub impl[T : NumericElement] NumericSource for Array[T]
+pub impl NumericSource for @walkzzz/torch/tensor.Tensor
