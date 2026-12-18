@@ -1,0 +1,61 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/media"
+
+import {
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/record",
+}
+
+// Values
+pub let audio_clip_warning : String
+
+pub fn audio_needs_clip(Array[Double], Int32) -> Bool
+
+pub fn color_pixel(FixedArray[Byte], Int32, Int32, Int32, Bytes) -> Unit
+
+pub fn draw_box_label(FixedArray[Byte], Int32, Int32, Int32, Double, Double, String, Bytes, Bytes) -> Unit raise @record.LogError
+
+pub fn draw_boxes(@numeric.NumericArray, @numeric.NumericArray, labels? : Array[String]) -> @numeric.NumericArray raise @record.LogError
+
+pub fn draw_label(FixedArray[Byte], Int32, Int32, Int32, Int32, String, Bytes, Bytes) -> Unit
+
+pub fn encode_image_message(Int32, Int32, Int32, Bytes) -> Bytes
+
+pub fn encode_png(Bytes, width~ : Int32, height~ : Int32, channels~ : Int32) -> Bytes raise @record.LogError
+
+pub fn gif_bytes(Array[Bytes], Int32, Int32, Int32, Double, Bool) -> Bytes raise @record.LogError
+
+pub let ieee : FixedArray[UInt32]
+
+pub fn label_origin(Double, Bool) -> Int32
+
+pub fn label_size(String) -> (Int32, Int32)
+
+pub fn make_image(@numeric.NumericArray, rescale? : Double, rois? : @numeric.NumericArray, labels? : Array[String]) -> SummaryImage raise @record.LogError
+
+pub fn make_video(@numeric.NumericArray, fps? : Double) -> SummaryImage raise @record.LogError
+
+pub fn paint_boxes(compat? : Bool, Bytes, Array[@numeric.Box], width~ : Int32, height~ : Int32, dataformats? : String, thickness? : Int32, labels? : Array[String], channels? : Int32, coords? : Array[Double], text_color? : Bytes, color? : Bytes) -> Bytes raise @record.LogError
+
+pub fn pcm16_sample(Double, Bool) -> UInt16 raise @record.LogError
+
+pub fn scaled_png(Bytes, Int32, Int32, Int32, Double) -> Bytes raise @record.LogError
+
+pub fn video_rgb(Bytes, Int32) -> Bytes
+
+pub fn writer_box_labels(Array[String]?, Int32, Bool, (String) -> Unit) -> Array[String]?
+
+// Errors
+
+// Types and methods
+pub struct SummaryImage {
+  width : Int32
+  height : Int32
+  colorspace : Int32
+  encoded_image_string : Bytes
+}
+pub fn SummaryImage::to_bytes(Self) -> Bytes
+
+// Type aliases
+
+// Traits
