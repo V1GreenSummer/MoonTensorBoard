@@ -1,0 +1,40 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/storage"
+
+// Values
+pub async fn prepare_directory(String) -> Unit
+
+pub fn register_writer_factory(String, (String) -> (async (String, String) -> Unit) raise UploadError, directory_check? : async (String) -> Unit) -> Unit raise UploadError
+
+pub async fn run_files(String) -> Array[String]
+
+pub fn unregister_writer_factory(String) -> Unit
+
+pub fn utc_stamp(Int64) -> String raise UploadError
+
+// Errors
+pub(all) suberror UploadError {
+  InvalidTimestamp
+  InvalidDirectory
+  InvalidDestination
+}
+
+// Types and methods
+pub struct Destination {
+  bucket : String
+  prefix : String
+  // private fields
+}
+pub async fn Destination::check_directory(Self, String) -> Unit
+pub fn Destination::for_object(String) -> Self raise UploadError
+pub async fn Destination::for_run(String) -> Self
+pub fn Destination::parse(String) -> Self raise UploadError
+pub async fn Destination::publish(Self, String, events_only? : Bool) -> Unit
+pub async fn Destination::put(Self, String, relative? : String) -> Unit
+
+// Type aliases
+pub type DirectoryCheck = async (String) -> Unit
+
+pub type WriterFactory = (String) -> (async (String, String) -> Unit) raise UploadError
+
+// Traits

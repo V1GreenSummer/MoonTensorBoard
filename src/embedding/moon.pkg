@@ -1,0 +1,22 @@
+import {
+  "moonbitlang/core/env",
+  "V1GreenSummer/moontensorboard/event" @events,
+  "V1GreenSummer/moontensorboard/internal/fmtdata",
+  "moonbitlang/core/async/fs",
+  "V1GreenSummer/moontensorboard/media",
+  "V1GreenSummer/moontensorboard/numeric",
+  "moonbitlang/core/async/os_error",
+  "V1GreenSummer/moontensorboard/record",
+  "V1GreenSummer/moontensorboard/storage",
+  "V1GreenSummer/moontensorboard/internal/textdata",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/aqueue",
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/os_error",
+  ],
+)

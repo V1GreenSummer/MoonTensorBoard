@@ -1,0 +1,53 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/embedding"
+
+import {
+  "V1GreenSummer/moontensorboard/event",
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn matrix_text(@numeric.NumericArray, Bool) -> String raise @record.LogError
+
+pub fn metadata_text(Int32, Array[String]?, Array[String]?, Array[Array[String]]?, Bool) -> String raise @record.LogError
+
+pub fn projector_entry(String, String, String, Bool, (Int32, Int32)?, Bool) -> String
+
+pub fn projector_step(Int64?, @event.ScalarCoordinate?, Int64) -> String raise @record.LogError
+
+pub fn sprite_png(@numeric.Sprite, Int32, Bool) -> Bytes raise @record.LogError
+
+pub async fn with_projector(String, async (Projector) -> Unit) -> Unit
+
+pub async fn write_projector_asset(String, String, Bytes, append? : Bool) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct Projector {
+  path : String
+  // private fields
+}
+pub async fn Projector::append_pbtxt(Self, String, String, step? : Int64, coordinate? : @event.ScalarCoordinate, metadata? : Bool, dimensions? : (Int32, Int32)) -> Unit
+pub async fn Projector::make_mat(Self, @numeric.NumericArray) -> Unit
+pub async fn Projector::make_metadata_tsv(Self, ProjectorMetadata) -> Unit
+pub async fn Projector::make_sprite(Self, @numeric.NumericArray) -> Unit
+pub async fn Projector::make_table_tsv(Self, Array[Array[String]], metadata_header~ : Array[String]) -> Unit
+pub async fn Projector::make_tsv(Self, Array[String]) -> Unit
+pub async fn Projector::maybe_upload_file(Self, String) -> Unit
+pub fn Projector::open(String, remote? : String) -> Self raise
+
+pub struct ProjectorMetadata {
+  // private fields
+}
+pub fn ProjectorMetadata::for_embedding(Array[@json.Json], header? : Array[@json.Json]) -> Self
+pub fn ProjectorMetadata::from_json(Array[@json.Json], header? : Array[@json.Json]) -> Self raise @record.LogError
+pub fn ProjectorMetadata::length(Self) -> Int32
+pub fn ProjectorMetadata::render(Self, Int32, Bool) -> String raise @record.LogError
+pub fn ProjectorMetadata::resolve(Self) -> Self raise @record.LogError
+
+// Type aliases
+
+// Traits
