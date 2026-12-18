@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/internal/decimal"
+
+// Values
+pub fn onnx_decimal(Double, Bool) -> String
+
+pub fn onnx_exact_digits(Double) -> (String, Int32)
+
+pub fn onnx_g(String, Int32, Int32) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

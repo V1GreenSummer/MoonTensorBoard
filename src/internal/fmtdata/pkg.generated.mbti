@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/internal/fmtdata"
+
+// Values
+pub fn onnx_float(Double, python? : Bool, single? : Bool) -> String
+
+pub fn onnx_quote(BytesView, python? : Bool, utf8? : Bool) -> String
+
+pub fn scalar_key(StringBuilder, String) -> Unit
+
+pub fn scalar_number(Double) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

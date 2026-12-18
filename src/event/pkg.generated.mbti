@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/event"
+
+import {
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn decode_event(Bytes) -> Event raise @record.LogError
+
+pub fn decode_value(BytesView) -> SummaryValue raise @record.LogError
+
+pub fn event_header(Int64, Double) -> @record.Proto
+
+pub async fn read_events(String) -> Array[Event]
+
+pub fn replace_header(Bytes, Int64?, Double?) -> Bytes raise @record.LogError
+
+// Errors
+
+// Types and methods
+pub struct Event {
+  what : EventData?
+  wall_time : Double
+  step : Int64
+  file_version : String?
+  graph_def : Bytes?
+  values : Array[SummaryValue]
+  raw : Bytes
+}
+pub fn Event::new(what? : EventData, step? : Int64, walltime? : Double) -> Self raise @record.LogError
+
+pub(all) enum EventData {
+  FileVersion(String)
+  GraphDef(Bytes)
+  Summary(Bytes)
+  LogMessage(level~ : Int32, message~ : String)
+  SessionLog(status~ : Int32, checkpoint_path~ : String, msg~ : String)
+  TaggedRunMetadata(tag~ : String, run_metadata~ : Bytes)
+  MetaGraphDef(Bytes)
+}
+
+pub struct EventReader {
+  // private fields
+}
+pub fn EventReader::close(Self) -> Unit
+pub async fn EventReader::next(Self, tail? : Bool) -> Event?
+pub async fn EventReader::next_record(Self, tail? : Bool) -> Bytes?
+pub async fn EventReader::open(String, max_bytes? : Int32) -> Self
+
+pub(all) enum Payload {
+  Scalar(Double)
+  Distribution(@numeric.Histogram)
+  Image(width~ : Int32, height~ : Int32, channels~ : Int32, encoded~ : Bytes)
+  Audio(rate~ : Double, channels~ : Int32, frames~ : Int64, encoded~ : Bytes)
+  Tensor(Tensor)
+  Metadata
+}
+
+pub(all) enum ScalarCoordinate {
+  Integer(Int64)
+  Floating(Double)
+  Boolean(Bool)
+}
+pub fn ScalarCoordinate::as_json(Self) -> @json.Json
+pub fn ScalarCoordinate::event_step(Self) -> Int64 raise @record.LogError
+pub fn ScalarCoordinate::event_time(Self) -> Double
+pub fn ScalarCoordinate::history_text(Self) -> String
+
+pub struct SummaryValue {
+  tag : String
+  plugin_name : String
+  display_name : String
+  summary_description : String
+  plugin_data : Bytes
+  payload : Payload
+}
+
+pub struct Tensor {
+  dtype : Int32
+  shape : Array[Int64]
+  content : Bytes
+  strings : Array[Bytes]
+  raw : Bytes
+}
+pub fn Tensor::floats(Self) -> Array[Double] raise @record.LogError
+pub fn Tensor::numbers(Self) -> Array[Double] raise @record.LogError
+
+// Type aliases
+
+// Traits
