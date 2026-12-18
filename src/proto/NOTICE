@@ -1,0 +1,21 @@
+Generated MoonBit bindings for the 16 schema files in tensorboardX/proto
+at https://github.com/lanpa/tensorboardX/tree/4787585b119fc86b9fb4f0c7183a1abe88c40f2c
+See the repository LICENSE for the tensorboardX MIT license.
+
+The layout, plugin_text and plugin_pr_curve schemas are
+Copyright 2017 The TensorFlow Authors. All Rights Reserved.
+The api and plugin_hparams schemas are
+Copyright 2019 The TensorFlow Authors. All Rights Reserved.
+These schemas are licensed under Apache License 2.0 (LICENSE-APACHE).
+
+Generated with moonbitlang/protoc-gen-mbt 0.3.0 for moonbitlang/protobuf
+0.2.0, formatted with moon fmt. tools/generate_proto.sh in the development
+tree adjusts ToJson for repeated bytes in AttrValue.ListValue and TensorProto.
+
+ONNX schema metadata
+--------------------
+src/graph/onnx/onnx_schema.mbt is generated from the ONNX
+ModelProto descriptors. The source schema is licensed under Apache 2.0
+(see LICENSE-APACHE). The generator converts descriptors to MoonBit field,
+type and enum lookup tables. The ONNX Python package is not redistributed.
+Source: https://github.com/onnx/onnx/blob/v1.23.2/onnx/onnx.in.proto

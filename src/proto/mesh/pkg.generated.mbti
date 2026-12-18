@@ -1,0 +1,72 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/proto/mesh"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitlang/protobuf",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct MeshPluginData {
+  mut version : Int32
+  mut name : String
+  mut content_type : MeshPluginData_ContentType
+  mut json_config : String
+  mut shape : Array[Int32]
+}
+#alias(new, deprecated)
+pub fn MeshPluginData::MeshPluginData(Int32, String, MeshPluginData_ContentType, String, Array[Int32]) -> Self
+pub fn MeshPluginData::default() -> Self
+#deprecated
+pub fn MeshPluginData::equal(Self, Self) -> Bool
+pub fn MeshPluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MeshPluginData::not_equal(Self, Self) -> Bool
+pub fn MeshPluginData::read(&@protobuf.Reader) -> Self raise
+pub fn MeshPluginData::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn MeshPluginData::size_of(Self) -> UInt32
+pub fn MeshPluginData::to_json(Self) -> @json.Json
+pub fn MeshPluginData::to_repr(Self) -> @debug.Repr
+pub fn MeshPluginData::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for MeshPluginData
+pub impl @json.FromJson for MeshPluginData
+pub impl @json.ToJson for MeshPluginData
+pub impl @protobuf.AsyncRead for MeshPluginData
+pub impl @protobuf.AsyncWrite for MeshPluginData
+pub impl @protobuf.Read for MeshPluginData
+pub impl @protobuf.Sized for MeshPluginData
+pub impl @protobuf.Write for MeshPluginData
+
+#derive(Eq, @debug.Debug)
+pub(all) enum MeshPluginData_ContentType {
+  UNDEFINED
+  VERTEX
+  FACE
+  COLOR
+  Unknown(@protobuf.Enum)
+}
+pub fn MeshPluginData_ContentType::default() -> Self
+#deprecated
+pub fn MeshPluginData_ContentType::equal(Self, Self) -> Bool
+pub fn MeshPluginData_ContentType::from_enum(@protobuf.Enum) -> Self
+pub fn MeshPluginData_ContentType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MeshPluginData_ContentType::not_equal(Self, Self) -> Bool
+pub fn MeshPluginData_ContentType::size_of(Self) -> UInt32
+pub fn MeshPluginData_ContentType::to_enum(Self) -> @protobuf.Enum
+pub fn MeshPluginData_ContentType::to_json(Self) -> @json.Json
+pub fn MeshPluginData_ContentType::to_repr(Self) -> @debug.Repr
+pub impl Default for MeshPluginData_ContentType
+pub impl @json.FromJson for MeshPluginData_ContentType
+pub impl @json.ToJson for MeshPluginData_ContentType
+pub impl @protobuf.Sized for MeshPluginData_ContentType
+
+// Type aliases
+
+// Traits

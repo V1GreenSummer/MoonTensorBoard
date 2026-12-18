@@ -1,0 +1,8 @@
+.work/
+.venv/
+_build/
+target/
+.mooncakes/
+runs/
+__pycache__/
+dist/

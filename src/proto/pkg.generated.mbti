@@ -1,0 +1,1150 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/proto"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitlang/protobuf",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AttrValue {
+  mut value : AttrValue_Value
+}
+#alias(new, deprecated)
+pub fn AttrValue::AttrValue(value? : AttrValue_Value) -> Self
+pub fn AttrValue::default() -> Self
+#deprecated
+pub fn AttrValue::equal(Self, Self) -> Bool
+pub fn AttrValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn AttrValue::not_equal(Self, Self) -> Bool
+pub fn AttrValue::read(&@protobuf.Reader) -> Self raise
+pub fn AttrValue::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn AttrValue::size_of(Self) -> UInt32
+pub fn AttrValue::to_json(Self) -> @json.Json
+pub fn AttrValue::to_repr(Self) -> @debug.Repr
+pub fn AttrValue::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for AttrValue
+pub impl @json.FromJson for AttrValue
+pub impl @json.ToJson for AttrValue
+pub impl @protobuf.AsyncRead for AttrValue
+pub impl @protobuf.AsyncWrite for AttrValue
+pub impl @protobuf.Read for AttrValue
+pub impl @protobuf.Sized for AttrValue
+pub impl @protobuf.Write for AttrValue
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AttrValue_ListValue {
+  mut s : Array[Bytes]
+  mut i : Array[Int64]
+  mut f : Array[Float]
+  mut b : Array[Bool]
+  mut type_ : Array[DataType]
+  mut shape : Array[TensorShapeProto]
+  mut tensor : Array[TensorProto]
+  mut func : Array[NameAttrList]
+}
+#alias(new, deprecated)
+pub fn AttrValue_ListValue::AttrValue_ListValue(Array[Bytes], Array[Int64], Array[Float], Array[Bool], Array[DataType], Array[TensorShapeProto], Array[TensorProto], Array[NameAttrList]) -> Self
+pub fn AttrValue_ListValue::default() -> Self
+#deprecated
+pub fn AttrValue_ListValue::equal(Self, Self) -> Bool
+pub fn AttrValue_ListValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn AttrValue_ListValue::not_equal(Self, Self) -> Bool
+pub fn AttrValue_ListValue::read(&@protobuf.Reader) -> Self raise
+pub fn AttrValue_ListValue::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn AttrValue_ListValue::size_of(Self) -> UInt32
+pub fn AttrValue_ListValue::to_json(Self) -> @json.Json
+pub fn AttrValue_ListValue::to_repr(Self) -> @debug.Repr
+pub fn AttrValue_ListValue::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for AttrValue_ListValue
+pub impl @json.FromJson for AttrValue_ListValue
+pub impl @json.ToJson for AttrValue_ListValue
+pub impl @protobuf.AsyncRead for AttrValue_ListValue
+pub impl @protobuf.AsyncWrite for AttrValue_ListValue
+pub impl @protobuf.Read for AttrValue_ListValue
+pub impl @protobuf.Sized for AttrValue_ListValue
+pub impl @protobuf.Write for AttrValue_ListValue
+
+#derive(Eq, @debug.Debug)
+pub(all) enum AttrValue_Value {
+  S(Bytes)
+  I(Int64)
+  F(Float)
+  B(Bool)
+  Type(DataType)
+  Shape(TensorShapeProto)
+  Tensor(TensorProto)
+  List(AttrValue_ListValue)
+  Func(NameAttrList)
+  Placeholder(String)
+  NotSet
+}
+pub fn AttrValue_Value::default() -> Self
+#deprecated
+pub fn AttrValue_Value::equal(Self, Self) -> Bool
+pub fn AttrValue_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn AttrValue_Value::not_equal(Self, Self) -> Bool
+pub fn AttrValue_Value::to_json(Self) -> @json.Json
+pub fn AttrValue_Value::to_repr(Self) -> @debug.Repr
+pub impl Default for AttrValue_Value
+pub impl @json.FromJson for AttrValue_Value
+pub impl @json.ToJson for AttrValue_Value
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Category {
+  mut title : String
+  mut chart : Array[Chart]
+  mut closed : Bool
+}
+#alias(new, deprecated)
+pub fn Category::Category(String, Array[Chart], Bool) -> Self
+pub fn Category::default() -> Self
+#deprecated
+pub fn Category::equal(Self, Self) -> Bool
+pub fn Category::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Category::not_equal(Self, Self) -> Bool
+pub fn Category::read(&@protobuf.Reader) -> Self raise
+pub fn Category::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Category::size_of(Self) -> UInt32
+pub fn Category::to_json(Self) -> @json.Json
+pub fn Category::to_repr(Self) -> @debug.Repr
+pub fn Category::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Category
+pub impl @json.FromJson for Category
+pub impl @json.ToJson for Category
+pub impl @protobuf.AsyncRead for Category
+pub impl @protobuf.AsyncWrite for Category
+pub impl @protobuf.Read for Category
+pub impl @protobuf.Sized for Category
+pub impl @protobuf.Write for Category
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Chart {
+  mut title : String
+  mut content : Chart_Content
+}
+#alias(new, deprecated)
+pub fn Chart::Chart(String, content? : Chart_Content) -> Self
+pub fn Chart::default() -> Self
+#deprecated
+pub fn Chart::equal(Self, Self) -> Bool
+pub fn Chart::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Chart::not_equal(Self, Self) -> Bool
+pub fn Chart::read(&@protobuf.Reader) -> Self raise
+pub fn Chart::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Chart::size_of(Self) -> UInt32
+pub fn Chart::to_json(Self) -> @json.Json
+pub fn Chart::to_repr(Self) -> @debug.Repr
+pub fn Chart::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Chart
+pub impl @json.FromJson for Chart
+pub impl @json.ToJson for Chart
+pub impl @protobuf.AsyncRead for Chart
+pub impl @protobuf.AsyncWrite for Chart
+pub impl @protobuf.Read for Chart
+pub impl @protobuf.Sized for Chart
+pub impl @protobuf.Write for Chart
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Chart_Content {
+  Multiline(MultilineChartContent)
+  Margin(MarginChartContent)
+  NotSet
+}
+pub fn Chart_Content::default() -> Self
+#deprecated
+pub fn Chart_Content::equal(Self, Self) -> Bool
+pub fn Chart_Content::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Chart_Content::not_equal(Self, Self) -> Bool
+pub fn Chart_Content::to_json(Self) -> @json.Json
+pub fn Chart_Content::to_repr(Self) -> @debug.Repr
+pub impl Default for Chart_Content
+pub impl @json.FromJson for Chart_Content
+pub impl @json.ToJson for Chart_Content
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DataType {
+  DT_INVALID
+  DT_FLOAT
+  DT_DOUBLE
+  DT_INT32
+  DT_UINT8
+  DT_INT16
+  DT_INT8
+  DT_STRING
+  DT_COMPLEX64
+  DT_INT64
+  DT_BOOL
+  DT_QINT8
+  DT_QUINT8
+  DT_QINT32
+  DT_BFLOAT16
+  DT_QINT16
+  DT_QUINT16
+  DT_UINT16
+  DT_COMPLEX128
+  DT_HALF
+  DT_RESOURCE
+  DT_FLOAT_REF
+  DT_DOUBLE_REF
+  DT_INT32_REF
+  DT_UINT8_REF
+  DT_INT16_REF
+  DT_INT8_REF
+  DT_STRING_REF
+  DT_COMPLEX64_REF
+  DT_INT64_REF
+  DT_BOOL_REF
+  DT_QINT8_REF
+  DT_QUINT8_REF
+  DT_QINT32_REF
+  DT_BFLOAT16_REF
+  DT_QINT16_REF
+  DT_QUINT16_REF
+  DT_UINT16_REF
+  DT_COMPLEX128_REF
+  DT_HALF_REF
+  DT_RESOURCE_REF
+  Unknown(@protobuf.Enum)
+}
+pub fn DataType::default() -> Self
+#deprecated
+pub fn DataType::equal(Self, Self) -> Bool
+pub fn DataType::from_enum(@protobuf.Enum) -> Self
+pub fn DataType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn DataType::not_equal(Self, Self) -> Bool
+pub fn DataType::size_of(Self) -> UInt32
+pub fn DataType::to_enum(Self) -> @protobuf.Enum
+pub fn DataType::to_json(Self) -> @json.Json
+pub fn DataType::to_repr(Self) -> @debug.Repr
+pub impl Default for DataType
+pub impl @json.FromJson for DataType
+pub impl @json.ToJson for DataType
+pub impl @protobuf.Sized for DataType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Event {
+  mut wall_time : Double
+  mut step : Int64
+  mut what : Event_What
+}
+#alias(new, deprecated)
+pub fn Event::Event(Double, Int64, what? : Event_What) -> Self
+pub fn Event::default() -> Self
+#deprecated
+pub fn Event::equal(Self, Self) -> Bool
+pub fn Event::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Event::not_equal(Self, Self) -> Bool
+pub fn Event::read(&@protobuf.Reader) -> Self raise
+pub fn Event::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Event::size_of(Self) -> UInt32
+pub fn Event::to_json(Self) -> @json.Json
+pub fn Event::to_repr(Self) -> @debug.Repr
+pub fn Event::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Event
+pub impl @json.FromJson for Event
+pub impl @json.ToJson for Event
+pub impl @protobuf.AsyncRead for Event
+pub impl @protobuf.AsyncWrite for Event
+pub impl @protobuf.Read for Event
+pub impl @protobuf.Sized for Event
+pub impl @protobuf.Write for Event
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Event_What {
+  FileVersion(String)
+  GraphDef(Bytes)
+  Summary(Summary)
+  LogMessage(LogMessage)
+  SessionLog(SessionLog)
+  TaggedRunMetadata(TaggedRunMetadata)
+  MetaGraphDef(Bytes)
+  NotSet
+}
+pub fn Event_What::default() -> Self
+#deprecated
+pub fn Event_What::equal(Self, Self) -> Bool
+pub fn Event_What::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Event_What::not_equal(Self, Self) -> Bool
+pub fn Event_What::to_json(Self) -> @json.Json
+pub fn Event_What::to_repr(Self) -> @debug.Repr
+pub impl Default for Event_What
+pub impl @json.FromJson for Event_What
+pub impl @json.ToJson for Event_What
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GraphDef {
+  mut node : Array[NodeDef]
+  mut versions : VersionDef?
+  mut version : Int32
+}
+#alias(new, deprecated)
+pub fn GraphDef::GraphDef(Array[NodeDef], versions? : VersionDef, Int32) -> Self
+pub fn GraphDef::default() -> Self
+#deprecated
+pub fn GraphDef::equal(Self, Self) -> Bool
+pub fn GraphDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn GraphDef::not_equal(Self, Self) -> Bool
+pub fn GraphDef::read(&@protobuf.Reader) -> Self raise
+pub fn GraphDef::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn GraphDef::size_of(Self) -> UInt32
+pub fn GraphDef::to_json(Self) -> @json.Json
+pub fn GraphDef::to_repr(Self) -> @debug.Repr
+pub fn GraphDef::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for GraphDef
+pub impl @json.FromJson for GraphDef
+pub impl @json.ToJson for GraphDef
+pub impl @protobuf.AsyncRead for GraphDef
+pub impl @protobuf.AsyncWrite for GraphDef
+pub impl @protobuf.Read for GraphDef
+pub impl @protobuf.Sized for GraphDef
+pub impl @protobuf.Write for GraphDef
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HistogramProto {
+  mut min : Double
+  mut max : Double
+  mut num : Double
+  mut sum : Double
+  mut sum_squares : Double
+  mut bucket_limit : Array[Double]
+  mut bucket : Array[Double]
+}
+#alias(new, deprecated)
+pub fn HistogramProto::HistogramProto(Double, Double, Double, Double, Double, Array[Double], Array[Double]) -> Self
+pub fn HistogramProto::default() -> Self
+#deprecated
+pub fn HistogramProto::equal(Self, Self) -> Bool
+pub fn HistogramProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn HistogramProto::not_equal(Self, Self) -> Bool
+pub fn HistogramProto::read(&@protobuf.Reader) -> Self raise
+pub fn HistogramProto::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn HistogramProto::size_of(Self) -> UInt32
+pub fn HistogramProto::to_json(Self) -> @json.Json
+pub fn HistogramProto::to_repr(Self) -> @debug.Repr
+pub fn HistogramProto::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for HistogramProto
+pub impl @json.FromJson for HistogramProto
+pub impl @json.ToJson for HistogramProto
+pub impl @protobuf.AsyncRead for HistogramProto
+pub impl @protobuf.AsyncWrite for HistogramProto
+pub impl @protobuf.Read for HistogramProto
+pub impl @protobuf.Sized for HistogramProto
+pub impl @protobuf.Write for HistogramProto
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Layout {
+  mut version : Int32
+  mut category : Array[Category]
+}
+#alias(new, deprecated)
+pub fn Layout::Layout(Int32, Array[Category]) -> Self
+pub fn Layout::default() -> Self
+#deprecated
+pub fn Layout::equal(Self, Self) -> Bool
+pub fn Layout::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Layout::not_equal(Self, Self) -> Bool
+pub fn Layout::read(&@protobuf.Reader) -> Self raise
+pub fn Layout::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Layout::size_of(Self) -> UInt32
+pub fn Layout::to_json(Self) -> @json.Json
+pub fn Layout::to_repr(Self) -> @debug.Repr
+pub fn Layout::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Layout
+pub impl @json.FromJson for Layout
+pub impl @json.ToJson for Layout
+pub impl @protobuf.AsyncRead for Layout
+pub impl @protobuf.AsyncWrite for Layout
+pub impl @protobuf.Read for Layout
+pub impl @protobuf.Sized for Layout
+pub impl @protobuf.Write for Layout
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LogMessage {
+  mut level : LogMessage_Level
+  mut message : String
+}
+#alias(new, deprecated)
+pub fn LogMessage::LogMessage(LogMessage_Level, String) -> Self
+pub fn LogMessage::default() -> Self
+#deprecated
+pub fn LogMessage::equal(Self, Self) -> Bool
+pub fn LogMessage::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn LogMessage::not_equal(Self, Self) -> Bool
+pub fn LogMessage::read(&@protobuf.Reader) -> Self raise
+pub fn LogMessage::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn LogMessage::size_of(Self) -> UInt32
+pub fn LogMessage::to_json(Self) -> @json.Json
+pub fn LogMessage::to_repr(Self) -> @debug.Repr
+pub fn LogMessage::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for LogMessage
+pub impl @json.FromJson for LogMessage
+pub impl @json.ToJson for LogMessage
+pub impl @protobuf.AsyncRead for LogMessage
+pub impl @protobuf.AsyncWrite for LogMessage
+pub impl @protobuf.Read for LogMessage
+pub impl @protobuf.Sized for LogMessage
+pub impl @protobuf.Write for LogMessage
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LogMessage_Level {
+  UNKNOWN
+  DEBUG
+  INFO
+  WARN
+  ERROR
+  FATAL
+  Unknown(@protobuf.Enum)
+}
+pub fn LogMessage_Level::default() -> Self
+#deprecated
+pub fn LogMessage_Level::equal(Self, Self) -> Bool
+pub fn LogMessage_Level::from_enum(@protobuf.Enum) -> Self
+pub fn LogMessage_Level::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn LogMessage_Level::not_equal(Self, Self) -> Bool
+pub fn LogMessage_Level::size_of(Self) -> UInt32
+pub fn LogMessage_Level::to_enum(Self) -> @protobuf.Enum
+pub fn LogMessage_Level::to_json(Self) -> @json.Json
+pub fn LogMessage_Level::to_repr(Self) -> @debug.Repr
+pub impl Default for LogMessage_Level
+pub impl @json.FromJson for LogMessage_Level
+pub impl @json.ToJson for LogMessage_Level
+pub impl @protobuf.Sized for LogMessage_Level
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MarginChartContent {
+  mut series : Array[MarginChartContent_Series]
+}
+#alias(new, deprecated)
+pub fn MarginChartContent::MarginChartContent(Array[MarginChartContent_Series]) -> Self
+pub fn MarginChartContent::default() -> Self
+#deprecated
+pub fn MarginChartContent::equal(Self, Self) -> Bool
+pub fn MarginChartContent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MarginChartContent::not_equal(Self, Self) -> Bool
+pub fn MarginChartContent::read(&@protobuf.Reader) -> Self raise
+pub fn MarginChartContent::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn MarginChartContent::size_of(Self) -> UInt32
+pub fn MarginChartContent::to_json(Self) -> @json.Json
+pub fn MarginChartContent::to_repr(Self) -> @debug.Repr
+pub fn MarginChartContent::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for MarginChartContent
+pub impl @json.FromJson for MarginChartContent
+pub impl @json.ToJson for MarginChartContent
+pub impl @protobuf.AsyncRead for MarginChartContent
+pub impl @protobuf.AsyncWrite for MarginChartContent
+pub impl @protobuf.Read for MarginChartContent
+pub impl @protobuf.Sized for MarginChartContent
+pub impl @protobuf.Write for MarginChartContent
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MarginChartContent_Series {
+  mut value : String
+  mut lower : String
+  mut upper : String
+}
+#alias(new, deprecated)
+pub fn MarginChartContent_Series::MarginChartContent_Series(String, String, String) -> Self
+pub fn MarginChartContent_Series::default() -> Self
+#deprecated
+pub fn MarginChartContent_Series::equal(Self, Self) -> Bool
+pub fn MarginChartContent_Series::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MarginChartContent_Series::not_equal(Self, Self) -> Bool
+pub fn MarginChartContent_Series::read(&@protobuf.Reader) -> Self raise
+pub fn MarginChartContent_Series::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn MarginChartContent_Series::size_of(Self) -> UInt32
+pub fn MarginChartContent_Series::to_json(Self) -> @json.Json
+pub fn MarginChartContent_Series::to_repr(Self) -> @debug.Repr
+pub fn MarginChartContent_Series::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for MarginChartContent_Series
+pub impl @json.FromJson for MarginChartContent_Series
+pub impl @json.ToJson for MarginChartContent_Series
+pub impl @protobuf.AsyncRead for MarginChartContent_Series
+pub impl @protobuf.AsyncWrite for MarginChartContent_Series
+pub impl @protobuf.Read for MarginChartContent_Series
+pub impl @protobuf.Sized for MarginChartContent_Series
+pub impl @protobuf.Write for MarginChartContent_Series
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MultilineChartContent {
+  mut tag : Array[String]
+}
+#alias(new, deprecated)
+pub fn MultilineChartContent::MultilineChartContent(Array[String]) -> Self
+pub fn MultilineChartContent::default() -> Self
+#deprecated
+pub fn MultilineChartContent::equal(Self, Self) -> Bool
+pub fn MultilineChartContent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MultilineChartContent::not_equal(Self, Self) -> Bool
+pub fn MultilineChartContent::read(&@protobuf.Reader) -> Self raise
+pub fn MultilineChartContent::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn MultilineChartContent::size_of(Self) -> UInt32
+pub fn MultilineChartContent::to_json(Self) -> @json.Json
+pub fn MultilineChartContent::to_repr(Self) -> @debug.Repr
+pub fn MultilineChartContent::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for MultilineChartContent
+pub impl @json.FromJson for MultilineChartContent
+pub impl @json.ToJson for MultilineChartContent
+pub impl @protobuf.AsyncRead for MultilineChartContent
+pub impl @protobuf.AsyncWrite for MultilineChartContent
+pub impl @protobuf.Read for MultilineChartContent
+pub impl @protobuf.Sized for MultilineChartContent
+pub impl @protobuf.Write for MultilineChartContent
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NameAttrList {
+  mut name : String
+  mut attr : Map[String, AttrValue]
+}
+#alias(new, deprecated)
+pub fn NameAttrList::NameAttrList(String, Map[String, AttrValue]) -> Self
+pub fn NameAttrList::default() -> Self
+#deprecated
+pub fn NameAttrList::equal(Self, Self) -> Bool
+pub fn NameAttrList::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn NameAttrList::not_equal(Self, Self) -> Bool
+pub fn NameAttrList::read(&@protobuf.Reader) -> Self raise
+pub fn NameAttrList::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn NameAttrList::size_of(Self) -> UInt32
+pub fn NameAttrList::to_json(Self) -> @json.Json
+pub fn NameAttrList::to_repr(Self) -> @debug.Repr
+pub fn NameAttrList::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for NameAttrList
+pub impl @json.FromJson for NameAttrList
+pub impl @json.ToJson for NameAttrList
+pub impl @protobuf.AsyncRead for NameAttrList
+pub impl @protobuf.AsyncWrite for NameAttrList
+pub impl @protobuf.Read for NameAttrList
+pub impl @protobuf.Sized for NameAttrList
+pub impl @protobuf.Write for NameAttrList
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NameAttrList_AttrEntry {
+  mut key : String
+  mut value : AttrValue
+}
+#alias(new, deprecated)
+pub fn NameAttrList_AttrEntry::NameAttrList_AttrEntry(String, AttrValue) -> Self
+pub fn NameAttrList_AttrEntry::default() -> Self
+#deprecated
+pub fn NameAttrList_AttrEntry::equal(Self, Self) -> Bool
+pub fn NameAttrList_AttrEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn NameAttrList_AttrEntry::not_equal(Self, Self) -> Bool
+pub fn NameAttrList_AttrEntry::read(&@protobuf.Reader) -> Self raise
+pub fn NameAttrList_AttrEntry::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn NameAttrList_AttrEntry::size_of(Self) -> UInt32
+pub fn NameAttrList_AttrEntry::to_json(Self) -> @json.Json
+pub fn NameAttrList_AttrEntry::to_repr(Self) -> @debug.Repr
+pub fn NameAttrList_AttrEntry::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for NameAttrList_AttrEntry
+pub impl @json.FromJson for NameAttrList_AttrEntry
+pub impl @json.ToJson for NameAttrList_AttrEntry
+pub impl @protobuf.AsyncRead for NameAttrList_AttrEntry
+pub impl @protobuf.AsyncWrite for NameAttrList_AttrEntry
+pub impl @protobuf.Read for NameAttrList_AttrEntry
+pub impl @protobuf.Sized for NameAttrList_AttrEntry
+pub impl @protobuf.Write for NameAttrList_AttrEntry
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NodeDef {
+  mut name : String
+  mut op : String
+  mut input : Array[String]
+  mut device : String
+  mut attr : Map[String, AttrValue]
+}
+#alias(new, deprecated)
+pub fn NodeDef::NodeDef(String, String, Array[String], String, Map[String, AttrValue]) -> Self
+pub fn NodeDef::default() -> Self
+#deprecated
+pub fn NodeDef::equal(Self, Self) -> Bool
+pub fn NodeDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn NodeDef::not_equal(Self, Self) -> Bool
+pub fn NodeDef::read(&@protobuf.Reader) -> Self raise
+pub fn NodeDef::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn NodeDef::size_of(Self) -> UInt32
+pub fn NodeDef::to_json(Self) -> @json.Json
+pub fn NodeDef::to_repr(Self) -> @debug.Repr
+pub fn NodeDef::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for NodeDef
+pub impl @json.FromJson for NodeDef
+pub impl @json.ToJson for NodeDef
+pub impl @protobuf.AsyncRead for NodeDef
+pub impl @protobuf.AsyncWrite for NodeDef
+pub impl @protobuf.Read for NodeDef
+pub impl @protobuf.Sized for NodeDef
+pub impl @protobuf.Write for NodeDef
+
+#derive(Eq, @debug.Debug)
+pub(all) struct NodeDef_AttrEntry {
+  mut key : String
+  mut value : AttrValue
+}
+#alias(new, deprecated)
+pub fn NodeDef_AttrEntry::NodeDef_AttrEntry(String, AttrValue) -> Self
+pub fn NodeDef_AttrEntry::default() -> Self
+#deprecated
+pub fn NodeDef_AttrEntry::equal(Self, Self) -> Bool
+pub fn NodeDef_AttrEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn NodeDef_AttrEntry::not_equal(Self, Self) -> Bool
+pub fn NodeDef_AttrEntry::read(&@protobuf.Reader) -> Self raise
+pub fn NodeDef_AttrEntry::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn NodeDef_AttrEntry::size_of(Self) -> UInt32
+pub fn NodeDef_AttrEntry::to_json(Self) -> @json.Json
+pub fn NodeDef_AttrEntry::to_repr(Self) -> @debug.Repr
+pub fn NodeDef_AttrEntry::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for NodeDef_AttrEntry
+pub impl @json.FromJson for NodeDef_AttrEntry
+pub impl @json.ToJson for NodeDef_AttrEntry
+pub impl @protobuf.AsyncRead for NodeDef_AttrEntry
+pub impl @protobuf.AsyncWrite for NodeDef_AttrEntry
+pub impl @protobuf.Read for NodeDef_AttrEntry
+pub impl @protobuf.Sized for NodeDef_AttrEntry
+pub impl @protobuf.Write for NodeDef_AttrEntry
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PrCurvePluginData {
+  mut version : Int32
+  mut num_thresholds : UInt32
+}
+#alias(new, deprecated)
+pub fn PrCurvePluginData::PrCurvePluginData(Int32, UInt32) -> Self
+pub fn PrCurvePluginData::default() -> Self
+#deprecated
+pub fn PrCurvePluginData::equal(Self, Self) -> Bool
+pub fn PrCurvePluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn PrCurvePluginData::not_equal(Self, Self) -> Bool
+pub fn PrCurvePluginData::read(&@protobuf.Reader) -> Self raise
+pub fn PrCurvePluginData::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn PrCurvePluginData::size_of(Self) -> UInt32
+pub fn PrCurvePluginData::to_json(Self) -> @json.Json
+pub fn PrCurvePluginData::to_repr(Self) -> @debug.Repr
+pub fn PrCurvePluginData::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for PrCurvePluginData
+pub impl @json.FromJson for PrCurvePluginData
+pub impl @json.ToJson for PrCurvePluginData
+pub impl @protobuf.AsyncRead for PrCurvePluginData
+pub impl @protobuf.AsyncWrite for PrCurvePluginData
+pub impl @protobuf.Read for PrCurvePluginData
+pub impl @protobuf.Sized for PrCurvePluginData
+pub impl @protobuf.Write for PrCurvePluginData
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ResourceHandleProto {
+  mut device : String
+  mut container : String
+  mut name : String
+  mut hash_code : UInt64
+  mut maybe_type_name : String
+}
+#alias(new, deprecated)
+pub fn ResourceHandleProto::ResourceHandleProto(String, String, String, UInt64, String) -> Self
+pub fn ResourceHandleProto::default() -> Self
+#deprecated
+pub fn ResourceHandleProto::equal(Self, Self) -> Bool
+pub fn ResourceHandleProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ResourceHandleProto::not_equal(Self, Self) -> Bool
+pub fn ResourceHandleProto::read(&@protobuf.Reader) -> Self raise
+pub fn ResourceHandleProto::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn ResourceHandleProto::size_of(Self) -> UInt32
+pub fn ResourceHandleProto::to_json(Self) -> @json.Json
+pub fn ResourceHandleProto::to_repr(Self) -> @debug.Repr
+pub fn ResourceHandleProto::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for ResourceHandleProto
+pub impl @json.FromJson for ResourceHandleProto
+pub impl @json.ToJson for ResourceHandleProto
+pub impl @protobuf.AsyncRead for ResourceHandleProto
+pub impl @protobuf.AsyncWrite for ResourceHandleProto
+pub impl @protobuf.Read for ResourceHandleProto
+pub impl @protobuf.Sized for ResourceHandleProto
+pub impl @protobuf.Write for ResourceHandleProto
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionLog {
+  mut status : SessionLog_SessionStatus
+  mut checkpoint_path : String
+  mut msg : String
+}
+#alias(new, deprecated)
+pub fn SessionLog::SessionLog(SessionLog_SessionStatus, String, String) -> Self
+pub fn SessionLog::default() -> Self
+#deprecated
+pub fn SessionLog::equal(Self, Self) -> Bool
+pub fn SessionLog::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionLog::not_equal(Self, Self) -> Bool
+pub fn SessionLog::read(&@protobuf.Reader) -> Self raise
+pub fn SessionLog::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn SessionLog::size_of(Self) -> UInt32
+pub fn SessionLog::to_json(Self) -> @json.Json
+pub fn SessionLog::to_repr(Self) -> @debug.Repr
+pub fn SessionLog::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for SessionLog
+pub impl @json.FromJson for SessionLog
+pub impl @json.ToJson for SessionLog
+pub impl @protobuf.AsyncRead for SessionLog
+pub impl @protobuf.AsyncWrite for SessionLog
+pub impl @protobuf.Read for SessionLog
+pub impl @protobuf.Sized for SessionLog
+pub impl @protobuf.Write for SessionLog
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SessionLog_SessionStatus {
+  STATUS_UNSPECIFIED
+  START
+  STOP
+  CHECKPOINT
+  Unknown(@protobuf.Enum)
+}
+pub fn SessionLog_SessionStatus::default() -> Self
+#deprecated
+pub fn SessionLog_SessionStatus::equal(Self, Self) -> Bool
+pub fn SessionLog_SessionStatus::from_enum(@protobuf.Enum) -> Self
+pub fn SessionLog_SessionStatus::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionLog_SessionStatus::not_equal(Self, Self) -> Bool
+pub fn SessionLog_SessionStatus::size_of(Self) -> UInt32
+pub fn SessionLog_SessionStatus::to_enum(Self) -> @protobuf.Enum
+pub fn SessionLog_SessionStatus::to_json(Self) -> @json.Json
+pub fn SessionLog_SessionStatus::to_repr(Self) -> @debug.Repr
+pub impl Default for SessionLog_SessionStatus
+pub impl @json.FromJson for SessionLog_SessionStatus
+pub impl @json.ToJson for SessionLog_SessionStatus
+pub impl @protobuf.Sized for SessionLog_SessionStatus
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Summary {
+  mut value : Array[Summary_Value]
+}
+#alias(new, deprecated)
+pub fn Summary::Summary(Array[Summary_Value]) -> Self
+pub fn Summary::default() -> Self
+#deprecated
+pub fn Summary::equal(Self, Self) -> Bool
+pub fn Summary::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Summary::not_equal(Self, Self) -> Bool
+pub fn Summary::read(&@protobuf.Reader) -> Self raise
+pub fn Summary::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Summary::size_of(Self) -> UInt32
+pub fn Summary::to_json(Self) -> @json.Json
+pub fn Summary::to_repr(Self) -> @debug.Repr
+pub fn Summary::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Summary
+pub impl @json.FromJson for Summary
+pub impl @json.ToJson for Summary
+pub impl @protobuf.AsyncRead for Summary
+pub impl @protobuf.AsyncWrite for Summary
+pub impl @protobuf.Read for Summary
+pub impl @protobuf.Sized for Summary
+pub impl @protobuf.Write for Summary
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SummaryDescription {
+  mut type_hint : String
+}
+#alias(new, deprecated)
+pub fn SummaryDescription::SummaryDescription(String) -> Self
+pub fn SummaryDescription::default() -> Self
+#deprecated
+pub fn SummaryDescription::equal(Self, Self) -> Bool
+pub fn SummaryDescription::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SummaryDescription::not_equal(Self, Self) -> Bool
+pub fn SummaryDescription::read(&@protobuf.Reader) -> Self raise
+pub fn SummaryDescription::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn SummaryDescription::size_of(Self) -> UInt32
+pub fn SummaryDescription::to_json(Self) -> @json.Json
+pub fn SummaryDescription::to_repr(Self) -> @debug.Repr
+pub fn SummaryDescription::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for SummaryDescription
+pub impl @json.FromJson for SummaryDescription
+pub impl @json.ToJson for SummaryDescription
+pub impl @protobuf.AsyncRead for SummaryDescription
+pub impl @protobuf.AsyncWrite for SummaryDescription
+pub impl @protobuf.Read for SummaryDescription
+pub impl @protobuf.Sized for SummaryDescription
+pub impl @protobuf.Write for SummaryDescription
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SummaryMetadata {
+  mut plugin_data : SummaryMetadata_PluginData?
+  mut display_name : String
+  mut summary_description : String
+}
+#alias(new, deprecated)
+pub fn SummaryMetadata::SummaryMetadata(plugin_data? : SummaryMetadata_PluginData, String, String) -> Self
+pub fn SummaryMetadata::default() -> Self
+#deprecated
+pub fn SummaryMetadata::equal(Self, Self) -> Bool
+pub fn SummaryMetadata::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SummaryMetadata::not_equal(Self, Self) -> Bool
+pub fn SummaryMetadata::read(&@protobuf.Reader) -> Self raise
+pub fn SummaryMetadata::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn SummaryMetadata::size_of(Self) -> UInt32
+pub fn SummaryMetadata::to_json(Self) -> @json.Json
+pub fn SummaryMetadata::to_repr(Self) -> @debug.Repr
+pub fn SummaryMetadata::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for SummaryMetadata
+pub impl @json.FromJson for SummaryMetadata
+pub impl @json.ToJson for SummaryMetadata
+pub impl @protobuf.AsyncRead for SummaryMetadata
+pub impl @protobuf.AsyncWrite for SummaryMetadata
+pub impl @protobuf.Read for SummaryMetadata
+pub impl @protobuf.Sized for SummaryMetadata
+pub impl @protobuf.Write for SummaryMetadata
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SummaryMetadata_PluginData {
+  mut plugin_name : String
+  mut content : Bytes
+}
+#alias(new, deprecated)
+pub fn SummaryMetadata_PluginData::SummaryMetadata_PluginData(String, Bytes) -> Self
+pub fn SummaryMetadata_PluginData::default() -> Self
+#deprecated
+pub fn SummaryMetadata_PluginData::equal(Self, Self) -> Bool
+pub fn SummaryMetadata_PluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SummaryMetadata_PluginData::not_equal(Self, Self) -> Bool
+pub fn SummaryMetadata_PluginData::read(&@protobuf.Reader) -> Self raise
+pub fn SummaryMetadata_PluginData::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn SummaryMetadata_PluginData::size_of(Self) -> UInt32
+pub fn SummaryMetadata_PluginData::to_json(Self) -> @json.Json
+pub fn SummaryMetadata_PluginData::to_repr(Self) -> @debug.Repr
+pub fn SummaryMetadata_PluginData::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for SummaryMetadata_PluginData
+pub impl @json.FromJson for SummaryMetadata_PluginData
+pub impl @json.ToJson for SummaryMetadata_PluginData
+pub impl @protobuf.AsyncRead for SummaryMetadata_PluginData
+pub impl @protobuf.AsyncWrite for SummaryMetadata_PluginData
+pub impl @protobuf.Read for SummaryMetadata_PluginData
+pub impl @protobuf.Sized for SummaryMetadata_PluginData
+pub impl @protobuf.Write for SummaryMetadata_PluginData
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Summary_Audio {
+  mut sample_rate : Float
+  mut num_channels : Int64
+  mut length_frames : Int64
+  mut encoded_audio_string : Bytes
+  mut content_type : String
+}
+#alias(new, deprecated)
+pub fn Summary_Audio::Summary_Audio(Float, Int64, Int64, Bytes, String) -> Self
+pub fn Summary_Audio::default() -> Self
+#deprecated
+pub fn Summary_Audio::equal(Self, Self) -> Bool
+pub fn Summary_Audio::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Summary_Audio::not_equal(Self, Self) -> Bool
+pub fn Summary_Audio::read(&@protobuf.Reader) -> Self raise
+pub fn Summary_Audio::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Summary_Audio::size_of(Self) -> UInt32
+pub fn Summary_Audio::to_json(Self) -> @json.Json
+pub fn Summary_Audio::to_repr(Self) -> @debug.Repr
+pub fn Summary_Audio::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Summary_Audio
+pub impl @json.FromJson for Summary_Audio
+pub impl @json.ToJson for Summary_Audio
+pub impl @protobuf.AsyncRead for Summary_Audio
+pub impl @protobuf.AsyncWrite for Summary_Audio
+pub impl @protobuf.Read for Summary_Audio
+pub impl @protobuf.Sized for Summary_Audio
+pub impl @protobuf.Write for Summary_Audio
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Summary_Image {
+  mut height : Int32
+  mut width : Int32
+  mut colorspace : Int32
+  mut encoded_image_string : Bytes
+}
+#alias(new, deprecated)
+pub fn Summary_Image::Summary_Image(Int32, Int32, Int32, Bytes) -> Self
+pub fn Summary_Image::default() -> Self
+#deprecated
+pub fn Summary_Image::equal(Self, Self) -> Bool
+pub fn Summary_Image::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Summary_Image::not_equal(Self, Self) -> Bool
+pub fn Summary_Image::read(&@protobuf.Reader) -> Self raise
+pub fn Summary_Image::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Summary_Image::size_of(Self) -> UInt32
+pub fn Summary_Image::to_json(Self) -> @json.Json
+pub fn Summary_Image::to_repr(Self) -> @debug.Repr
+pub fn Summary_Image::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Summary_Image
+pub impl @json.FromJson for Summary_Image
+pub impl @json.ToJson for Summary_Image
+pub impl @protobuf.AsyncRead for Summary_Image
+pub impl @protobuf.AsyncWrite for Summary_Image
+pub impl @protobuf.Read for Summary_Image
+pub impl @protobuf.Sized for Summary_Image
+pub impl @protobuf.Write for Summary_Image
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Summary_Value {
+  mut node_name : String
+  mut tag : String
+  mut metadata : SummaryMetadata?
+  mut value : Summary_Value_Value
+}
+#alias(new, deprecated)
+pub fn Summary_Value::Summary_Value(String, String, metadata? : SummaryMetadata, value? : Summary_Value_Value) -> Self
+pub fn Summary_Value::default() -> Self
+#deprecated
+pub fn Summary_Value::equal(Self, Self) -> Bool
+pub fn Summary_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Summary_Value::not_equal(Self, Self) -> Bool
+pub fn Summary_Value::read(&@protobuf.Reader) -> Self raise
+pub fn Summary_Value::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn Summary_Value::size_of(Self) -> UInt32
+pub fn Summary_Value::to_json(Self) -> @json.Json
+pub fn Summary_Value::to_repr(Self) -> @debug.Repr
+pub fn Summary_Value::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for Summary_Value
+pub impl @json.FromJson for Summary_Value
+pub impl @json.ToJson for Summary_Value
+pub impl @protobuf.AsyncRead for Summary_Value
+pub impl @protobuf.AsyncWrite for Summary_Value
+pub impl @protobuf.Read for Summary_Value
+pub impl @protobuf.Sized for Summary_Value
+pub impl @protobuf.Write for Summary_Value
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Summary_Value_Value {
+  SimpleValue(Float)
+  ObsoleteOldStyleHistogram(Bytes)
+  Image(Summary_Image)
+  Histo(HistogramProto)
+  Audio(Summary_Audio)
+  Tensor(TensorProto)
+  NotSet
+}
+pub fn Summary_Value_Value::default() -> Self
+#deprecated
+pub fn Summary_Value_Value::equal(Self, Self) -> Bool
+pub fn Summary_Value_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Summary_Value_Value::not_equal(Self, Self) -> Bool
+pub fn Summary_Value_Value::to_json(Self) -> @json.Json
+pub fn Summary_Value_Value::to_repr(Self) -> @debug.Repr
+pub impl Default for Summary_Value_Value
+pub impl @json.FromJson for Summary_Value_Value
+pub impl @json.ToJson for Summary_Value_Value
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TaggedRunMetadata {
+  mut tag : String
+  mut run_metadata : Bytes
+}
+#alias(new, deprecated)
+pub fn TaggedRunMetadata::TaggedRunMetadata(String, Bytes) -> Self
+pub fn TaggedRunMetadata::default() -> Self
+#deprecated
+pub fn TaggedRunMetadata::equal(Self, Self) -> Bool
+pub fn TaggedRunMetadata::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn TaggedRunMetadata::not_equal(Self, Self) -> Bool
+pub fn TaggedRunMetadata::read(&@protobuf.Reader) -> Self raise
+pub fn TaggedRunMetadata::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn TaggedRunMetadata::size_of(Self) -> UInt32
+pub fn TaggedRunMetadata::to_json(Self) -> @json.Json
+pub fn TaggedRunMetadata::to_repr(Self) -> @debug.Repr
+pub fn TaggedRunMetadata::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for TaggedRunMetadata
+pub impl @json.FromJson for TaggedRunMetadata
+pub impl @json.ToJson for TaggedRunMetadata
+pub impl @protobuf.AsyncRead for TaggedRunMetadata
+pub impl @protobuf.AsyncWrite for TaggedRunMetadata
+pub impl @protobuf.Read for TaggedRunMetadata
+pub impl @protobuf.Sized for TaggedRunMetadata
+pub impl @protobuf.Write for TaggedRunMetadata
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TensorProto {
+  mut dtype : DataType
+  mut tensor_shape : TensorShapeProto?
+  mut version_number : Int32
+  mut tensor_content : Bytes
+  mut half_val : Array[Int32]
+  mut float_val : Array[Float]
+  mut double_val : Array[Double]
+  mut int_val : Array[Int32]
+  mut string_val : Array[Bytes]
+  mut scomplex_val : Array[Float]
+  mut int64_val : Array[Int64]
+  mut bool_val : Array[Bool]
+  mut dcomplex_val : Array[Double]
+  mut resource_handle_val : Array[ResourceHandleProto]
+}
+#alias(new, deprecated)
+pub fn TensorProto::TensorProto(DataType, tensor_shape? : TensorShapeProto, Int32, Bytes, Array[Int32], Array[Float], Array[Double], Array[Int32], Array[Bytes], Array[Float], Array[Int64], Array[Bool], Array[Double], Array[ResourceHandleProto]) -> Self
+pub fn TensorProto::default() -> Self
+#deprecated
+pub fn TensorProto::equal(Self, Self) -> Bool
+pub fn TensorProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn TensorProto::not_equal(Self, Self) -> Bool
+pub fn TensorProto::read(&@protobuf.Reader) -> Self raise
+pub fn TensorProto::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn TensorProto::size_of(Self) -> UInt32
+pub fn TensorProto::to_json(Self) -> @json.Json
+pub fn TensorProto::to_repr(Self) -> @debug.Repr
+pub fn TensorProto::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for TensorProto
+pub impl @json.FromJson for TensorProto
+pub impl @json.ToJson for TensorProto
+pub impl @protobuf.AsyncRead for TensorProto
+pub impl @protobuf.AsyncWrite for TensorProto
+pub impl @protobuf.Read for TensorProto
+pub impl @protobuf.Sized for TensorProto
+pub impl @protobuf.Write for TensorProto
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TensorShapeProto {
+  mut dim : Array[TensorShapeProto_Dim]
+  mut unknown_rank : Bool
+}
+#alias(new, deprecated)
+pub fn TensorShapeProto::TensorShapeProto(Array[TensorShapeProto_Dim], Bool) -> Self
+pub fn TensorShapeProto::default() -> Self
+#deprecated
+pub fn TensorShapeProto::equal(Self, Self) -> Bool
+pub fn TensorShapeProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn TensorShapeProto::not_equal(Self, Self) -> Bool
+pub fn TensorShapeProto::read(&@protobuf.Reader) -> Self raise
+pub fn TensorShapeProto::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn TensorShapeProto::size_of(Self) -> UInt32
+pub fn TensorShapeProto::to_json(Self) -> @json.Json
+pub fn TensorShapeProto::to_repr(Self) -> @debug.Repr
+pub fn TensorShapeProto::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for TensorShapeProto
+pub impl @json.FromJson for TensorShapeProto
+pub impl @json.ToJson for TensorShapeProto
+pub impl @protobuf.AsyncRead for TensorShapeProto
+pub impl @protobuf.AsyncWrite for TensorShapeProto
+pub impl @protobuf.Read for TensorShapeProto
+pub impl @protobuf.Sized for TensorShapeProto
+pub impl @protobuf.Write for TensorShapeProto
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TensorShapeProto_Dim {
+  mut size : Int64
+  mut name : String
+}
+#alias(new, deprecated)
+pub fn TensorShapeProto_Dim::TensorShapeProto_Dim(Int64, String) -> Self
+pub fn TensorShapeProto_Dim::default() -> Self
+#deprecated
+pub fn TensorShapeProto_Dim::equal(Self, Self) -> Bool
+pub fn TensorShapeProto_Dim::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn TensorShapeProto_Dim::not_equal(Self, Self) -> Bool
+pub fn TensorShapeProto_Dim::read(&@protobuf.Reader) -> Self raise
+pub fn TensorShapeProto_Dim::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn TensorShapeProto_Dim::size_of(Self) -> UInt32
+pub fn TensorShapeProto_Dim::to_json(Self) -> @json.Json
+pub fn TensorShapeProto_Dim::to_repr(Self) -> @debug.Repr
+pub fn TensorShapeProto_Dim::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for TensorShapeProto_Dim
+pub impl @json.FromJson for TensorShapeProto_Dim
+pub impl @json.ToJson for TensorShapeProto_Dim
+pub impl @protobuf.AsyncRead for TensorShapeProto_Dim
+pub impl @protobuf.AsyncWrite for TensorShapeProto_Dim
+pub impl @protobuf.Read for TensorShapeProto_Dim
+pub impl @protobuf.Sized for TensorShapeProto_Dim
+pub impl @protobuf.Write for TensorShapeProto_Dim
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TextPluginData {
+  mut version : Int32
+}
+#alias(new, deprecated)
+pub fn TextPluginData::TextPluginData(Int32) -> Self
+pub fn TextPluginData::default() -> Self
+#deprecated
+pub fn TextPluginData::equal(Self, Self) -> Bool
+pub fn TextPluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn TextPluginData::not_equal(Self, Self) -> Bool
+pub fn TextPluginData::read(&@protobuf.Reader) -> Self raise
+pub fn TextPluginData::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn TextPluginData::size_of(Self) -> UInt32
+pub fn TextPluginData::to_json(Self) -> @json.Json
+pub fn TextPluginData::to_repr(Self) -> @debug.Repr
+pub fn TextPluginData::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for TextPluginData
+pub impl @json.FromJson for TextPluginData
+pub impl @json.ToJson for TextPluginData
+pub impl @protobuf.AsyncRead for TextPluginData
+pub impl @protobuf.AsyncWrite for TextPluginData
+pub impl @protobuf.Read for TextPluginData
+pub impl @protobuf.Sized for TextPluginData
+pub impl @protobuf.Write for TextPluginData
+
+#derive(Eq, @debug.Debug)
+pub(all) struct VersionDef {
+  mut producer : Int32
+  mut min_consumer : Int32
+  mut bad_consumers : Array[Int32]
+}
+#alias(new, deprecated)
+pub fn VersionDef::VersionDef(Int32, Int32, Array[Int32]) -> Self
+pub fn VersionDef::default() -> Self
+#deprecated
+pub fn VersionDef::equal(Self, Self) -> Bool
+pub fn VersionDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn VersionDef::not_equal(Self, Self) -> Bool
+pub fn VersionDef::read(&@protobuf.Reader) -> Self raise
+pub fn VersionDef::read_with_limit(@protobuf.LimitedReader[&@protobuf.Reader]) -> Self raise
+pub fn VersionDef::size_of(Self) -> UInt32
+pub fn VersionDef::to_json(Self) -> @json.Json
+pub fn VersionDef::to_repr(Self) -> @debug.Repr
+pub fn VersionDef::write(Self, &@protobuf.Writer) -> Unit raise
+pub impl Default for VersionDef
+pub impl @json.FromJson for VersionDef
+pub impl @json.ToJson for VersionDef
+pub impl @protobuf.AsyncRead for VersionDef
+pub impl @protobuf.AsyncWrite for VersionDef
+pub impl @protobuf.Read for VersionDef
+pub impl @protobuf.Sized for VersionDef
+pub impl @protobuf.Write for VersionDef
+
+// Type aliases
+
+// Traits

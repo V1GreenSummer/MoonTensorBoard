@@ -1,0 +1,743 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/proto/hparam"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum AggregationType {
+  AGGREGATION_UNSET
+  AGGREGATION_AVG
+  AGGREGATION_MEDIAN
+  AGGREGATION_MIN
+  AGGREGATION_MAX
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn AggregationType::default() -> Self
+#deprecated
+pub fn AggregationType::equal(Self, Self) -> Bool
+pub fn AggregationType::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn AggregationType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn AggregationType::not_equal(Self, Self) -> Bool
+pub fn AggregationType::size_of(Self) -> UInt32
+pub fn AggregationType::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub fn AggregationType::to_json(Self) -> @json.Json
+pub fn AggregationType::to_repr(Self) -> @debug.Repr
+pub impl Default for AggregationType
+pub impl @json.FromJson for AggregationType
+pub impl @json.ToJson for AggregationType
+pub impl @moonbitlang/protobuf.Sized for AggregationType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ColParams {
+  mut order : SortOrder
+  mut missing_values_first : Bool
+  mut exclude_missing_values : Bool
+  mut name : ColParams_Name
+  mut filter : ColParams_Filter
+}
+#alias(new, deprecated)
+pub fn ColParams::ColParams(SortOrder, Bool, Bool, name? : ColParams_Name, filter? : ColParams_Filter) -> Self
+pub fn ColParams::default() -> Self
+#deprecated
+pub fn ColParams::equal(Self, Self) -> Bool
+pub fn ColParams::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ColParams::not_equal(Self, Self) -> Bool
+pub fn ColParams::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn ColParams::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn ColParams::size_of(Self) -> UInt32
+pub fn ColParams::to_json(Self) -> @json.Json
+pub fn ColParams::to_repr(Self) -> @debug.Repr
+pub fn ColParams::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for ColParams
+pub impl @json.FromJson for ColParams
+pub impl @json.ToJson for ColParams
+pub impl @moonbitlang/protobuf.AsyncRead for ColParams
+pub impl @moonbitlang/protobuf.AsyncWrite for ColParams
+pub impl @moonbitlang/protobuf.Read for ColParams
+pub impl @moonbitlang/protobuf.Sized for ColParams
+pub impl @moonbitlang/protobuf.Write for ColParams
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ColParams_Filter {
+  FilterRegexp(String)
+  FilterInterval(Interval)
+  FilterDiscrete(@moonbitlang/protobuf/google/protobuf.ListValue)
+  NotSet
+}
+pub fn ColParams_Filter::default() -> Self
+#deprecated
+pub fn ColParams_Filter::equal(Self, Self) -> Bool
+pub fn ColParams_Filter::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ColParams_Filter::not_equal(Self, Self) -> Bool
+pub fn ColParams_Filter::to_json(Self) -> @json.Json
+pub fn ColParams_Filter::to_repr(Self) -> @debug.Repr
+pub impl Default for ColParams_Filter
+pub impl @json.FromJson for ColParams_Filter
+pub impl @json.ToJson for ColParams_Filter
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ColParams_Name {
+  Metric(MetricName)
+  Hparam(String)
+  NotSet
+}
+pub fn ColParams_Name::default() -> Self
+#deprecated
+pub fn ColParams_Name::equal(Self, Self) -> Bool
+pub fn ColParams_Name::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ColParams_Name::not_equal(Self, Self) -> Bool
+pub fn ColParams_Name::to_json(Self) -> @json.Json
+pub fn ColParams_Name::to_repr(Self) -> @debug.Repr
+pub impl Default for ColParams_Name
+pub impl @json.FromJson for ColParams_Name
+pub impl @json.ToJson for ColParams_Name
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DataType {
+  DATA_TYPE_UNSET
+  DATA_TYPE_STRING
+  DATA_TYPE_BOOL
+  DATA_TYPE_FLOAT64
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn DataType::default() -> Self
+#deprecated
+pub fn DataType::equal(Self, Self) -> Bool
+pub fn DataType::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn DataType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn DataType::not_equal(Self, Self) -> Bool
+pub fn DataType::size_of(Self) -> UInt32
+pub fn DataType::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub fn DataType::to_json(Self) -> @json.Json
+pub fn DataType::to_repr(Self) -> @debug.Repr
+pub impl Default for DataType
+pub impl @json.FromJson for DataType
+pub impl @json.ToJson for DataType
+pub impl @moonbitlang/protobuf.Sized for DataType
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DatasetType {
+  DATASET_UNKNOWN
+  DATASET_TRAINING
+  DATASET_VALIDATION
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn DatasetType::default() -> Self
+#deprecated
+pub fn DatasetType::equal(Self, Self) -> Bool
+pub fn DatasetType::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn DatasetType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn DatasetType::not_equal(Self, Self) -> Bool
+pub fn DatasetType::size_of(Self) -> UInt32
+pub fn DatasetType::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub fn DatasetType::to_json(Self) -> @json.Json
+pub fn DatasetType::to_repr(Self) -> @debug.Repr
+pub impl Default for DatasetType
+pub impl @json.FromJson for DatasetType
+pub impl @json.ToJson for DatasetType
+pub impl @moonbitlang/protobuf.Sized for DatasetType
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Experiment {
+  mut name : String
+  mut description : String
+  mut user : String
+  mut time_created_secs : Double
+  mut hparam_infos : Array[HParamInfo]
+  mut metric_infos : Array[MetricInfo]
+}
+#alias(new, deprecated)
+pub fn Experiment::Experiment(String, String, String, Double, Array[HParamInfo], Array[MetricInfo]) -> Self
+pub fn Experiment::default() -> Self
+#deprecated
+pub fn Experiment::equal(Self, Self) -> Bool
+pub fn Experiment::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Experiment::not_equal(Self, Self) -> Bool
+pub fn Experiment::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn Experiment::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn Experiment::size_of(Self) -> UInt32
+pub fn Experiment::to_json(Self) -> @json.Json
+pub fn Experiment::to_repr(Self) -> @debug.Repr
+pub fn Experiment::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for Experiment
+pub impl @json.FromJson for Experiment
+pub impl @json.ToJson for Experiment
+pub impl @moonbitlang/protobuf.AsyncRead for Experiment
+pub impl @moonbitlang/protobuf.AsyncWrite for Experiment
+pub impl @moonbitlang/protobuf.Read for Experiment
+pub impl @moonbitlang/protobuf.Sized for Experiment
+pub impl @moonbitlang/protobuf.Write for Experiment
+
+#derive(Eq, @debug.Debug)
+pub(all) struct GetExperimentRequest {
+  mut experiment_name : String
+}
+#alias(new, deprecated)
+pub fn GetExperimentRequest::GetExperimentRequest(String) -> Self
+pub fn GetExperimentRequest::default() -> Self
+#deprecated
+pub fn GetExperimentRequest::equal(Self, Self) -> Bool
+pub fn GetExperimentRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn GetExperimentRequest::not_equal(Self, Self) -> Bool
+pub fn GetExperimentRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn GetExperimentRequest::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn GetExperimentRequest::size_of(Self) -> UInt32
+pub fn GetExperimentRequest::to_json(Self) -> @json.Json
+pub fn GetExperimentRequest::to_repr(Self) -> @debug.Repr
+pub fn GetExperimentRequest::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for GetExperimentRequest
+pub impl @json.FromJson for GetExperimentRequest
+pub impl @json.ToJson for GetExperimentRequest
+pub impl @moonbitlang/protobuf.AsyncRead for GetExperimentRequest
+pub impl @moonbitlang/protobuf.AsyncWrite for GetExperimentRequest
+pub impl @moonbitlang/protobuf.Read for GetExperimentRequest
+pub impl @moonbitlang/protobuf.Sized for GetExperimentRequest
+pub impl @moonbitlang/protobuf.Write for GetExperimentRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HParamInfo {
+  mut name : String
+  mut display_name : String
+  mut description : String
+  mut type_ : DataType
+  mut domain : HParamInfo_Domain
+}
+#alias(new, deprecated)
+pub fn HParamInfo::HParamInfo(String, String, String, DataType, domain? : HParamInfo_Domain) -> Self
+pub fn HParamInfo::default() -> Self
+#deprecated
+pub fn HParamInfo::equal(Self, Self) -> Bool
+pub fn HParamInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn HParamInfo::not_equal(Self, Self) -> Bool
+pub fn HParamInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn HParamInfo::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn HParamInfo::size_of(Self) -> UInt32
+pub fn HParamInfo::to_json(Self) -> @json.Json
+pub fn HParamInfo::to_repr(Self) -> @debug.Repr
+pub fn HParamInfo::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for HParamInfo
+pub impl @json.FromJson for HParamInfo
+pub impl @json.ToJson for HParamInfo
+pub impl @moonbitlang/protobuf.AsyncRead for HParamInfo
+pub impl @moonbitlang/protobuf.AsyncWrite for HParamInfo
+pub impl @moonbitlang/protobuf.Read for HParamInfo
+pub impl @moonbitlang/protobuf.Sized for HParamInfo
+pub impl @moonbitlang/protobuf.Write for HParamInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HParamInfo_Domain {
+  DomainDiscrete(@moonbitlang/protobuf/google/protobuf.ListValue)
+  DomainInterval(Interval)
+  NotSet
+}
+pub fn HParamInfo_Domain::default() -> Self
+#deprecated
+pub fn HParamInfo_Domain::equal(Self, Self) -> Bool
+pub fn HParamInfo_Domain::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn HParamInfo_Domain::not_equal(Self, Self) -> Bool
+pub fn HParamInfo_Domain::to_json(Self) -> @json.Json
+pub fn HParamInfo_Domain::to_repr(Self) -> @debug.Repr
+pub impl Default for HParamInfo_Domain
+pub impl @json.FromJson for HParamInfo_Domain
+pub impl @json.ToJson for HParamInfo_Domain
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HParamsPluginData {
+  mut version : Int32
+  mut data : HParamsPluginData_Data
+}
+#alias(new, deprecated)
+pub fn HParamsPluginData::HParamsPluginData(Int32, data? : HParamsPluginData_Data) -> Self
+pub fn HParamsPluginData::default() -> Self
+#deprecated
+pub fn HParamsPluginData::equal(Self, Self) -> Bool
+pub fn HParamsPluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn HParamsPluginData::not_equal(Self, Self) -> Bool
+pub fn HParamsPluginData::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn HParamsPluginData::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn HParamsPluginData::size_of(Self) -> UInt32
+pub fn HParamsPluginData::to_json(Self) -> @json.Json
+pub fn HParamsPluginData::to_repr(Self) -> @debug.Repr
+pub fn HParamsPluginData::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for HParamsPluginData
+pub impl @json.FromJson for HParamsPluginData
+pub impl @json.ToJson for HParamsPluginData
+pub impl @moonbitlang/protobuf.AsyncRead for HParamsPluginData
+pub impl @moonbitlang/protobuf.AsyncWrite for HParamsPluginData
+pub impl @moonbitlang/protobuf.Read for HParamsPluginData
+pub impl @moonbitlang/protobuf.Sized for HParamsPluginData
+pub impl @moonbitlang/protobuf.Write for HParamsPluginData
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HParamsPluginData_Data {
+  Experiment(Experiment)
+  SessionStartInfo(SessionStartInfo)
+  SessionEndInfo(SessionEndInfo)
+  NotSet
+}
+pub fn HParamsPluginData_Data::default() -> Self
+#deprecated
+pub fn HParamsPluginData_Data::equal(Self, Self) -> Bool
+pub fn HParamsPluginData_Data::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn HParamsPluginData_Data::not_equal(Self, Self) -> Bool
+pub fn HParamsPluginData_Data::to_json(Self) -> @json.Json
+pub fn HParamsPluginData_Data::to_repr(Self) -> @debug.Repr
+pub impl Default for HParamsPluginData_Data
+pub impl @json.FromJson for HParamsPluginData_Data
+pub impl @json.ToJson for HParamsPluginData_Data
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Interval {
+  mut min_value : Double
+  mut max_value : Double
+}
+#alias(new, deprecated)
+pub fn Interval::Interval(Double, Double) -> Self
+pub fn Interval::default() -> Self
+#deprecated
+pub fn Interval::equal(Self, Self) -> Bool
+pub fn Interval::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Interval::not_equal(Self, Self) -> Bool
+pub fn Interval::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn Interval::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn Interval::size_of(Self) -> UInt32
+pub fn Interval::to_json(Self) -> @json.Json
+pub fn Interval::to_repr(Self) -> @debug.Repr
+pub fn Interval::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for Interval
+pub impl @json.FromJson for Interval
+pub impl @json.ToJson for Interval
+pub impl @moonbitlang/protobuf.AsyncRead for Interval
+pub impl @moonbitlang/protobuf.AsyncWrite for Interval
+pub impl @moonbitlang/protobuf.Read for Interval
+pub impl @moonbitlang/protobuf.Sized for Interval
+pub impl @moonbitlang/protobuf.Write for Interval
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ListMetricEvalsRequest {
+  mut experiment_name : String
+  mut session_name : String
+  mut metric_name : MetricName?
+}
+#alias(new, deprecated)
+pub fn ListMetricEvalsRequest::ListMetricEvalsRequest(String, String, metric_name? : MetricName) -> Self
+pub fn ListMetricEvalsRequest::default() -> Self
+#deprecated
+pub fn ListMetricEvalsRequest::equal(Self, Self) -> Bool
+pub fn ListMetricEvalsRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ListMetricEvalsRequest::not_equal(Self, Self) -> Bool
+pub fn ListMetricEvalsRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn ListMetricEvalsRequest::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn ListMetricEvalsRequest::size_of(Self) -> UInt32
+pub fn ListMetricEvalsRequest::to_json(Self) -> @json.Json
+pub fn ListMetricEvalsRequest::to_repr(Self) -> @debug.Repr
+pub fn ListMetricEvalsRequest::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for ListMetricEvalsRequest
+pub impl @json.FromJson for ListMetricEvalsRequest
+pub impl @json.ToJson for ListMetricEvalsRequest
+pub impl @moonbitlang/protobuf.AsyncRead for ListMetricEvalsRequest
+pub impl @moonbitlang/protobuf.AsyncWrite for ListMetricEvalsRequest
+pub impl @moonbitlang/protobuf.Read for ListMetricEvalsRequest
+pub impl @moonbitlang/protobuf.Sized for ListMetricEvalsRequest
+pub impl @moonbitlang/protobuf.Write for ListMetricEvalsRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ListSessionGroupsRequest {
+  mut experiment_name : String
+  mut allowed_statuses : Array[Status]
+  mut col_params : Array[ColParams]
+  mut aggregation_type : AggregationType
+  mut aggregation_metric : MetricName?
+  mut start_index : Int32
+  mut slice_size : Int32
+}
+#alias(new, deprecated)
+pub fn ListSessionGroupsRequest::ListSessionGroupsRequest(String, Array[Status], Array[ColParams], AggregationType, aggregation_metric? : MetricName, Int32, Int32) -> Self
+pub fn ListSessionGroupsRequest::default() -> Self
+#deprecated
+pub fn ListSessionGroupsRequest::equal(Self, Self) -> Bool
+pub fn ListSessionGroupsRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ListSessionGroupsRequest::not_equal(Self, Self) -> Bool
+pub fn ListSessionGroupsRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn ListSessionGroupsRequest::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn ListSessionGroupsRequest::size_of(Self) -> UInt32
+pub fn ListSessionGroupsRequest::to_json(Self) -> @json.Json
+pub fn ListSessionGroupsRequest::to_repr(Self) -> @debug.Repr
+pub fn ListSessionGroupsRequest::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for ListSessionGroupsRequest
+pub impl @json.FromJson for ListSessionGroupsRequest
+pub impl @json.ToJson for ListSessionGroupsRequest
+pub impl @moonbitlang/protobuf.AsyncRead for ListSessionGroupsRequest
+pub impl @moonbitlang/protobuf.AsyncWrite for ListSessionGroupsRequest
+pub impl @moonbitlang/protobuf.Read for ListSessionGroupsRequest
+pub impl @moonbitlang/protobuf.Sized for ListSessionGroupsRequest
+pub impl @moonbitlang/protobuf.Write for ListSessionGroupsRequest
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ListSessionGroupsResponse {
+  mut session_groups : Array[SessionGroup]
+  mut total_size : Int32
+}
+#alias(new, deprecated)
+pub fn ListSessionGroupsResponse::ListSessionGroupsResponse(Array[SessionGroup], Int32) -> Self
+pub fn ListSessionGroupsResponse::default() -> Self
+#deprecated
+pub fn ListSessionGroupsResponse::equal(Self, Self) -> Bool
+pub fn ListSessionGroupsResponse::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn ListSessionGroupsResponse::not_equal(Self, Self) -> Bool
+pub fn ListSessionGroupsResponse::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn ListSessionGroupsResponse::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn ListSessionGroupsResponse::size_of(Self) -> UInt32
+pub fn ListSessionGroupsResponse::to_json(Self) -> @json.Json
+pub fn ListSessionGroupsResponse::to_repr(Self) -> @debug.Repr
+pub fn ListSessionGroupsResponse::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for ListSessionGroupsResponse
+pub impl @json.FromJson for ListSessionGroupsResponse
+pub impl @json.ToJson for ListSessionGroupsResponse
+pub impl @moonbitlang/protobuf.AsyncRead for ListSessionGroupsResponse
+pub impl @moonbitlang/protobuf.AsyncWrite for ListSessionGroupsResponse
+pub impl @moonbitlang/protobuf.Read for ListSessionGroupsResponse
+pub impl @moonbitlang/protobuf.Sized for ListSessionGroupsResponse
+pub impl @moonbitlang/protobuf.Write for ListSessionGroupsResponse
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MetricInfo {
+  mut name : MetricName?
+  mut display_name : String
+  mut description : String
+  mut dataset_type : DatasetType
+}
+#alias(new, deprecated)
+pub fn MetricInfo::MetricInfo(name? : MetricName, String, String, DatasetType) -> Self
+pub fn MetricInfo::default() -> Self
+#deprecated
+pub fn MetricInfo::equal(Self, Self) -> Bool
+pub fn MetricInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MetricInfo::not_equal(Self, Self) -> Bool
+pub fn MetricInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn MetricInfo::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn MetricInfo::size_of(Self) -> UInt32
+pub fn MetricInfo::to_json(Self) -> @json.Json
+pub fn MetricInfo::to_repr(Self) -> @debug.Repr
+pub fn MetricInfo::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for MetricInfo
+pub impl @json.FromJson for MetricInfo
+pub impl @json.ToJson for MetricInfo
+pub impl @moonbitlang/protobuf.AsyncRead for MetricInfo
+pub impl @moonbitlang/protobuf.AsyncWrite for MetricInfo
+pub impl @moonbitlang/protobuf.Read for MetricInfo
+pub impl @moonbitlang/protobuf.Sized for MetricInfo
+pub impl @moonbitlang/protobuf.Write for MetricInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MetricName {
+  mut group : String
+  mut tag : String
+}
+#alias(new, deprecated)
+pub fn MetricName::MetricName(String, String) -> Self
+pub fn MetricName::default() -> Self
+#deprecated
+pub fn MetricName::equal(Self, Self) -> Bool
+pub fn MetricName::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MetricName::not_equal(Self, Self) -> Bool
+pub fn MetricName::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn MetricName::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn MetricName::size_of(Self) -> UInt32
+pub fn MetricName::to_json(Self) -> @json.Json
+pub fn MetricName::to_repr(Self) -> @debug.Repr
+pub fn MetricName::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for MetricName
+pub impl @json.FromJson for MetricName
+pub impl @json.ToJson for MetricName
+pub impl @moonbitlang/protobuf.AsyncRead for MetricName
+pub impl @moonbitlang/protobuf.AsyncWrite for MetricName
+pub impl @moonbitlang/protobuf.Read for MetricName
+pub impl @moonbitlang/protobuf.Sized for MetricName
+pub impl @moonbitlang/protobuf.Write for MetricName
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MetricValue {
+  mut name : MetricName?
+  mut value : Double
+  mut training_step : Int32
+  mut wall_time_secs : Double
+}
+#alias(new, deprecated)
+pub fn MetricValue::MetricValue(name? : MetricName, Double, Int32, Double) -> Self
+pub fn MetricValue::default() -> Self
+#deprecated
+pub fn MetricValue::equal(Self, Self) -> Bool
+pub fn MetricValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn MetricValue::not_equal(Self, Self) -> Bool
+pub fn MetricValue::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn MetricValue::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn MetricValue::size_of(Self) -> UInt32
+pub fn MetricValue::to_json(Self) -> @json.Json
+pub fn MetricValue::to_repr(Self) -> @debug.Repr
+pub fn MetricValue::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for MetricValue
+pub impl @json.FromJson for MetricValue
+pub impl @json.ToJson for MetricValue
+pub impl @moonbitlang/protobuf.AsyncRead for MetricValue
+pub impl @moonbitlang/protobuf.AsyncWrite for MetricValue
+pub impl @moonbitlang/protobuf.Read for MetricValue
+pub impl @moonbitlang/protobuf.Sized for MetricValue
+pub impl @moonbitlang/protobuf.Write for MetricValue
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Session {
+  mut name : String
+  mut start_time_secs : Double
+  mut end_time_secs : Double
+  mut status : Status
+  mut model_uri : String
+  mut metric_values : Array[MetricValue]
+  mut monitor_url : String
+}
+#alias(new, deprecated)
+pub fn Session::Session(String, Double, Double, Status, String, Array[MetricValue], String) -> Self
+pub fn Session::default() -> Self
+#deprecated
+pub fn Session::equal(Self, Self) -> Bool
+pub fn Session::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Session::not_equal(Self, Self) -> Bool
+pub fn Session::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn Session::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn Session::size_of(Self) -> UInt32
+pub fn Session::to_json(Self) -> @json.Json
+pub fn Session::to_repr(Self) -> @debug.Repr
+pub fn Session::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for Session
+pub impl @json.FromJson for Session
+pub impl @json.ToJson for Session
+pub impl @moonbitlang/protobuf.AsyncRead for Session
+pub impl @moonbitlang/protobuf.AsyncWrite for Session
+pub impl @moonbitlang/protobuf.Read for Session
+pub impl @moonbitlang/protobuf.Sized for Session
+pub impl @moonbitlang/protobuf.Write for Session
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionEndInfo {
+  mut status : Status
+  mut end_time_secs : Double
+}
+#alias(new, deprecated)
+pub fn SessionEndInfo::SessionEndInfo(Status, Double) -> Self
+pub fn SessionEndInfo::default() -> Self
+#deprecated
+pub fn SessionEndInfo::equal(Self, Self) -> Bool
+pub fn SessionEndInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionEndInfo::not_equal(Self, Self) -> Bool
+pub fn SessionEndInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn SessionEndInfo::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn SessionEndInfo::size_of(Self) -> UInt32
+pub fn SessionEndInfo::to_json(Self) -> @json.Json
+pub fn SessionEndInfo::to_repr(Self) -> @debug.Repr
+pub fn SessionEndInfo::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for SessionEndInfo
+pub impl @json.FromJson for SessionEndInfo
+pub impl @json.ToJson for SessionEndInfo
+pub impl @moonbitlang/protobuf.AsyncRead for SessionEndInfo
+pub impl @moonbitlang/protobuf.AsyncWrite for SessionEndInfo
+pub impl @moonbitlang/protobuf.Read for SessionEndInfo
+pub impl @moonbitlang/protobuf.Sized for SessionEndInfo
+pub impl @moonbitlang/protobuf.Write for SessionEndInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionGroup {
+  mut name : String
+  mut hparams : Map[String, @moonbitlang/protobuf/google/protobuf.Value]
+  mut metric_values : Array[MetricValue]
+  mut sessions : Array[Session]
+  mut monitor_url : String
+}
+#alias(new, deprecated)
+pub fn SessionGroup::SessionGroup(String, Map[String, @moonbitlang/protobuf/google/protobuf.Value], Array[MetricValue], Array[Session], String) -> Self
+pub fn SessionGroup::default() -> Self
+#deprecated
+pub fn SessionGroup::equal(Self, Self) -> Bool
+pub fn SessionGroup::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionGroup::not_equal(Self, Self) -> Bool
+pub fn SessionGroup::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn SessionGroup::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn SessionGroup::size_of(Self) -> UInt32
+pub fn SessionGroup::to_json(Self) -> @json.Json
+pub fn SessionGroup::to_repr(Self) -> @debug.Repr
+pub fn SessionGroup::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for SessionGroup
+pub impl @json.FromJson for SessionGroup
+pub impl @json.ToJson for SessionGroup
+pub impl @moonbitlang/protobuf.AsyncRead for SessionGroup
+pub impl @moonbitlang/protobuf.AsyncWrite for SessionGroup
+pub impl @moonbitlang/protobuf.Read for SessionGroup
+pub impl @moonbitlang/protobuf.Sized for SessionGroup
+pub impl @moonbitlang/protobuf.Write for SessionGroup
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionGroup_HparamsEntry {
+  mut key : String
+  mut value : @moonbitlang/protobuf/google/protobuf.Value
+}
+#alias(new, deprecated)
+pub fn SessionGroup_HparamsEntry::SessionGroup_HparamsEntry(String, @moonbitlang/protobuf/google/protobuf.Value) -> Self
+pub fn SessionGroup_HparamsEntry::default() -> Self
+#deprecated
+pub fn SessionGroup_HparamsEntry::equal(Self, Self) -> Bool
+pub fn SessionGroup_HparamsEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionGroup_HparamsEntry::not_equal(Self, Self) -> Bool
+pub fn SessionGroup_HparamsEntry::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn SessionGroup_HparamsEntry::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn SessionGroup_HparamsEntry::size_of(Self) -> UInt32
+pub fn SessionGroup_HparamsEntry::to_json(Self) -> @json.Json
+pub fn SessionGroup_HparamsEntry::to_repr(Self) -> @debug.Repr
+pub fn SessionGroup_HparamsEntry::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for SessionGroup_HparamsEntry
+pub impl @json.FromJson for SessionGroup_HparamsEntry
+pub impl @json.ToJson for SessionGroup_HparamsEntry
+pub impl @moonbitlang/protobuf.AsyncRead for SessionGroup_HparamsEntry
+pub impl @moonbitlang/protobuf.AsyncWrite for SessionGroup_HparamsEntry
+pub impl @moonbitlang/protobuf.Read for SessionGroup_HparamsEntry
+pub impl @moonbitlang/protobuf.Sized for SessionGroup_HparamsEntry
+pub impl @moonbitlang/protobuf.Write for SessionGroup_HparamsEntry
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionStartInfo {
+  mut hparams : Map[String, @moonbitlang/protobuf/google/protobuf.Value]
+  mut model_uri : String
+  mut monitor_url : String
+  mut group_name : String
+  mut start_time_secs : Double
+}
+#alias(new, deprecated)
+pub fn SessionStartInfo::SessionStartInfo(Map[String, @moonbitlang/protobuf/google/protobuf.Value], String, String, String, Double) -> Self
+pub fn SessionStartInfo::default() -> Self
+#deprecated
+pub fn SessionStartInfo::equal(Self, Self) -> Bool
+pub fn SessionStartInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionStartInfo::not_equal(Self, Self) -> Bool
+pub fn SessionStartInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn SessionStartInfo::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn SessionStartInfo::size_of(Self) -> UInt32
+pub fn SessionStartInfo::to_json(Self) -> @json.Json
+pub fn SessionStartInfo::to_repr(Self) -> @debug.Repr
+pub fn SessionStartInfo::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for SessionStartInfo
+pub impl @json.FromJson for SessionStartInfo
+pub impl @json.ToJson for SessionStartInfo
+pub impl @moonbitlang/protobuf.AsyncRead for SessionStartInfo
+pub impl @moonbitlang/protobuf.AsyncWrite for SessionStartInfo
+pub impl @moonbitlang/protobuf.Read for SessionStartInfo
+pub impl @moonbitlang/protobuf.Sized for SessionStartInfo
+pub impl @moonbitlang/protobuf.Write for SessionStartInfo
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SessionStartInfo_HparamsEntry {
+  mut key : String
+  mut value : @moonbitlang/protobuf/google/protobuf.Value
+}
+#alias(new, deprecated)
+pub fn SessionStartInfo_HparamsEntry::SessionStartInfo_HparamsEntry(String, @moonbitlang/protobuf/google/protobuf.Value) -> Self
+pub fn SessionStartInfo_HparamsEntry::default() -> Self
+#deprecated
+pub fn SessionStartInfo_HparamsEntry::equal(Self, Self) -> Bool
+pub fn SessionStartInfo_HparamsEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SessionStartInfo_HparamsEntry::not_equal(Self, Self) -> Bool
+pub fn SessionStartInfo_HparamsEntry::read(&@moonbitlang/protobuf.Reader) -> Self raise
+pub fn SessionStartInfo_HparamsEntry::read_with_limit(@moonbitlang/protobuf.LimitedReader[&@moonbitlang/protobuf.Reader]) -> Self raise
+pub fn SessionStartInfo_HparamsEntry::size_of(Self) -> UInt32
+pub fn SessionStartInfo_HparamsEntry::to_json(Self) -> @json.Json
+pub fn SessionStartInfo_HparamsEntry::to_repr(Self) -> @debug.Repr
+pub fn SessionStartInfo_HparamsEntry::write(Self, &@moonbitlang/protobuf.Writer) -> Unit raise
+pub impl Default for SessionStartInfo_HparamsEntry
+pub impl @json.FromJson for SessionStartInfo_HparamsEntry
+pub impl @json.ToJson for SessionStartInfo_HparamsEntry
+pub impl @moonbitlang/protobuf.AsyncRead for SessionStartInfo_HparamsEntry
+pub impl @moonbitlang/protobuf.AsyncWrite for SessionStartInfo_HparamsEntry
+pub impl @moonbitlang/protobuf.Read for SessionStartInfo_HparamsEntry
+pub impl @moonbitlang/protobuf.Sized for SessionStartInfo_HparamsEntry
+pub impl @moonbitlang/protobuf.Write for SessionStartInfo_HparamsEntry
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SortOrder {
+  ORDER_UNSPECIFIED
+  ORDER_ASC
+  ORDER_DESC
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn SortOrder::default() -> Self
+#deprecated
+pub fn SortOrder::equal(Self, Self) -> Bool
+pub fn SortOrder::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn SortOrder::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn SortOrder::not_equal(Self, Self) -> Bool
+pub fn SortOrder::size_of(Self) -> UInt32
+pub fn SortOrder::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub fn SortOrder::to_json(Self) -> @json.Json
+pub fn SortOrder::to_repr(Self) -> @debug.Repr
+pub impl Default for SortOrder
+pub impl @json.FromJson for SortOrder
+pub impl @json.ToJson for SortOrder
+pub impl @moonbitlang/protobuf.Sized for SortOrder
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Status {
+  STATUS_UNKNOWN
+  STATUS_SUCCESS
+  STATUS_FAILURE
+  STATUS_RUNNING
+  Unknown(@moonbitlang/protobuf.Enum)
+}
+pub fn Status::default() -> Self
+#deprecated
+pub fn Status::equal(Self, Self) -> Bool
+pub fn Status::from_enum(@moonbitlang/protobuf.Enum) -> Self
+pub fn Status::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+#deprecated
+pub fn Status::not_equal(Self, Self) -> Bool
+pub fn Status::size_of(Self) -> UInt32
+pub fn Status::to_enum(Self) -> @moonbitlang/protobuf.Enum
+pub fn Status::to_json(Self) -> @json.Json
+pub fn Status::to_repr(Self) -> @debug.Repr
+pub impl Default for Status
+pub impl @json.FromJson for Status
+pub impl @json.ToJson for Status
+pub impl @moonbitlang/protobuf.Sized for Status
+
+// Type aliases
+
+// Traits
