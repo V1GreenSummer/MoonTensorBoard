@@ -1,0 +1,70 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/graph/mtorch"
+
+import {
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/record",
+  "walkzzz/torch/nn",
+  "walkzzz/torch/tensor",
+}
+
+// Values
+pub fn trace_size(Array[Int32]) -> Int32 raise @record.LogError
+
+// Errors
+
+// Types and methods
+pub(all) struct GraphSink {
+  tensorboardx : Bool
+  prepare : async () -> Unit
+  publish : async (Bytes, Bytes, Int64, Double) -> Unit
+}
+pub async fn GraphSink::add_model(Self, (Trace) -> Array[TraceValue] raise, tuple_output? : Bool, step~ : Int64, walltime~ : Double) -> Array[@numeric.NumericArray]
+pub async fn GraphSink::add_mtorch_attention(Self, @nn.MultiheadAttention, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_fused_self_attention(Self, @tensor.Tensor, heads~ : Int32, in_proj_weight~ : @tensor.Tensor, in_proj_bias~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, out_proj_bias~ : @tensor.Tensor, attn_mask? : @tensor.Tensor, key_padding_mask? : @tensor.Tensor, need_weights? : Bool, average_attn_weights? : Bool, step~ : Int64, walltime~ : Double) -> (@tensor.Tensor, @tensor.Tensor?)
+pub async fn[T : MTorchContainer] GraphSink::add_mtorch_graph(Self, T, @tensor.Tensor, submodules? : Array[@nn.Sequential], transformers? : Array[@nn.TransformerBlock], module_lists? : Array[@nn.ModuleList], eval_dropout? : Bool, padding_idx? : Int32, max_norm? : Double, norm_type? : Double, scale_grad_by_freq? : Bool, sparse_grad? : (MTorchSparseGradient) -> Unit, flattens? : Array[(@nn.Flatten, Int32)], norms? : Array[MTorchNorm], batch_norms? : Array[MTorchBatchNorm], step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_gru_cell(Self, @nn.GRUCell, @tensor.Tensor, state? : @tensor.Tensor, step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_lstm_cell(Self, @nn.LSTMCell, @tensor.Tensor, state? : (@tensor.Tensor, @tensor.Tensor), step~ : Int64, walltime~ : Double) -> (@tensor.Tensor, @tensor.Tensor)
+pub async fn GraphSink::add_mtorch_module(Self, &@nn.Module, @tensor.Tensor, eval_dropout? : Bool, padding_idx? : Int32, max_norm? : Double, norm_type? : Double, scale_grad_by_freq? : Bool, sparse_grad? : (MTorchSparseGradient) -> Unit, flattens? : Array[(@nn.Flatten, Int32)], norms? : Array[MTorchNorm], batch_norms? : Array[MTorchBatchNorm], step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_packed_attention(Self, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, heads~ : Int32, in_proj_weight~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, in_proj_bias? : @tensor.Tensor, out_proj_bias? : @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_separate_attention(Self, @tensor.Tensor, @tensor.Tensor, @tensor.Tensor, heads~ : Int32, q_proj_weight~ : @tensor.Tensor, k_proj_weight~ : @tensor.Tensor, v_proj_weight~ : @tensor.Tensor, out_proj_weight~ : @tensor.Tensor, in_proj_bias? : @tensor.Tensor, out_proj_bias? : @tensor.Tensor, attn_mask? : @tensor.Tensor, is_causal? : Bool, on_weights? : (@tensor.Tensor) -> Unit, average_attn_weights? : Bool, step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+pub async fn GraphSink::add_mtorch_transformer(Self, @nn.TransformerBlock, @tensor.Tensor, step~ : Int64, walltime~ : Double) -> @tensor.Tensor
+
+pub(all) enum MTorchBatchNorm {
+  Batch1d(@nn.BatchNorm1d)
+  Batch2d(@nn.BatchNorm2d)
+}
+
+pub(all) enum MTorchNorm {
+  Layer(@nn.LayerNorm)
+  Group(@nn.GroupNorm)
+}
+
+pub struct MTorchSparseGradient {
+  shape : Array[Int32]
+  rows : Array[Int32]
+  data : Array[Double]
+}
+pub fn MTorchSparseGradient::indices(Self) -> @numeric.NumericArray raise @record.LogError
+pub fn MTorchSparseGradient::values(Self) -> @numeric.NumericArray raise @record.LogError
+
+pub struct Trace {
+  // private fields
+}
+pub fn Trace::apply(Self, String, String, Array[TraceValue], (Array[@numeric.NumericArray]) -> @numeric.NumericArray raise, description? : String) -> TraceValue raise
+pub fn[T : @numeric.NumericSource] Trace::input(Self, String, T) -> TraceValue raise @record.LogError
+
+pub struct TraceValue {
+  name : String
+  data : @numeric.NumericArray
+  // private fields
+}
+
+// Type aliases
+
+// Traits
+pub trait MTorchContainer {
+  fn ordered_modules(Self) -> (&@nn.Module, Array[&@nn.Module])
+}
+pub impl MTorchContainer for @nn.ModuleList
+pub impl MTorchContainer for @nn.Sequential

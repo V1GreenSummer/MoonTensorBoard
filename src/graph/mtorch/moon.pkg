@@ -1,0 +1,10 @@
+import {
+  "V1GreenSummer/moontensorboard/internal/fmtdata",
+  "V1GreenSummer/moontensorboard/graph",
+  "walkzzz/torch/tensor" @mt,
+  "walkzzz/torch/nn" @mtnn,
+  "walkzzz/torch/ops" @mtops,
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/string",
+}
