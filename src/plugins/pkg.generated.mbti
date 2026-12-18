@@ -1,0 +1,45 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/plugins"
+
+import {
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/proto/hparam",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn[T : @numeric.NumericSource, U : @numeric.NumericSource] compute_curve(T, U, num_thresholds? : Int32, weights? : @numeric.NumericArray) -> @numeric.NumericArray raise @record.LogError
+
+pub fn curve_data(@numeric.NumericArray, @numeric.NumericArray, Int32, @numeric.NumericArray?, Bool) -> Array[Array[Double]] raise @record.LogError
+
+pub fn curve_denominator(Double) -> Double
+
+pub fn curve_rows(Array[Double], Array[Double], Int32, Array[Double]?, Bool, @numeric.NumericArray?) -> Array[Array[Double]] raise @record.LogError
+
+pub fn hparam_value(String, @hparam.HParamsPluginData_Data) -> @record.Proto raise @record.LogError
+
+pub fn mesh_json(@json.Json) -> String
+
+pub fn plugin_float_tensor(Array[Double], Array[Int32]) -> @record.Proto
+
+// Errors
+
+// Types and methods
+pub(all) enum Chart {
+  Multiline(Array[String])
+  Margin(String, String, String)
+}
+
+pub(all) enum HParam {
+  Unset
+  Unknown
+  Callable(String)
+  Number(Double)
+  Text(String)
+  Flag(Bool)
+}
+
+// Type aliases
+
+// Traits

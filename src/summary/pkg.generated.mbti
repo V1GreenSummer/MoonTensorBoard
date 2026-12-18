@@ -1,0 +1,81 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/summary"
+
+import {
+  "V1GreenSummer/moontensorboard/event",
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/plugins",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn[T : FigureCanvas] figure_to_image(T, close? : Bool) -> @numeric.NumericArray raise
+
+pub fn figures_to_images(Array[Figure], close? : Bool) -> @numeric.NumericArray raise
+
+// Errors
+
+// Types and methods
+pub struct Figure {
+  // private fields
+}
+pub fn Figure::close(Self) -> Unit
+pub fn Figure::create(() -> @numeric.NumericArray raise, release? : () -> Unit) -> Self
+pub fn Figure::figure_summary(Self, String, Bool, Bool) -> Summary raise
+pub fn Figure::is_closed(Self) -> Bool
+pub fn Figure::render_rgb(Self, Bool) -> @numeric.NumericArray raise
+pub impl FigureCanvas for Figure
+pub impl FigureSource for Figure
+
+pub struct Summary {
+  raw : Bytes
+}
+pub fn[T : @numeric.NumericSource] Summary::array_audio(compat? : Bool, String, T, sample_rate? : Int32, input_warn? : (String) -> Unit, warn? : (String) -> Unit) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource] Summary::array_image(compat? : Bool, String, rescale? : Double, T, input_warn? : (String) -> Unit, dataformats? : String) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource, U : @numeric.NumericSource] Summary::array_image_with_boxes(compat? : Bool, String, rescale? : Double, T, U, labels? : Array[String], input_warn? : (String) -> Unit, dataformats? : String) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource] Summary::array_mesh(compat? : Bool, String, T, faces? : @numeric.NumericArray, colors? : @numeric.NumericArray, input_warn? : (String) -> Unit, config? : @json.Json) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource, U : @numeric.NumericSource] Summary::array_pr_curve(compat? : Bool, String, T, U, thresholds? : Int32, weights? : @numeric.NumericArray) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource] Summary::array_pr_curve_raw(compat? : Bool, String, T, thresholds? : Int32, weights? : &@numeric.NumericSource) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource] Summary::array_video(compat? : Bool, String, T, input_warn? : (String) -> Unit, dataformats? : String, frame_rate? : Double) -> Self raise @record.LogError
+pub fn Summary::audio(compat? : Bool, String, Array[Double], sample_rate? : Int32, input_warn? : (String) -> Unit, warn? : (String) -> Unit, channels? : Int32) -> Self raise @record.LogError
+pub fn Summary::custom_scalars(Map[String, Map[String, @plugins.Chart]]) -> Self raise @record.LogError
+pub fn Summary::encoded_image(compat? : Bool, String, Bytes, width~ : Int32, height~ : Int32, channels~ : Int32) -> Self raise @record.LogError
+pub fn Summary::event(Self, step? : Int64, walltime? : Double) -> @event.Event raise @record.LogError
+pub fn Summary::histogram(compat? : Bool, String, Array[Double], bins? : Int32, edges? : Array[Double], estimator? : String, max_bins? : Int32) -> Self raise @record.LogError
+pub fn Summary::histogram_raw(compat? : Bool, String, @numeric.Histogram) -> Self raise @record.LogError
+pub fn Summary::hparams(Map[String, @plugins.HParam], Map[String, Double], compat? : Bool, input_warn? : (String) -> Unit) -> (Self, Self, Self) raise @record.LogError
+pub fn Summary::hparams_labels(Map[String, @plugins.HParam], Array[String], compat? : Bool, input_warn? : (String) -> Unit) -> (Self, Self, Self) raise @record.LogError
+pub fn Summary::image(compat? : Bool, String, rescale? : Double, Bytes, width~ : Int32, height~ : Int32, channels? : Int32, dataformats? : String) -> Self raise @record.LogError
+pub fn Summary::image_boxes(compat? : Bool, String, rescale? : Double, Bytes, Array[@numeric.Box], width~ : Int32, height~ : Int32, dataformats? : String, thickness? : Int32, labels? : Array[String], text_color? : Bytes, color? : Bytes) -> Self raise @record.LogError
+pub fn Summary::image_tensor(compat? : Bool, String, rescale? : Double, Bytes, shape~ : Array[Int32], dataformats? : String) -> Self raise @record.LogError
+pub fn Summary::images(compat? : Bool, String, rescale? : Double, Array[Bytes], width~ : Int32, height~ : Int32, channels? : Int32, columns? : Int32, dataformats? : String) -> Self raise @record.LogError
+pub fn Summary::merge(Array[Self]) -> Self
+pub fn Summary::mesh(compat? : Bool, String, Array[Double], batch_size? : Int32, faces? : Array[Int32], colors? : Bytes, input_warn? : (String) -> Unit, config? : @json.Json) -> Self raise @record.LogError
+pub fn Summary::mesh_components(compat? : Bool, String, vertices? : @numeric.NumericArray, faces? : @numeric.NumericArray, colors? : @numeric.NumericArray, input_warn? : (String) -> Unit, config? : @json.Json) -> Self raise @record.LogError
+pub fn[T : @numeric.NumericSource] Summary::numeric_tensor(String, T) -> Self raise @record.LogError
+pub fn Summary::parse(Bytes) -> Self raise @record.LogError
+pub fn Summary::pr_curve(compat? : Bool, String, Array[Bool], Array[Double], thresholds? : Int32, weights? : Array[Double]) -> Self raise @record.LogError
+pub fn Summary::pr_curve_raw(compat? : Bool, String, Array[Array[Double]], thresholds? : Int32, weights? : &@numeric.NumericSource) -> Self raise @record.LogError
+pub fn Summary::pr_curve_raw_components(compat? : Bool, String, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, &@numeric.NumericSource, thresholds? : Int32, weights? : &@numeric.NumericSource) -> Self raise @record.LogError
+pub fn Summary::scalar(compat? : Bool, String, Double, display_name? : String, summary_description? : String, input_warn? : (String) -> Unit) -> Self raise @record.LogError
+pub fn Summary::tensor(String, Array[Double], shape~ : Array[Int32]) -> Self raise @record.LogError
+pub fn Summary::text(compat? : Bool, String, String) -> Self raise @record.LogError
+pub fn Summary::values(Self) -> Array[@event.SummaryValue] raise @record.LogError
+pub fn Summary::video(compat? : Bool, String, Array[Bytes], width~ : Int32, height~ : Int32, fps? : Int32, frame_rate? : Double, source_channels? : Int32) -> Self raise @record.LogError
+pub fn Summary::video_tensor(compat? : Bool, String, Bytes, shape~ : Array[Int32], dataformats? : String, frame_rate? : Double) -> Self raise @record.LogError
+pub fn Summary::videos(compat? : Bool, String, Array[Array[Bytes]], width~ : Int32, height~ : Int32, channels? : Int32, dataformats? : String, fps? : Int32, frame_rate? : Double) -> Self raise @record.LogError
+
+// Type aliases
+
+// Traits
+pub(open) trait FigureCanvas {
+  fn render_rgb(Self, Bool) -> @numeric.NumericArray raise
+}
+pub impl FigureCanvas for Array[Figure]
+
+pub(open) trait FigureSource {
+  fn figure_summary(Self, String, Bool, Bool) -> Summary raise
+}
+pub impl FigureSource for Bytes
+pub impl FigureSource for Array[Figure]
