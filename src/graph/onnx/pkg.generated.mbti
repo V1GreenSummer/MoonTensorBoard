@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/graph/onnx"
+
+import {
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/protobuf",
+}
+
+// Values
+pub async fn load_onnx_graph(String, tensorboardx? : Bool, max_external_bytes? : Int64) -> Bytes
+
+pub fn onnx_graph(Bytes, tensorboardx? : Bool, format? : String, external_data? : Map[String, Bytes], max_external_bytes? : Int64) -> Bytes raise @record.LogError
+
+pub fn[T : @protobuf.Write] parse_onnx_graph(T) -> Bytes raise @record.LogError
+
+pub fn parse_onnx_graph_bytes(Bytes) -> Bytes raise @record.LogError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

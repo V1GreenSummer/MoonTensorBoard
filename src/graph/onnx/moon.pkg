@@ -1,0 +1,21 @@
+import {
+  "moonbitlang/core/encoding/base64",
+  "V1GreenSummer/moontensorboard/internal/decimal",
+  "V1GreenSummer/moontensorboard/internal/fmtdata",
+  "moonbitlang/core/async/fs",
+  "V1GreenSummer/moontensorboard/graph",
+  "moonbitlang/core/json",
+  "moonbitlang/protobuf",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/string",
+  "moonbitlang/core/encoding/utf8",
+}
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/aqueue",
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/os_error",
+  ],
+)

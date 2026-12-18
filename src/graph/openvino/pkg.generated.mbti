@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/graph/openvino"
+
+import {
+  "V1GreenSummer/moontensorboard/graph",
+  "V1GreenSummer/moontensorboard/record",
+}
+
+// Values
+pub fn ir_decode(Bytes) -> String raise @record.LogError
+
+pub async fn load_openvino_graph(String, tensorboardx? : Bool) -> Bytes
+
+pub fn openvino_graph(String) -> Array[@graph.GraphNode] raise @record.LogError
+
+pub fn openvino_graph_def(String, Bool) -> Bytes raise @record.LogError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

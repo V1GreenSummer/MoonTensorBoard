@@ -1,0 +1,32 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/graph"
+
+import {
+  "V1GreenSummer/moontensorboard/record",
+}
+
+// Values
+pub fn finish_graph(@record.Proto) -> Bytes
+
+pub fn graph_attr(@record.Proto, String, @record.Proto) -> Unit
+
+pub fn graph_nodes_bytes(Array[GraphNode]) -> Bytes raise @record.LogError
+
+pub fn legacy_node(@record.Proto, String, String, Array[String], String) -> Unit
+
+pub fn repeated_bytes(BytesView, Int32) -> Array[BytesView] raise @record.LogError
+
+pub fn string_field(BytesView, Int32) -> String raise @record.LogError
+
+// Errors
+
+// Types and methods
+pub(all) struct GraphNode {
+  name : String
+  op : String
+  inputs : Array[String]
+}
+
+// Type aliases
+
+// Traits

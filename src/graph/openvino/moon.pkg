@@ -1,0 +1,17 @@
+import {
+  "moonbitlang/core/async/fs",
+  "V1GreenSummer/moontensorboard/graph",
+  "V1GreenSummer/moontensorboard/record",
+  "moonbitlang/core/encoding/utf16",
+  "moonbitlang/core/encoding/utf8",
+  "Milky2018/xml",
+}
+
+options(
+  "allow-experimental-packages": [
+    "moonbitlang/core/async",
+    "moonbitlang/core/async/aqueue",
+    "moonbitlang/core/async/fs",
+    "moonbitlang/core/async/os_error",
+  ],
+)
