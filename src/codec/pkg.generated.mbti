@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "V1GreenSummer/moontensorboard/codec"
+
+import {
+  "V1GreenSummer/moontensorboard/numeric",
+  "V1GreenSummer/moontensorboard/summary",
+}
+
+// Values
+pub fn decode_animation(Bytes) -> Animation raise
+
+pub fn decode_figure(Bytes) -> @summary.Figure raise
+
+pub fn decode_image(Bytes, keep_alpha? : Bool) -> @numeric.NumericArray raise
+
+pub async fn read_figure(String) -> @summary.Figure
+
+// Errors
+
+// Types and methods
+pub struct Animation {
+  video : @numeric.NumericArray
+  delays_ms : Array[Int32]
+}
+
+// Type aliases
+
+// Traits

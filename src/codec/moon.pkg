@@ -1,0 +1,9 @@
+import {
+  "V1GreenSummer/moontensorboard" @tb,
+  "mizchi/image",
+  "moonbitlang/core/async/fs",
+}
+
+options(
+  "allow-experimental-packages": [ "moonbitlang/core/async/fs" ],
+)
