@@ -16,8 +16,6 @@ import {
 }
 
 // Values
-pub let __version__ : String
-
 pub fn check_nan(@numeric.NumericArray, warn? : (String) -> Unit) -> @numeric.NumericArray raise @record.LogError
 
 pub fn[T : @numeric.NumericSource, U : @numeric.NumericSource] compute_curve(T, U, num_thresholds? : Int32, weights? : @numeric.NumericArray) -> @numeric.NumericArray raise @record.LogError

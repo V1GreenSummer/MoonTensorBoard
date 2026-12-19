@@ -6,6 +6,10 @@ license = "MIT"
 
 readme = "README.md"
 
+repository = "https://github.com/V1GreenSummer/MoonTensorBoard"
+
+keywords = [ "tensorboard", "tensorboardx", "machine-learning", "logging" ]
+
 source = "src"
 
 description = "Native MoonBit port of tensorboardX with event reading and Projector support"
