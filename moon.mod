@@ -1,6 +1,6 @@
 name = "V1GreenSummer/moontensorboard"
 
-version = "0.177.0"
+version = "0.1.0"
 
 license = "MIT"
 
