@@ -16,7 +16,7 @@ fn single_summary(v : Proto) -> Summary {
 pub fn Summary::merge(parts : Array[Summary]) -> Summary {
   let out = Buffer()
   for part in parts {
-    out.write_bytes(part.raw)
+    out.write_bytesview(part.raw)
   }
   { raw: out.to_bytes(), }
 }

@@ -21,7 +21,7 @@ pub fn AttrValue::AttrValue(value? : AttrValue_Value) -> Self
 pub fn AttrValue::default() -> Self
 #deprecated
 pub fn AttrValue::equal(Self, Self) -> Bool
-pub fn AttrValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AttrValue::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn AttrValue::not_equal(Self, Self) -> Bool
 pub fn AttrValue::read(&@protobuf.Reader) -> Self raise
@@ -55,7 +55,7 @@ pub fn AttrValue_ListValue::AttrValue_ListValue(Array[Bytes], Array[Int64], Arra
 pub fn AttrValue_ListValue::default() -> Self
 #deprecated
 pub fn AttrValue_ListValue::equal(Self, Self) -> Bool
-pub fn AttrValue_ListValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AttrValue_ListValue::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn AttrValue_ListValue::not_equal(Self, Self) -> Bool
 pub fn AttrValue_ListValue::read(&@protobuf.Reader) -> Self raise
@@ -90,7 +90,7 @@ pub(all) enum AttrValue_Value {
 pub fn AttrValue_Value::default() -> Self
 #deprecated
 pub fn AttrValue_Value::equal(Self, Self) -> Bool
-pub fn AttrValue_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AttrValue_Value::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn AttrValue_Value::not_equal(Self, Self) -> Bool
 pub fn AttrValue_Value::to_json(Self) -> @json.Json
@@ -110,7 +110,7 @@ pub fn Category::Category(String, Array[Chart], Bool) -> Self
 pub fn Category::default() -> Self
 #deprecated
 pub fn Category::equal(Self, Self) -> Bool
-pub fn Category::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Category::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Category::not_equal(Self, Self) -> Bool
 pub fn Category::read(&@protobuf.Reader) -> Self raise
@@ -138,7 +138,7 @@ pub fn Chart::Chart(String, content? : Chart_Content) -> Self
 pub fn Chart::default() -> Self
 #deprecated
 pub fn Chart::equal(Self, Self) -> Bool
-pub fn Chart::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Chart::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Chart::not_equal(Self, Self) -> Bool
 pub fn Chart::read(&@protobuf.Reader) -> Self raise
@@ -165,7 +165,7 @@ pub(all) enum Chart_Content {
 pub fn Chart_Content::default() -> Self
 #deprecated
 pub fn Chart_Content::equal(Self, Self) -> Bool
-pub fn Chart_Content::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Chart_Content::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Chart_Content::not_equal(Self, Self) -> Bool
 pub fn Chart_Content::to_json(Self) -> @json.Json
@@ -223,7 +223,7 @@ pub fn DataType::default() -> Self
 #deprecated
 pub fn DataType::equal(Self, Self) -> Bool
 pub fn DataType::from_enum(@protobuf.Enum) -> Self
-pub fn DataType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn DataType::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn DataType::not_equal(Self, Self) -> Bool
 pub fn DataType::size_of(Self) -> UInt32
@@ -246,7 +246,7 @@ pub fn Event::Event(Double, Int64, what? : Event_What) -> Self
 pub fn Event::default() -> Self
 #deprecated
 pub fn Event::equal(Self, Self) -> Bool
-pub fn Event::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Event::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Event::not_equal(Self, Self) -> Bool
 pub fn Event::read(&@protobuf.Reader) -> Self raise
@@ -278,7 +278,7 @@ pub(all) enum Event_What {
 pub fn Event_What::default() -> Self
 #deprecated
 pub fn Event_What::equal(Self, Self) -> Bool
-pub fn Event_What::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Event_What::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Event_What::not_equal(Self, Self) -> Bool
 pub fn Event_What::to_json(Self) -> @json.Json
@@ -298,7 +298,7 @@ pub fn GraphDef::GraphDef(Array[NodeDef], versions? : VersionDef, Int32) -> Self
 pub fn GraphDef::default() -> Self
 #deprecated
 pub fn GraphDef::equal(Self, Self) -> Bool
-pub fn GraphDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn GraphDef::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn GraphDef::not_equal(Self, Self) -> Bool
 pub fn GraphDef::read(&@protobuf.Reader) -> Self raise
@@ -331,7 +331,7 @@ pub fn HistogramProto::HistogramProto(Double, Double, Double, Double, Double, Ar
 pub fn HistogramProto::default() -> Self
 #deprecated
 pub fn HistogramProto::equal(Self, Self) -> Bool
-pub fn HistogramProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HistogramProto::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn HistogramProto::not_equal(Self, Self) -> Bool
 pub fn HistogramProto::read(&@protobuf.Reader) -> Self raise
@@ -359,7 +359,7 @@ pub fn Layout::Layout(Int32, Array[Category]) -> Self
 pub fn Layout::default() -> Self
 #deprecated
 pub fn Layout::equal(Self, Self) -> Bool
-pub fn Layout::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Layout::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Layout::not_equal(Self, Self) -> Bool
 pub fn Layout::read(&@protobuf.Reader) -> Self raise
@@ -387,7 +387,7 @@ pub fn LogMessage::LogMessage(LogMessage_Level, String) -> Self
 pub fn LogMessage::default() -> Self
 #deprecated
 pub fn LogMessage::equal(Self, Self) -> Bool
-pub fn LogMessage::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn LogMessage::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn LogMessage::not_equal(Self, Self) -> Bool
 pub fn LogMessage::read(&@protobuf.Reader) -> Self raise
@@ -419,7 +419,7 @@ pub fn LogMessage_Level::default() -> Self
 #deprecated
 pub fn LogMessage_Level::equal(Self, Self) -> Bool
 pub fn LogMessage_Level::from_enum(@protobuf.Enum) -> Self
-pub fn LogMessage_Level::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn LogMessage_Level::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn LogMessage_Level::not_equal(Self, Self) -> Bool
 pub fn LogMessage_Level::size_of(Self) -> UInt32
@@ -440,7 +440,7 @@ pub fn MarginChartContent::MarginChartContent(Array[MarginChartContent_Series]) 
 pub fn MarginChartContent::default() -> Self
 #deprecated
 pub fn MarginChartContent::equal(Self, Self) -> Bool
-pub fn MarginChartContent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MarginChartContent::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MarginChartContent::not_equal(Self, Self) -> Bool
 pub fn MarginChartContent::read(&@protobuf.Reader) -> Self raise
@@ -469,7 +469,7 @@ pub fn MarginChartContent_Series::MarginChartContent_Series(String, String, Stri
 pub fn MarginChartContent_Series::default() -> Self
 #deprecated
 pub fn MarginChartContent_Series::equal(Self, Self) -> Bool
-pub fn MarginChartContent_Series::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MarginChartContent_Series::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MarginChartContent_Series::not_equal(Self, Self) -> Bool
 pub fn MarginChartContent_Series::read(&@protobuf.Reader) -> Self raise
@@ -496,7 +496,7 @@ pub fn MultilineChartContent::MultilineChartContent(Array[String]) -> Self
 pub fn MultilineChartContent::default() -> Self
 #deprecated
 pub fn MultilineChartContent::equal(Self, Self) -> Bool
-pub fn MultilineChartContent::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MultilineChartContent::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MultilineChartContent::not_equal(Self, Self) -> Bool
 pub fn MultilineChartContent::read(&@protobuf.Reader) -> Self raise
@@ -524,7 +524,7 @@ pub fn NameAttrList::NameAttrList(String, Map[String, AttrValue]) -> Self
 pub fn NameAttrList::default() -> Self
 #deprecated
 pub fn NameAttrList::equal(Self, Self) -> Bool
-pub fn NameAttrList::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn NameAttrList::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn NameAttrList::not_equal(Self, Self) -> Bool
 pub fn NameAttrList::read(&@protobuf.Reader) -> Self raise
@@ -552,7 +552,7 @@ pub fn NameAttrList_AttrEntry::NameAttrList_AttrEntry(String, AttrValue) -> Self
 pub fn NameAttrList_AttrEntry::default() -> Self
 #deprecated
 pub fn NameAttrList_AttrEntry::equal(Self, Self) -> Bool
-pub fn NameAttrList_AttrEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn NameAttrList_AttrEntry::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn NameAttrList_AttrEntry::not_equal(Self, Self) -> Bool
 pub fn NameAttrList_AttrEntry::read(&@protobuf.Reader) -> Self raise
@@ -583,7 +583,7 @@ pub fn NodeDef::NodeDef(String, String, Array[String], String, Map[String, AttrV
 pub fn NodeDef::default() -> Self
 #deprecated
 pub fn NodeDef::equal(Self, Self) -> Bool
-pub fn NodeDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn NodeDef::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn NodeDef::not_equal(Self, Self) -> Bool
 pub fn NodeDef::read(&@protobuf.Reader) -> Self raise
@@ -611,7 +611,7 @@ pub fn NodeDef_AttrEntry::NodeDef_AttrEntry(String, AttrValue) -> Self
 pub fn NodeDef_AttrEntry::default() -> Self
 #deprecated
 pub fn NodeDef_AttrEntry::equal(Self, Self) -> Bool
-pub fn NodeDef_AttrEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn NodeDef_AttrEntry::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn NodeDef_AttrEntry::not_equal(Self, Self) -> Bool
 pub fn NodeDef_AttrEntry::read(&@protobuf.Reader) -> Self raise
@@ -639,7 +639,7 @@ pub fn PrCurvePluginData::PrCurvePluginData(Int32, UInt32) -> Self
 pub fn PrCurvePluginData::default() -> Self
 #deprecated
 pub fn PrCurvePluginData::equal(Self, Self) -> Bool
-pub fn PrCurvePluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PrCurvePluginData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn PrCurvePluginData::not_equal(Self, Self) -> Bool
 pub fn PrCurvePluginData::read(&@protobuf.Reader) -> Self raise
@@ -670,7 +670,7 @@ pub fn ResourceHandleProto::ResourceHandleProto(String, String, String, UInt64, 
 pub fn ResourceHandleProto::default() -> Self
 #deprecated
 pub fn ResourceHandleProto::equal(Self, Self) -> Bool
-pub fn ResourceHandleProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ResourceHandleProto::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ResourceHandleProto::not_equal(Self, Self) -> Bool
 pub fn ResourceHandleProto::read(&@protobuf.Reader) -> Self raise
@@ -699,7 +699,7 @@ pub fn SessionLog::SessionLog(SessionLog_SessionStatus, String, String) -> Self
 pub fn SessionLog::default() -> Self
 #deprecated
 pub fn SessionLog::equal(Self, Self) -> Bool
-pub fn SessionLog::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionLog::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionLog::not_equal(Self, Self) -> Bool
 pub fn SessionLog::read(&@protobuf.Reader) -> Self raise
@@ -729,7 +729,7 @@ pub fn SessionLog_SessionStatus::default() -> Self
 #deprecated
 pub fn SessionLog_SessionStatus::equal(Self, Self) -> Bool
 pub fn SessionLog_SessionStatus::from_enum(@protobuf.Enum) -> Self
-pub fn SessionLog_SessionStatus::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionLog_SessionStatus::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionLog_SessionStatus::not_equal(Self, Self) -> Bool
 pub fn SessionLog_SessionStatus::size_of(Self) -> UInt32
@@ -750,7 +750,7 @@ pub fn Summary::Summary(Array[Summary_Value]) -> Self
 pub fn Summary::default() -> Self
 #deprecated
 pub fn Summary::equal(Self, Self) -> Bool
-pub fn Summary::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Summary::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Summary::not_equal(Self, Self) -> Bool
 pub fn Summary::read(&@protobuf.Reader) -> Self raise
@@ -777,7 +777,7 @@ pub fn SummaryDescription::SummaryDescription(String) -> Self
 pub fn SummaryDescription::default() -> Self
 #deprecated
 pub fn SummaryDescription::equal(Self, Self) -> Bool
-pub fn SummaryDescription::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SummaryDescription::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SummaryDescription::not_equal(Self, Self) -> Bool
 pub fn SummaryDescription::read(&@protobuf.Reader) -> Self raise
@@ -806,7 +806,7 @@ pub fn SummaryMetadata::SummaryMetadata(plugin_data? : SummaryMetadata_PluginDat
 pub fn SummaryMetadata::default() -> Self
 #deprecated
 pub fn SummaryMetadata::equal(Self, Self) -> Bool
-pub fn SummaryMetadata::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SummaryMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SummaryMetadata::not_equal(Self, Self) -> Bool
 pub fn SummaryMetadata::read(&@protobuf.Reader) -> Self raise
@@ -834,7 +834,7 @@ pub fn SummaryMetadata_PluginData::SummaryMetadata_PluginData(String, Bytes) -> 
 pub fn SummaryMetadata_PluginData::default() -> Self
 #deprecated
 pub fn SummaryMetadata_PluginData::equal(Self, Self) -> Bool
-pub fn SummaryMetadata_PluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SummaryMetadata_PluginData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SummaryMetadata_PluginData::not_equal(Self, Self) -> Bool
 pub fn SummaryMetadata_PluginData::read(&@protobuf.Reader) -> Self raise
@@ -865,7 +865,7 @@ pub fn Summary_Audio::Summary_Audio(Float, Int64, Int64, Bytes, String) -> Self
 pub fn Summary_Audio::default() -> Self
 #deprecated
 pub fn Summary_Audio::equal(Self, Self) -> Bool
-pub fn Summary_Audio::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Summary_Audio::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Summary_Audio::not_equal(Self, Self) -> Bool
 pub fn Summary_Audio::read(&@protobuf.Reader) -> Self raise
@@ -895,7 +895,7 @@ pub fn Summary_Image::Summary_Image(Int32, Int32, Int32, Bytes) -> Self
 pub fn Summary_Image::default() -> Self
 #deprecated
 pub fn Summary_Image::equal(Self, Self) -> Bool
-pub fn Summary_Image::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Summary_Image::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Summary_Image::not_equal(Self, Self) -> Bool
 pub fn Summary_Image::read(&@protobuf.Reader) -> Self raise
@@ -925,7 +925,7 @@ pub fn Summary_Value::Summary_Value(String, String, metadata? : SummaryMetadata,
 pub fn Summary_Value::default() -> Self
 #deprecated
 pub fn Summary_Value::equal(Self, Self) -> Bool
-pub fn Summary_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Summary_Value::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Summary_Value::not_equal(Self, Self) -> Bool
 pub fn Summary_Value::read(&@protobuf.Reader) -> Self raise
@@ -956,7 +956,7 @@ pub(all) enum Summary_Value_Value {
 pub fn Summary_Value_Value::default() -> Self
 #deprecated
 pub fn Summary_Value_Value::equal(Self, Self) -> Bool
-pub fn Summary_Value_Value::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Summary_Value_Value::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Summary_Value_Value::not_equal(Self, Self) -> Bool
 pub fn Summary_Value_Value::to_json(Self) -> @json.Json
@@ -975,7 +975,7 @@ pub fn TaggedRunMetadata::TaggedRunMetadata(String, Bytes) -> Self
 pub fn TaggedRunMetadata::default() -> Self
 #deprecated
 pub fn TaggedRunMetadata::equal(Self, Self) -> Bool
-pub fn TaggedRunMetadata::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn TaggedRunMetadata::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn TaggedRunMetadata::not_equal(Self, Self) -> Bool
 pub fn TaggedRunMetadata::read(&@protobuf.Reader) -> Self raise
@@ -1015,7 +1015,7 @@ pub fn TensorProto::TensorProto(DataType, tensor_shape? : TensorShapeProto, Int3
 pub fn TensorProto::default() -> Self
 #deprecated
 pub fn TensorProto::equal(Self, Self) -> Bool
-pub fn TensorProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn TensorProto::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn TensorProto::not_equal(Self, Self) -> Bool
 pub fn TensorProto::read(&@protobuf.Reader) -> Self raise
@@ -1043,7 +1043,7 @@ pub fn TensorShapeProto::TensorShapeProto(Array[TensorShapeProto_Dim], Bool) -> 
 pub fn TensorShapeProto::default() -> Self
 #deprecated
 pub fn TensorShapeProto::equal(Self, Self) -> Bool
-pub fn TensorShapeProto::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn TensorShapeProto::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn TensorShapeProto::not_equal(Self, Self) -> Bool
 pub fn TensorShapeProto::read(&@protobuf.Reader) -> Self raise
@@ -1071,7 +1071,7 @@ pub fn TensorShapeProto_Dim::TensorShapeProto_Dim(Int64, String) -> Self
 pub fn TensorShapeProto_Dim::default() -> Self
 #deprecated
 pub fn TensorShapeProto_Dim::equal(Self, Self) -> Bool
-pub fn TensorShapeProto_Dim::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn TensorShapeProto_Dim::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn TensorShapeProto_Dim::not_equal(Self, Self) -> Bool
 pub fn TensorShapeProto_Dim::read(&@protobuf.Reader) -> Self raise
@@ -1098,7 +1098,7 @@ pub fn TextPluginData::TextPluginData(Int32) -> Self
 pub fn TextPluginData::default() -> Self
 #deprecated
 pub fn TextPluginData::equal(Self, Self) -> Bool
-pub fn TextPluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn TextPluginData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn TextPluginData::not_equal(Self, Self) -> Bool
 pub fn TextPluginData::read(&@protobuf.Reader) -> Self raise
@@ -1127,7 +1127,7 @@ pub fn VersionDef::VersionDef(Int32, Int32, Array[Int32]) -> Self
 pub fn VersionDef::default() -> Self
 #deprecated
 pub fn VersionDef::equal(Self, Self) -> Bool
-pub fn VersionDef::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn VersionDef::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn VersionDef::not_equal(Self, Self) -> Bool
 pub fn VersionDef::read(&@protobuf.Reader) -> Self raise

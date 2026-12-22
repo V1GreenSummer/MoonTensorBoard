@@ -113,7 +113,7 @@ fn decode_tensor(data : BytesView) -> Tensor raise LogError {
           }
         }
       }
-      (4, 2) | (5, 2) => content.write_bytes(f.data)
+      (4, 2) | (5, 2) => content.write_bytesview(f.data)
       (5, 5) => content.write_float_le(Float::from_double(f.float()))
       (8, 2) => strings.push(f.data.to_owned())
       _ => ()
@@ -213,7 +213,7 @@ pub fn decode_event(raw : Bytes) -> Event raise LogError {
       (5, 2) => {
         what = None
         let buf = summaries.unwrap_or(Buffer())
-        buf.write_bytes(f.data)
+        buf.write_bytesview(f.data)
         summaries = Some(buf)
         let s = cursor(f.data)
         while s.next() is Some(v) {
@@ -302,7 +302,8 @@ pub async fn EventReader::next_record(
     }
     raise LogError::Corrupt("truncated header at \{p}")
   }
-  let h = self.file.read_exactly_at(12, position=p)
+  let view = self.file.at(p)
+  let h = view.read_exactly(12)
   guard read32(h, 8) == masked_crc(h[:8]) else {
     raise LogError::Corrupt("length CRC at \{p}")
   }
@@ -317,12 +318,8 @@ pub async fn EventReader::next_record(
     }
     raise LogError::Corrupt("truncated payload at \{p}")
   }
-  let raw = if n == 0 {
-    b""
-  } else {
-    self.file.read_exactly_at(n, position=p + 12L)
-  }
-  let check = self.file.read_exactly_at(4, position=p + 12L + n.to_int64())
+  let raw = if n == 0 { b"" } else { view.read_exactly(n) }
+  let check = view.read_exactly(4)
   guard read32(check, 0) == masked_crc(raw) else {
     raise LogError::Corrupt("data CRC at \{p}")
   }

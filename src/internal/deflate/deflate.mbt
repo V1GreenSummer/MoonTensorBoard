@@ -289,7 +289,7 @@ fn PngBits::block(
     self.align()
     self.out.write_uint16_le(n.to_uint16())
     self.out.write_uint16_le((65535 - n).to_uint16())
-    self.out.write_bytes(data[start:end])
+    self.out.write_bytesview(data[start:end])
     return
   }
   let (lc, dc) = if f <= g {

@@ -178,7 +178,7 @@ pub fn NumericArray::renorm_rows(
       } else {
         Float::from_double(ratio).to_double()
       }
-      out.write_bytes(self.data[pos:start])
+      out.write_bytesview(self.data[pos:start])
       for x in values {
         let value = x * factor
         match self.dtype {
@@ -196,6 +196,6 @@ pub fn NumericArray::renorm_rows(
   if pos == 0 {
     return self
   }
-  out.write_bytes(self.data[pos:])
+  out.write_bytesview(self.data[pos:])
   NumericArray::from_bytes(self.dtype, self.shape, out.to_bytes())
 }

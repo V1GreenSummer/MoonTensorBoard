@@ -102,7 +102,7 @@ pub impl FigureCanvas for Array[Figure] with fn render_rgb(figures, close) {
       mismatch = true
     }
     if !mismatch {
-      data.write_bytes(image.data)
+      data.write_bytesview(image.data)
     }
   }
   guard !mismatch else { raise LogError::Invalid("unequal figure sizes") }

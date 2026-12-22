@@ -225,7 +225,7 @@ async fn SummaryWriter::write_embedding(
     )
   }
   async fn create_directory(path : String, reuse : Bool) -> Unit {
-    @fs.mkdir(path, allow_exist=reuse) catch {
+    @fs.mkdir(path, allow_existing=reuse) catch {
       @os_error.OsError(AlreadyExists | NotDirectory, ..) if reuse => {
         warn_existing()
         raise LogError::Invalid("projector path is not a directory")

@@ -32,12 +32,12 @@ pub fn NumericArray::to_npy(self : NumericArray) -> Bytes raise LogError {
   )
   let padding = (64 - (11 + text.length()) % 64) % 64
   let out = Buffer()
-  out.write_bytes(b"\x93NUMPY\x01\x00")
+  out.write_bytesview(b"\x93NUMPY\x01\x00")
   out.write_uint16_le((text.length() + padding + 1).to_uint16())
-  out.write_bytes(text)
-  out.write_bytes(Bytes::make(padding, 32))
+  out.write_bytesview(text)
+  out.write_bytesview(Bytes::make(padding, 32))
   out.write_byte(10)
-  out.write_bytes(self.data)
+  out.write_bytesview(self.data)
   out.to_bytes()
 }
 

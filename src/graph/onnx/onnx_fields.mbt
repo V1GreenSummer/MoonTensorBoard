@@ -15,7 +15,7 @@ fn onnx_merge(parts : Array[BytesView]) -> BytesView {
   }
   let out = Buffer()
   for part in parts {
-    out.write_bytes(part)
+    out.write_bytesview(part)
   }
   out.to_bytes()[:]
 }

@@ -1,7 +1,7 @@
 ///|
 async test "standalone OpenVINO loading shares the writer's two graph layouts" {
   let dir = @fs.tmpdir(prefix="ir-loader")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let path = dir + "/model.xml"
   @fs.write_binary(
     path, b"<net><layers><layer name='x' id='0' type='Parameter'/><layer name='y' id='1' type='Result'/></layers><edges><edge from-layer='0' to-layer='1'/></edges></net>",

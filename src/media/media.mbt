@@ -5,18 +5,18 @@ pub let ieee : FixedArray[UInt32] = @checksum.crc_table(0xedb88320U)
 fn png_chunk(out : Buffer, kind : Bytes, data : Bytes) -> Unit {
   out.write_int_be(data.length())
   let chunk = Buffer()
-  chunk.write_bytes(kind)
-  chunk.write_bytes(data)
+  chunk.write_bytesview(kind)
+  chunk.write_bytesview(data)
   let body = chunk.to_bytes()
-  out.write_bytes(body)
+  out.write_bytesview(body)
   out.write_uint_be(@checksum.crc(body, ieee))
 }
 
 ///|
 fn zlib_encode(data : Bytes) -> Bytes {
   let z = Buffer()
-  z.write_bytes(b"\x78\x9c")
-  z.write_bytes(@deflate.encode(data))
+  z.write_bytesview(b"\x78\x9c")
+  z.write_bytesview(@deflate.encode(data))
   let mut a = 1U
   let mut b = 0U
   for x in data {
@@ -41,7 +41,7 @@ pub fn encode_png(
     raise LogError::Invalid("invalid image size")
   }
   let out = Buffer()
-  out.write_bytes(b"\x89PNG\r\n\x1a\n")
+  out.write_bytesview(b"\x89PNG\r\n\x1a\n")
   let header = Buffer()
   header.write_int_be(width)
   header.write_int_be(height)
@@ -57,7 +57,7 @@ pub fn encode_png(
       6
     },
   )
-  header.write_bytes(b"\x00\x00\x00")
+  header.write_bytesview(b"\x00\x00\x00")
   png_chunk(out, b"IHDR", header.to_bytes())
   let compressed = zlib_encode(png_rows(pixels, width * channels, channels))
   let size = (width * 4).max(65536)

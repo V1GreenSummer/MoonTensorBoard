@@ -92,9 +92,9 @@ pub fn grid(
       for col = 0; col < cols; col = col + 1 {
         let i = row * cols + col
         if i < images.length() {
-          result.write_bytes(images[i][y * stride:(y + 1) * stride])
+          result.write_bytesview(images[i][y * stride:(y + 1) * stride])
         } else {
-          result.write_bytes(padding)
+          result.write_bytesview(padding)
         }
       }
     }

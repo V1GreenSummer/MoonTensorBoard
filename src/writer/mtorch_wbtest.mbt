@@ -1,7 +1,7 @@
 ///|
 async test "MTorch graph keeps the real gradient tape and writer metadata" {
   let dir = @fs.tmpdir(prefix="mtorch")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let writer = SummaryWriter::open(log_dir=dir)
   defer writer.close()
   let x = @mt.Tensor::from_data([2, 1], [1, 2], requires_grad=true)
@@ -29,7 +29,7 @@ async test "MTorch graph keeps the real gradient tape and writer metadata" {
 ///|
 async test "failed MTorch forward emits no partial graph and writer remains usable" {
   let dir = @fs.tmpdir(prefix="mtorch-fail")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let model = @mtnn.Sequential::new([
@@ -54,7 +54,7 @@ async test "failed MTorch forward emits no partial graph and writer remains usab
 ///|
 async test "nested MTorch sequences use object identity and keep gradients" {
   let dir = @fs.tmpdir(prefix="nested-mtorch")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let x = @mt.Tensor::from_data([3.0], [1, 1], requires_grad=true)
@@ -91,7 +91,7 @@ async test "nested MTorch sequences use object identity and keep gradients" {
 ///|
 async test "invalid MTorch hierarchies fail before writing any graph" {
   let dir = @fs.tmpdir(prefix="invalid-mtorch")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let x = @mt.Tensor::from_data([3.0], [1, 1])

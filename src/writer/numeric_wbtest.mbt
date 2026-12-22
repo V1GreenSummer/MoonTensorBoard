@@ -1,7 +1,7 @@
 ///|
 async test "scalar squeeze, integer lists and shape validation" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   for shape in [[], [1], [1, 1]] {
@@ -25,7 +25,7 @@ async test "scalar squeeze, integer lists and shape validation" {
 ///|
 async test "in-memory numeric video creates no temporary GIF files" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let a = NumericArray::from_values(Array::makei(768, i => i.to_double()), shape=[

@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/core/async/types",
   "moonbitlang/core/encoding/base64",
   "V1GreenSummer/moontensorboard/internal/decimal",
   "V1GreenSummer/moontensorboard/internal/fmtdata",
@@ -13,9 +14,14 @@ import {
 
 options(
   "allow-experimental-packages": [
+    "moonbitlang/core/async/types",
     "moonbitlang/core/async",
     "moonbitlang/core/async/aqueue",
     "moonbitlang/core/async/fs",
     "moonbitlang/core/async/os_error",
   ],
 )
+
+import {
+  "moonbitlang/core/async",
+} for "wbtest"

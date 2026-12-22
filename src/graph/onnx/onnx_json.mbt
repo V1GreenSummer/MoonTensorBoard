@@ -25,15 +25,15 @@ fn onnx_integer(v : Json, t : String) -> Int64 raise LogError {
     if onnx_enum_id(t, token) is Some(id) {
       return id.to_int64()
     }
-    let n = @string.parse_int(token, base=10) catch { _ => raise bad }
+    let n = @string.parse_int(token, radix=10) catch { _ => raise bad }
     guard onnx_enum(t, n) != n.to_string() else { raise bad }
     return n.to_int64()
   }
   try {
     match t {
-      "uint64" => @string.parse_uint64(token, base=10).reinterpret_as_int64()
-      "int32" => @string.parse_int(token, base=10).to_int64()
-      _ => @string.parse_int64(token, base=10)
+      "uint64" => @string.parse_uint64(token, radix=10).reinterpret_as_int64()
+      "int32" => @string.parse_int(token, radix=10).to_int64()
+      _ => @string.parse_int64(token, radix=10)
     }
   } catch {
     _ => raise bad
@@ -118,7 +118,6 @@ fn onnx_json(model : Bytes) -> Bytes raise LogError {
     @utf8.decode(model),
     reject_duplicate_keys=true,
     preserve_number_repr=true,
-    max_nesting_depth=205,
   ) catch {
     _ => raise LogError::Invalid("invalid ONNX JSON")
   }

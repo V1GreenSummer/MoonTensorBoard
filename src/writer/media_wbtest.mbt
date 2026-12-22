@@ -1,7 +1,7 @@
 ///|
 async test "image and stereo audio survive event file round trip" {
   let dir = @fs.tmpdir(prefix="media")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::create(dir)
   defer w.close()
   w.add_image("sample", b"\xff\x00\x00\x00\xff\x00", width=2, height=1)

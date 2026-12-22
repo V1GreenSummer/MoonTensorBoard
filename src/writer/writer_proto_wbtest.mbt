@@ -12,7 +12,7 @@ impl @protobuf.Write for BrokenProfile with fn write(self, writer) {
 ///|
 async test "failed profile serialization leaves no graph in the stream" {
   let dir = @fs.tmpdir(prefix="profile")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let graph : @proto.GraphDef = Default::default()
@@ -31,7 +31,7 @@ async test "failed profile serialization leaves no graph in the stream" {
 ///|
 async test "typed Event headers follow writer metadata and snapshot nested values" {
   let dir = @fs.tmpdir(prefix="header")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   let v : @proto.Summary_Value = Default::default()
@@ -58,7 +58,7 @@ async test "typed Event headers follow writer metadata and snapshot nested value
 ///|
 async test "low level writers retain generated Event headers" {
   let dir = @fs.tmpdir(prefix="generated")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let e : @proto.Event = {
     step: -1L,
     wall_time: 2.5,

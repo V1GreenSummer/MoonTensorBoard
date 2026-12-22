@@ -134,10 +134,10 @@ pub fn replace_header(
     match (f.id, f.wire) {
       (1, 1) => t = f.n.reinterpret_as_double()
       (2, 0) => n = f.n.reinterpret_as_int64()
-      _ => body.write_bytes(event[start:r.pos])
+      _ => body.write_bytesview(event[start:r.pos])
     }
   }
   let p = event_header(step.unwrap_or(n), time.unwrap_or(t))
-  p.buf.write_bytes(body.to_bytes())
+  p.buf.write_bytesview(body.to_bytes())
   p.bytes()
 }

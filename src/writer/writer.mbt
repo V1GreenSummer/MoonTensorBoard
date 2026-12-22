@@ -62,7 +62,7 @@ async fn EventWriter::start(
   guard !logdir.is_empty() else {
     raise LogError::Invalid("empty log directory")
   }
-  @fs.mkdir(logdir, recursive=true, allow_exist=true)
+  @fs.mkdir(logdir, recursive=true, allow_existing=true)
   let path = event_path(series_path(logdir, "events", true), filename_suffix)
   let file = @fs.create(path, allow_existing=false)
   let w : EventWriter = {
@@ -74,16 +74,16 @@ async fn EventWriter::start(
   }
   errdefer w.close()
   let header = buffer.unwrap_or_else(() => Buffer())
-  header.write_bytes(frame(version_event()))
+  header.write_bytesview(frame(version_event()))
   if purge_step is Some(step) {
     let version = event_header(step, clock())
     version.str(3, "brain.Event:2")
-    header.write_bytes(frame(version.bytes()))
+    header.write_bytesview(frame(version.bytes()))
     let start = event_header(step, clock())
     let session = msg()
     session.num(1, 1L)
     start.sub(7, session)
-    header.write_bytes(frame(start.bytes()))
+    header.write_bytesview(frame(start.bytes()))
   }
   if buffer is None {
     w.write_frames(header.to_bytes())
@@ -194,7 +194,7 @@ pub async fn SummaryWriter::create(
   if write_to_disk && logdir.contains("://") {
     let remote = @storage.Destination::for_run(logdir)
     let dir = @fs.tmpdir(prefix="moontensorboard")
-    errdefer @fs.rmdir(dir, recursive=true)
+    errdefer @fs.remove(dir, recursive=true)
     let stream = EventWriter::create(dir, filename_suffix~, purge_step?)
     return {
       ..writer_from_stream(dir, stream),
@@ -253,7 +253,7 @@ pub async fn SummaryWriter::close(self : SummaryWriter) -> Unit nocancel {
       self.flush()
       self.close_direct()
       if self.failed_assets.is_empty() {
-        @fs.rmdir(self.local_root, recursive=true)
+        @fs.remove(self.local_root, recursive=true)
       }
     }
   } else if !self.stream.closed {

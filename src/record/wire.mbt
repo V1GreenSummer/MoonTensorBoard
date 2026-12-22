@@ -31,9 +31,9 @@ pub fn record_length(event : Bytes) -> Bytes {
 ///|
 pub fn append_record(out : Buffer, event : Bytes) -> Unit {
   let header = record_length(event)
-  out.write_bytes(header)
+  out.write_bytesview(header)
   out.write_uint_le(masked_crc(header))
-  out.write_bytes(event)
+  out.write_bytesview(event)
   out.write_uint_le(masked_crc(event))
 }
 
@@ -80,7 +80,7 @@ pub fn Proto::f64(self : Proto, id : Int32, v : Double) -> Unit {
 pub fn Proto::blob(self : Proto, id : Int32, data : Bytes) -> Unit {
   self.key(id, 2)
   self.buf.write_leb128(data.length().reinterpret_as_uint())
-  self.buf.write_bytes(data)
+  self.buf.write_bytesview(data)
 }
 
 ///|

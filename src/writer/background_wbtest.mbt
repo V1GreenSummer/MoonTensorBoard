@@ -1,7 +1,7 @@
 ///|
 async test "scoped close drains and compatibility reuse starts a fresh stream" {
   let dir = @fs.tmpdir(prefix="reopen")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   with_open(log_dir=dir, max_queue=1, purge_step=2L, filename_suffix=".test") <| w => {
     let old = w.use_metadata(step=4L)
     let path = w.path
@@ -28,7 +28,7 @@ async test "scoped close drains and compatibility reuse starts a fresh stream" {
 ///|
 async test "async cancellation drains all accepted events" {
   let dir = @fs.tmpdir(prefix="cancel")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let result = @async.with_timeout_opt(200, () => {
     with_open(log_dir=dir, max_queue=1) <| w => {
       for i in 0..<5 {
@@ -44,7 +44,7 @@ async test "async cancellation drains all accepted events" {
 ///|
 async test "one-slot queue empty and saturated" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   for n in [0, 1, 100] {
     let mut path = ""
     with_writer(dir, max_queue=1) <| w => {

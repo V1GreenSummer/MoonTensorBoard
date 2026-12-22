@@ -3,7 +3,7 @@
 /// storage dtype, including int32 (MoonBit lists of Int32 default to int64).
 pub impl NumericSource for @tensor.Tensor with fn to_numeric_array(self) {
   let dense = self.contiguous() catch {
-    e => raise LogError::Invalid(e.to_string())
+    e => raise LogError::Invalid(Show::to_string(e))
   }
   let out = Buffer()
   let dtype = match dense.data {

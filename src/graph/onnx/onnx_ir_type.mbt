@@ -87,7 +87,7 @@ fn TextCursor::ir_name(self : TextCursor) -> String raise LogError {
 ///|
 fn TextCursor::ir_int(self : TextCursor) -> Int64 raise LogError {
   let token = self.ir_number()
-  @string.parse_int64(token, base=10) catch {
+  @string.parse_int64(token, radix=10) catch {
     _ => raise LogError::Invalid("expected ONNX integer")
   }
 }
@@ -255,7 +255,7 @@ fn ir_float(token : String, single : Bool) -> Double raise LogError {
     let (mantissa, scale) = if raw.split_once("e") is Some((a, b)) {
       (
         a,
-        @string.parse_int(b, base=10) catch {
+        @string.parse_int(b, radix=10) catch {
           _ => raise LogError::Invalid("invalid ONNX exponent")
         },
       )

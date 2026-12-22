@@ -24,7 +24,7 @@ pub fn AggregationType::default() -> Self
 #deprecated
 pub fn AggregationType::equal(Self, Self) -> Bool
 pub fn AggregationType::from_enum(@moonbitlang/protobuf.Enum) -> Self
-pub fn AggregationType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn AggregationType::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn AggregationType::not_equal(Self, Self) -> Bool
 pub fn AggregationType::size_of(Self) -> UInt32
@@ -49,7 +49,7 @@ pub fn ColParams::ColParams(SortOrder, Bool, Bool, name? : ColParams_Name, filte
 pub fn ColParams::default() -> Self
 #deprecated
 pub fn ColParams::equal(Self, Self) -> Bool
-pub fn ColParams::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ColParams::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ColParams::not_equal(Self, Self) -> Bool
 pub fn ColParams::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -77,7 +77,7 @@ pub(all) enum ColParams_Filter {
 pub fn ColParams_Filter::default() -> Self
 #deprecated
 pub fn ColParams_Filter::equal(Self, Self) -> Bool
-pub fn ColParams_Filter::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ColParams_Filter::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ColParams_Filter::not_equal(Self, Self) -> Bool
 pub fn ColParams_Filter::to_json(Self) -> @json.Json
@@ -95,7 +95,7 @@ pub(all) enum ColParams_Name {
 pub fn ColParams_Name::default() -> Self
 #deprecated
 pub fn ColParams_Name::equal(Self, Self) -> Bool
-pub fn ColParams_Name::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ColParams_Name::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ColParams_Name::not_equal(Self, Self) -> Bool
 pub fn ColParams_Name::to_json(Self) -> @json.Json
@@ -116,7 +116,7 @@ pub fn DataType::default() -> Self
 #deprecated
 pub fn DataType::equal(Self, Self) -> Bool
 pub fn DataType::from_enum(@moonbitlang/protobuf.Enum) -> Self
-pub fn DataType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn DataType::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn DataType::not_equal(Self, Self) -> Bool
 pub fn DataType::size_of(Self) -> UInt32
@@ -139,7 +139,7 @@ pub fn DatasetType::default() -> Self
 #deprecated
 pub fn DatasetType::equal(Self, Self) -> Bool
 pub fn DatasetType::from_enum(@moonbitlang/protobuf.Enum) -> Self
-pub fn DatasetType::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn DatasetType::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn DatasetType::not_equal(Self, Self) -> Bool
 pub fn DatasetType::size_of(Self) -> UInt32
@@ -165,7 +165,7 @@ pub fn Experiment::Experiment(String, String, String, Double, Array[HParamInfo],
 pub fn Experiment::default() -> Self
 #deprecated
 pub fn Experiment::equal(Self, Self) -> Bool
-pub fn Experiment::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Experiment::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Experiment::not_equal(Self, Self) -> Bool
 pub fn Experiment::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -192,7 +192,7 @@ pub fn GetExperimentRequest::GetExperimentRequest(String) -> Self
 pub fn GetExperimentRequest::default() -> Self
 #deprecated
 pub fn GetExperimentRequest::equal(Self, Self) -> Bool
-pub fn GetExperimentRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn GetExperimentRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn GetExperimentRequest::not_equal(Self, Self) -> Bool
 pub fn GetExperimentRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -223,7 +223,7 @@ pub fn HParamInfo::HParamInfo(String, String, String, DataType, domain? : HParam
 pub fn HParamInfo::default() -> Self
 #deprecated
 pub fn HParamInfo::equal(Self, Self) -> Bool
-pub fn HParamInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HParamInfo::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn HParamInfo::not_equal(Self, Self) -> Bool
 pub fn HParamInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -250,7 +250,7 @@ pub(all) enum HParamInfo_Domain {
 pub fn HParamInfo_Domain::default() -> Self
 #deprecated
 pub fn HParamInfo_Domain::equal(Self, Self) -> Bool
-pub fn HParamInfo_Domain::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HParamInfo_Domain::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn HParamInfo_Domain::not_equal(Self, Self) -> Bool
 pub fn HParamInfo_Domain::to_json(Self) -> @json.Json
@@ -269,7 +269,7 @@ pub fn HParamsPluginData::HParamsPluginData(Int32, data? : HParamsPluginData_Dat
 pub fn HParamsPluginData::default() -> Self
 #deprecated
 pub fn HParamsPluginData::equal(Self, Self) -> Bool
-pub fn HParamsPluginData::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HParamsPluginData::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn HParamsPluginData::not_equal(Self, Self) -> Bool
 pub fn HParamsPluginData::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -297,7 +297,7 @@ pub(all) enum HParamsPluginData_Data {
 pub fn HParamsPluginData_Data::default() -> Self
 #deprecated
 pub fn HParamsPluginData_Data::equal(Self, Self) -> Bool
-pub fn HParamsPluginData_Data::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn HParamsPluginData_Data::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn HParamsPluginData_Data::not_equal(Self, Self) -> Bool
 pub fn HParamsPluginData_Data::to_json(Self) -> @json.Json
@@ -316,7 +316,7 @@ pub fn Interval::Interval(Double, Double) -> Self
 pub fn Interval::default() -> Self
 #deprecated
 pub fn Interval::equal(Self, Self) -> Bool
-pub fn Interval::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Interval::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Interval::not_equal(Self, Self) -> Bool
 pub fn Interval::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -345,7 +345,7 @@ pub fn ListMetricEvalsRequest::ListMetricEvalsRequest(String, String, metric_nam
 pub fn ListMetricEvalsRequest::default() -> Self
 #deprecated
 pub fn ListMetricEvalsRequest::equal(Self, Self) -> Bool
-pub fn ListMetricEvalsRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ListMetricEvalsRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ListMetricEvalsRequest::not_equal(Self, Self) -> Bool
 pub fn ListMetricEvalsRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -378,7 +378,7 @@ pub fn ListSessionGroupsRequest::ListSessionGroupsRequest(String, Array[Status],
 pub fn ListSessionGroupsRequest::default() -> Self
 #deprecated
 pub fn ListSessionGroupsRequest::equal(Self, Self) -> Bool
-pub fn ListSessionGroupsRequest::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ListSessionGroupsRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ListSessionGroupsRequest::not_equal(Self, Self) -> Bool
 pub fn ListSessionGroupsRequest::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -406,7 +406,7 @@ pub fn ListSessionGroupsResponse::ListSessionGroupsResponse(Array[SessionGroup],
 pub fn ListSessionGroupsResponse::default() -> Self
 #deprecated
 pub fn ListSessionGroupsResponse::equal(Self, Self) -> Bool
-pub fn ListSessionGroupsResponse::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn ListSessionGroupsResponse::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn ListSessionGroupsResponse::not_equal(Self, Self) -> Bool
 pub fn ListSessionGroupsResponse::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -436,7 +436,7 @@ pub fn MetricInfo::MetricInfo(name? : MetricName, String, String, DatasetType) -
 pub fn MetricInfo::default() -> Self
 #deprecated
 pub fn MetricInfo::equal(Self, Self) -> Bool
-pub fn MetricInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MetricInfo::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MetricInfo::not_equal(Self, Self) -> Bool
 pub fn MetricInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -464,7 +464,7 @@ pub fn MetricName::MetricName(String, String) -> Self
 pub fn MetricName::default() -> Self
 #deprecated
 pub fn MetricName::equal(Self, Self) -> Bool
-pub fn MetricName::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MetricName::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MetricName::not_equal(Self, Self) -> Bool
 pub fn MetricName::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -494,7 +494,7 @@ pub fn MetricValue::MetricValue(name? : MetricName, Double, Int32, Double) -> Se
 pub fn MetricValue::default() -> Self
 #deprecated
 pub fn MetricValue::equal(Self, Self) -> Bool
-pub fn MetricValue::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn MetricValue::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn MetricValue::not_equal(Self, Self) -> Bool
 pub fn MetricValue::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -527,7 +527,7 @@ pub fn Session::Session(String, Double, Double, Status, String, Array[MetricValu
 pub fn Session::default() -> Self
 #deprecated
 pub fn Session::equal(Self, Self) -> Bool
-pub fn Session::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Session::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Session::not_equal(Self, Self) -> Bool
 pub fn Session::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -555,7 +555,7 @@ pub fn SessionEndInfo::SessionEndInfo(Status, Double) -> Self
 pub fn SessionEndInfo::default() -> Self
 #deprecated
 pub fn SessionEndInfo::equal(Self, Self) -> Bool
-pub fn SessionEndInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionEndInfo::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionEndInfo::not_equal(Self, Self) -> Bool
 pub fn SessionEndInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -586,7 +586,7 @@ pub fn SessionGroup::SessionGroup(String, Map[String, @moonbitlang/protobuf/goog
 pub fn SessionGroup::default() -> Self
 #deprecated
 pub fn SessionGroup::equal(Self, Self) -> Bool
-pub fn SessionGroup::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionGroup::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionGroup::not_equal(Self, Self) -> Bool
 pub fn SessionGroup::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -614,7 +614,7 @@ pub fn SessionGroup_HparamsEntry::SessionGroup_HparamsEntry(String, @moonbitlang
 pub fn SessionGroup_HparamsEntry::default() -> Self
 #deprecated
 pub fn SessionGroup_HparamsEntry::equal(Self, Self) -> Bool
-pub fn SessionGroup_HparamsEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionGroup_HparamsEntry::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionGroup_HparamsEntry::not_equal(Self, Self) -> Bool
 pub fn SessionGroup_HparamsEntry::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -645,7 +645,7 @@ pub fn SessionStartInfo::SessionStartInfo(Map[String, @moonbitlang/protobuf/goog
 pub fn SessionStartInfo::default() -> Self
 #deprecated
 pub fn SessionStartInfo::equal(Self, Self) -> Bool
-pub fn SessionStartInfo::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionStartInfo::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionStartInfo::not_equal(Self, Self) -> Bool
 pub fn SessionStartInfo::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -673,7 +673,7 @@ pub fn SessionStartInfo_HparamsEntry::SessionStartInfo_HparamsEntry(String, @moo
 pub fn SessionStartInfo_HparamsEntry::default() -> Self
 #deprecated
 pub fn SessionStartInfo_HparamsEntry::equal(Self, Self) -> Bool
-pub fn SessionStartInfo_HparamsEntry::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SessionStartInfo_HparamsEntry::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SessionStartInfo_HparamsEntry::not_equal(Self, Self) -> Bool
 pub fn SessionStartInfo_HparamsEntry::read(&@moonbitlang/protobuf.Reader) -> Self raise
@@ -702,7 +702,7 @@ pub fn SortOrder::default() -> Self
 #deprecated
 pub fn SortOrder::equal(Self, Self) -> Bool
 pub fn SortOrder::from_enum(@moonbitlang/protobuf.Enum) -> Self
-pub fn SortOrder::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn SortOrder::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn SortOrder::not_equal(Self, Self) -> Bool
 pub fn SortOrder::size_of(Self) -> UInt32
@@ -726,7 +726,7 @@ pub fn Status::default() -> Self
 #deprecated
 pub fn Status::equal(Self, Self) -> Bool
 pub fn Status::from_enum(@moonbitlang/protobuf.Enum) -> Self
-pub fn Status::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Status::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 #deprecated
 pub fn Status::not_equal(Self, Self) -> Bool
 pub fn Status::size_of(Self) -> UInt32

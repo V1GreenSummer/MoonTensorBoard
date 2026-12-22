@@ -39,7 +39,7 @@ async test "only writer histogram expands the tensorflow preset" {
   }
   assert_true(low is Err(LogError::Invalid(_)))
   let dir = @fs.tmpdir(prefix="summary-check")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   w.add_histogram("x", [1.0, 2.0], estimator="tensorflow")
   w.add_summary(Summary::text("note", "ok").raw)

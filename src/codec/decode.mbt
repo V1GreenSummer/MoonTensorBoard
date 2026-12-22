@@ -70,7 +70,7 @@ pub fn decode_animation(encoded : Bytes) -> Animation raise {
       image.data.length() == width * height * 4 else {
       raise @tb.LogError::Invalid("expected full RGBA animation frames")
     }
-    data.write_bytes(rgb(image.data))
+    data.write_bytesview(rgb(image.data))
     delays.push(frame.delay_ms)
   }
   {

@@ -88,7 +88,7 @@ fn write_palette(out : Buffer, colors : Array[Int32]) -> Unit {
     out.write_byte((color >> 8).to_byte())
     out.write_byte(color.to_byte())
   }
-  out.write_bytes(
+  out.write_bytesview(
     Bytes::make(((1 << palette_bits(colors)) - colors.length()) * 3, 0),
   )
 }
@@ -181,7 +181,7 @@ fn GifFrame::region(
   let data = Buffer()
   for row = top; row <= bottom; row = row + 1 {
     let start = row * width
-    data.write_bytes(self.indices[start + left:start + right + 1])
+    data.write_bytesview(self.indices[start + left:start + right + 1])
   }
   {
     x: left,
@@ -235,7 +235,7 @@ pub fn gif_bytes(
     raise LogError::Invalid("invalid GIF dimensions or fps")
   }
   let out = Buffer()
-  out.write_bytes(b"GIF89a")
+  out.write_bytesview(b"GIF89a")
   fn size() -> Unit {
     out.write_uint16_le(width.to_uint16())
     out.write_uint16_le(height.to_uint16())
@@ -275,10 +275,10 @@ pub fn gif_bytes(
   out.write_byte(
     ((if compat { 0x80 } else { 0xf0 }) | (palette_bits(current.colors) - 1)).to_byte(),
   )
-  out.write_bytes(b"\x00\x00")
+  out.write_bytesview(b"\x00\x00")
   let mut previous = None
   write_palette(out, current.colors)
-  out.write_bytes(b"\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00")
+  out.write_bytesview(b"\x21\xff\x0bNETSCAPE2.0\x03\x01\x00\x00\x00")
   let mut index = 0
   let duration = 1000.0 / rate
   while index < frames.length() {
@@ -302,7 +302,7 @@ pub fn gif_bytes(
     let delay = if compat { elapsed / 10.0 } else { 100.0 / rate + 0.5 }
     let transparent = compat && index > 0 && current.colors.length() < 256
     if transparent || delay.to_int() > 0 || !compat {
-      out.write_bytes(b"\x21\xf9\x04")
+      out.write_bytesview(b"\x21\xf9\x04")
       out.write_byte(if transparent { 1 } else { 0 })
       out.write_uint16_le(delay.to_int().to_uint16())
       out.write_byte(
@@ -354,7 +354,7 @@ pub fn gif_bytes(
       let rows = Buffer()
       for (first, step) in [(0, 8), (4, 8), (2, 4), (1, 2)] {
         for y = first; y < height; y = y + step {
-          rows.write_bytes(pixels[y * width:(y + 1) * width])
+          rows.write_bytesview(pixels[y * width:(y + 1) * width])
         }
       }
       gif_indices(rows.to_bytes())
@@ -369,7 +369,7 @@ pub fn gif_bytes(
     for i = 0; i < data.length(); i = i + 255 {
       let n = (data.length() - i).min(255)
       out.write_byte(n.to_byte())
-      out.write_bytes(data[i:i + n])
+      out.write_bytesview(data[i:i + n])
     }
     out.write_byte(0)
   }

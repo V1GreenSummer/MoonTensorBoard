@@ -246,7 +246,7 @@ pub async fn with_projector(
   body({ path: dir, destination: Some(destination), }) catch {
     e => raise RemoteError::StagedWriteFailed(dir, e)
   }
-  @fs.rmdir(dir, recursive=true)
+  @fs.remove(dir, recursive=true)
 }
 
 ///|

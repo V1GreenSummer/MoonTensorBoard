@@ -35,7 +35,7 @@ test "histogram includes maximum and retains left edge" {
 ///|
 async test "round trip int64 steps, tensor, Unicode and close" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::create(dir)
   defer w.close()
   w.add_scalar("损失", 0.0, step=-1L, walltime=1.25)
@@ -67,7 +67,7 @@ async test "round trip int64 steps, tensor, Unicode and close" {
 ///|
 async test "tolerate unfinished tail and retry at same position" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let path = dir + "/partial"
   let bytes = frame(event_header(42L, 1.0).bytes())
   @fs.write_binary(path, bytes[:8], create_mode=CreateNew)
@@ -92,14 +92,14 @@ async test "tolerate unfinished tail and retry at same position" {
 ///|
 async test "both CRCs must match even when tailing" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let bytes = frame(b"\x10\x01")
   for offset in [8, 13, 14] {
     let path = dir + "/bad\{offset}"
     let buf = Buffer()
-    buf.write_bytes(bytes[:offset])
+    buf.write_bytesview(bytes[:offset])
     buf.write_byte(bytes[offset] ^ 1)
-    buf.write_bytes(bytes[offset + 1:])
+    buf.write_bytesview(bytes[offset + 1:])
     @fs.write_binary(path, buf.to_bytes(), create_mode=CreateNew)
     let r = EventReader::open(path)
     defer r.close()
@@ -112,7 +112,7 @@ async test "both CRCs must match even when tailing" {
 ///|
 async test "reject inconsistent inputs without emitting records" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::create(dir)
   defer w.close()
   assert_true(
@@ -162,7 +162,7 @@ test "explicit edges include final maximum and exclude outliers only from counts
 ///|
 async test "empty and repeated TFRecord payloads and exact frame lengths" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let path = dir + "/records"
   let w = RecordWriter::create(path)
   defer w.close()
@@ -181,4 +181,18 @@ async test "empty and repeated TFRecord payloads and exact frame lengths" {
     assert_true(reader.next_record() == Some(b"hello world"))
   }
   assert_true(reader.next_record() is None)
+}
+
+///|
+async test "shared scalar step persists after reopening the counter file" {
+  let dir = @fs.tmpdir(prefix="steps")
+  defer @fs.remove(dir, recursive=true)
+  for step in [0L, 1L, 2L] {
+    let writer = GlobalSummaryWriter::create(dir)
+    let path = writer.file_writer.path
+    writer.add_scalar("loss", 1.0)
+    writer.close()
+    let events = read_events(path)
+    assert_eq(events[1].step, step)
+  }
 }

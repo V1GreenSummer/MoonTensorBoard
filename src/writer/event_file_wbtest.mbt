@@ -1,7 +1,7 @@
 ///|
 async test "event file close discards later writes until explicit reopen" {
   let dir = @fs.tmpdir(prefix="event-life")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   with_event_file_writer(dir, max_queue_size=1, filename_suffix=".suffix") <| w => {
     assert_true(w.is_open())
     assert_eq(w.get_logdir(), dir)
@@ -30,7 +30,7 @@ async test "event file close discards later writes until explicit reopen" {
 ///|
 async test "multiple producers share one bounded event queue" {
   let dir = @fs.tmpdir(prefix="event-producers")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   with_event_file_writer(dir, max_queue_size=1, flush_secs=0) <| w => {
     @async.with_task_group() <| group => {
       for i in 0..<4 {
@@ -54,7 +54,7 @@ async test "multiple producers share one bounded event queue" {
 ///|
 async test "queued oversized payload retains the final checksum until flush" {
   let dir = @fs.tmpdir(prefix="spill")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   with_event_file_writer(dir, max_queue_size=1, flush_secs=120) <| w => {
     let event = event_header(7L, 1.5)
     event.blob(4, Bytes::make(65536, 42))

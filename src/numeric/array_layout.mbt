@@ -61,9 +61,9 @@ pub fn make_grid(
           let index = row * cols + col
           if index < n {
             let start = ((index * c + channel % c) * h + y) * stride
-            out.write_bytes(input.data[start:start + stride])
+            out.write_bytesview(input.data[start:start + stride])
           } else {
-            out.write_bytes(zero)
+            out.write_bytesview(zero)
           }
         }
       }
@@ -165,9 +165,9 @@ pub fn prepare_video(input : NumericArray) -> NumericArray raise LogError {
           let i = row * cols + col
           if i < n {
             let start = ((i * t + frame) * h + y) * stride
-            out.write_bytes(packed.data[start:start + stride])
+            out.write_bytesview(packed.data[start:start + stride])
           } else {
-            out.write_bytes(blank)
+            out.write_bytesview(blank)
           }
         }
       }

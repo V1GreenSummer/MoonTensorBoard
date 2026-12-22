@@ -13,13 +13,15 @@ MoonTensorBoard 将 [tensorboardX](https://github.com/lanpa/tensorboardX) 的训
 
 ## 快速开始
 
-**安装到现有项目**　模块发布到 Mooncakes 后，在你的 MoonBit Native 项目根目录运行以下命令。
+当前源码使用 MoonBit Native，已在 Linux 上通过 `moon 0.1.20261207` 验证。编译需要本机 C 工具链。
+
+**安装到现有项目**
 
 ```sh
-moon add V1GreenSummer/moontensorboard
+moon add V1GreenSummer/moontensorboard@0.1.1
 ```
 
-**运行仓库示例**　在 MoonTensorBoard 仓库根目录运行以下命令，生成模拟训练日志并查看记录。需要 MoonBit Native 和本机 C 工具链。
+**运行仓库示例**　在 MoonTensorBoard 仓库根目录运行以下命令，生成模拟训练日志并查看记录。
 
 ```sh
 moon check

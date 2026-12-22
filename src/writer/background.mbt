@@ -128,7 +128,7 @@ async fn with_remote_run(
   let destination = @storage.Destination::for_run(uri)
   let dir = @fs.tmpdir(prefix="moontensorboard")
   let mut retain = false
-  defer (if !retain { @fs.rmdir(dir, recursive=true) })
+  defer (if !retain { @fs.remove(dir, recursive=true) })
   try {
     let buffer = Buffer()
     let w = if compat {

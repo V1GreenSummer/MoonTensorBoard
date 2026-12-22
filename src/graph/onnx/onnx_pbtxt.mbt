@@ -218,10 +218,10 @@ fn TextCursor::pb_message(
             let base = if digits is ['0', '0'..<='9', ..] { 8 } else { 0 }
             let n = try {
               match t {
-                "int32" => @string.parse_int(token, base~).to_int64()
-                "int64" => @string.parse_int64(token, base~)
+                "int32" => @string.parse_int(token, radix=base).to_int64()
+                "int64" => @string.parse_int64(token, radix=base)
                 "uint64" =>
-                  @string.parse_uint64(token, base~).reinterpret_as_int64()
+                  @string.parse_uint64(token, radix=base).reinterpret_as_int64()
                 _ => onnx_integer(Json::string(token), t)
               }
             } catch {

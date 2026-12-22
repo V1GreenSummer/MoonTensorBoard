@@ -55,7 +55,7 @@ fn TextCursor::ir_tensor(
           let token = self.ir_number()
           let negative = token.has_prefix("-")
           let digits = if negative { token[1:] } else { token[:] }
-          let n = @string.parse_uint64(digits, base=10) catch {
+          let n = @string.parse_uint64(digits, radix=10) catch {
             _ => raise LogError::Invalid("invalid ONNX unsigned value")
           }
           tensor.num(
@@ -129,7 +129,7 @@ fn TextCursor::ir_element(
   }
   let token = self.ir_number()
   if expected != 1 && token.iter().all(c => c == '-' || c.is_ascii_digit()) {
-    let n = @string.parse_int64(token, base=10) catch {
+    let n = @string.parse_int64(token, radix=10) catch {
       _ => raise LogError::Invalid("invalid ONNX integer attribute")
     }
     attr.num(3 + offset, n)

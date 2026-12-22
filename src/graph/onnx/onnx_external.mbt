@@ -41,7 +41,7 @@ fn onnx_location(name : String) -> String raise LogError {
 
 ///|
 fn onnx_bound(text : String) -> Int64 raise LogError {
-  let n = @string.parse_int64(text.trim(), base=10) catch {
+  let n = @string.parse_int64(text.trim(), radix=10) catch {
     _ => raise LogError::Invalid("invalid ONNX external data offset or length")
   }
   guard n >= 0L else {
@@ -214,7 +214,6 @@ async fn onnx_file_weights(
     return weights
   }
   let root = @fs.realpath(dir)
-  let proc = @fs.exists("/proc/self/fd")
   for location, requests in groups {
     let mut path = root.trim_end(chars="/").to_owned()
     let parts = location.split("/").collect()
@@ -241,21 +240,12 @@ async fn onnx_file_weights(
     }
     // Where procfs is mounted, verify the opened descriptor as well as
     // the path, before reading any part of the file.
-    if proc {
-      let actual = @fs.realpath("/proc/self/fd/" + file.fd().to_string())
-      guard actual == path else {
-        raise LogError::Invalid("ONNX external data file changed")
-      }
-    }
+    verify_open_path(file, path)
     let size = file.size()
     for request in requests {
       let (r, visible) = request
       if weights.reserve(r, size, visible) is Some(n) {
-        let raw = if n == 0 {
-          b""
-        } else {
-          file.read_exactly_at(n, position=r.offset)
-        }
+        let raw = if n == 0 { b"" } else { file.at(r.offset).read_exactly(n) }
         weights.data[r] = raw[:]
       }
     }
@@ -284,4 +274,28 @@ fn onnx_render_fields(
     return result
   }
   fields
+}
+
+///|
+/// Native Unix Fd has the OS Int32 ABI. Use it only for the procfs
+/// post-open path check, never as a Windows HANDLE.
+#cfg(not(platform="windows"))
+fn unix_fd(fd : @types.Fd) -> Int32 = "%identity"
+
+///|
+#cfg(not(platform="windows"))
+async fn verify_open_path(file : @fs.File, path : String) -> Unit {
+  if @fs.exists("/proc/self/fd") {
+    let actual = @fs.realpath("/proc/self/fd/" + unix_fd(file.fd()).to_string())
+    guard actual == path else {
+      raise LogError::Invalid("ONNX external data file changed")
+    }
+  }
+}
+
+///|
+#cfg(platform="windows")
+async fn verify_open_path(_file : @fs.File, _path : String) -> Unit {
+  // Windows has no procfs. The component and canonical path checks still apply.
+  ()
 }

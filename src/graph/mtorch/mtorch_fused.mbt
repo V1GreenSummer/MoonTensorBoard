@@ -283,6 +283,6 @@ fn fused_graph(
     Some(if need { [1] } else { shape }),
     "",
   )
-  raw.buf.write_bytes(body.bytes())
+  raw.buf.write_bytesview(body.bytes())
   finish_graph(raw)
 }

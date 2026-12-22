@@ -45,7 +45,7 @@ async test "standalone histogram fields are independent but writer validates len
     is Err(LogError::Invalid(_)),
   )
   let dir = @fs.tmpdir(prefix="hist")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   assert_true(

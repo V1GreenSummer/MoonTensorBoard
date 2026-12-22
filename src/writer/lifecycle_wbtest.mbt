@@ -1,7 +1,7 @@
 ///|
 async test "metadata views, reopen and purge" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::create(dir, filename_suffix=".test", purge_step=5L)
   defer w.close()
   let a = w.use_metadata(step=7L, walltime=10.5)
@@ -39,7 +39,7 @@ async test "metadata views, reopen and purge" {
 ///|
 async test "background bounded queue flush barrier and drain" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let mut path = ""
   with_writer(dir, max_queue=2, flush_secs=1) <| w => {
     path = w.path
@@ -56,7 +56,7 @@ async test "background bounded queue flush barrier and drain" {
 ///|
 async test "raw record contains no implicit header" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let path = dir + "/raw"
   let r = RecordWriter::create(path)
   defer r.close()
@@ -68,7 +68,7 @@ async test "raw record contains no implicit header" {
 ///|
 async test "FileWriter accepts raw events with explicit overrides" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = FileWriter::open(log_dir=dir)
   defer w.close()
   let first = w.path
@@ -98,7 +98,7 @@ test "invalid graph inputs" {
 ///|
 async test "open mode distinguishes absent step and explicit zero" {
   let dir = @fs.tmpdir(prefix="tb")
-  defer @fs.rmdir(dir, recursive=true)
+  defer @fs.remove(dir, recursive=true)
   let w = SummaryWriter::open(log_dir=dir)
   defer w.close()
   w.add_scalars({ "x": 1.0 }, main_tag="group", walltime=2.0)

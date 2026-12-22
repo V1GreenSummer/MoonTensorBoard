@@ -93,3 +93,20 @@ test "ONNX external location normalization stays inside the model directory" {
     )
   }
 }
+
+///|
+async test "read external tensor from a nonzero file offset" {
+  let dir = @fs.tmpdir(prefix="onnx")
+  defer @fs.remove(dir, recursive=true)
+  let model = external_model("data.bin", "1", "3")
+  let path = dir + "/tiny.onnx"
+  @fs.write_binary(path, model)
+  @fs.write_binary(dir + "/data.bin", b"abcde")
+  let graph = load_onnx_graph(path)
+  assert_eq(
+    graph,
+    onnx_graph(model, tensorboardx=true, external_data={ "data.bin": b"abcde" }),
+  )
+  @fs.write_binary(dir + "/data.bin", b"ab")
+  assert_true((Ok(load_onnx_graph(path)) catch { e => Err(e) }) is Err(_))
+}

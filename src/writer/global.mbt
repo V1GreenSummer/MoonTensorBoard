@@ -76,7 +76,7 @@ async fn GlobalSummaryWriter::next_step(
     dir = dir + "/" + path[:128].to_owned()
     path = path[128:]
   }
-  @fs.mkdir(dir, recursive=true, allow_exist=true)
+  @fs.mkdir(dir, recursive=true, allow_existing=true)
   let file = @fs.open(
     dir + "/" + path.to_owned() + ".bin",
     mode=ReadWrite,
@@ -88,11 +88,11 @@ async fn GlobalSummaryWriter::next_step(
   let n = if file.size() == 0L {
     0L
   } else {
-    read64(file.read_exactly_at(8, position=0L), 0).reinterpret_as_int64()
+    read64(file.at(0L).read_exactly(8), 0).reinterpret_as_int64()
   }
   let b = Buffer()
   b.write_int64_le(n + 1L)
-  file.write_at(b.to_bytes(), position=0L)
+  file.at(0L).write(b.to_bytes())
   n
 }
 
@@ -206,7 +206,7 @@ pub async fn GlobalSummaryWriter::shared(
   }
   shared_mutex.acquire()
   defer shared_mutex.release()
-  @fs.mkdir(logdir, recursive=true, allow_exist=true)
+  @fs.mkdir(logdir, recursive=true, allow_existing=true)
   let path = logdir + "/events.out.tfevents.shared"
   let file = @fs.open(
     path,

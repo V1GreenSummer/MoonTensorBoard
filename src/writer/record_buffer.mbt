@@ -26,7 +26,7 @@ async fn EventWriter::buffer_bytes_locked(
   if bytes.length() >= RECORD_BUFFER_SIZE {
     self.write_frames_locked(bytes)
   } else {
-    data.write_bytes(bytes)
+    data.write_bytesview(bytes)
   }
 }
 

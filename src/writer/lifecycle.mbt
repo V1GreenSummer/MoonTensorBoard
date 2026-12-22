@@ -70,7 +70,7 @@ async fn SummaryWriter::restart(self : SummaryWriter, buffer? : Buffer) -> Unit 
   } else {
     self.local_root
   }
-  errdefer (if self.remote is Some(_) { @fs.rmdir(dir, recursive=true) })
+  errdefer (if self.remote is Some(_) { @fs.remove(dir, recursive=true) })
   let stream = EventWriter::start(
     dir,
     buffer?,
@@ -355,7 +355,7 @@ pub async fn RecordWriter::create(
       raise LogError::Invalid("missing record object key")
     }
     let dir = @fs.tmpdir(prefix="moonrecords")
-    errdefer @fs.rmdir(dir, recursive=true)
+    errdefer @fs.remove(dir, recursive=true)
     let staged = RecordWriter::create(dir + "/records")
     return { ..staged, staging: Some(dir), destination: Some(destination), }
   }
@@ -413,7 +413,7 @@ pub async fn RecordWriter::close(self : RecordWriter) -> Unit nocancel {
       errdefer self.stream.close()
       self.flush()
       self.stream.close()
-      @fs.rmdir(dir, recursive=true)
+      @fs.remove(dir, recursive=true)
     }
   } else {
     @async.protect_from_cancel() <| () => {
@@ -578,7 +578,7 @@ pub async fn directory_check(path : String) -> Unit {
   if path.contains("://") {
     @storage.prepare_directory(path)
   } else {
-    @fs.mkdir(path, recursive=true, allow_exist=true)
+    @fs.mkdir(path, recursive=true, allow_existing=true)
   }
 }
 

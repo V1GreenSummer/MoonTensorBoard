@@ -195,7 +195,7 @@ pub async fn[T : NumericSource] SummaryWriter::add_array_images(
   let out = Buffer()
   for image in images {
     let bytes = image.scaled_pixels(dtype)
-    out.write_bytes(bytes)
+    out.write_bytesview(bytes)
   }
   self.add_image_tensor(
     tag,

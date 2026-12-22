@@ -152,9 +152,9 @@ fn pcm_summary(
   }
   let n = samples.length() * 2
   let wav = Buffer()
-  wav.write_bytes(b"RIFF")
+  wav.write_bytesview(b"RIFF")
   wav.write_int_le(36 + n)
-  wav.write_bytes(b"WAVEfmt ")
+  wav.write_bytesview(b"WAVEfmt ")
   wav.write_int_le(16)
   wav.write_uint16_le(1)
   wav.write_uint16_le(channels.to_uint16())
@@ -164,7 +164,7 @@ fn pcm_summary(
   )
   wav.write_uint16_le((channels * 2).to_uint16())
   wav.write_uint16_le(16)
-  wav.write_bytes(b"data")
+  wav.write_bytesview(b"data")
   wav.write_int_le(n)
   for x in samples {
     wav.write_uint16_le(pcm16_sample(x, compat))
