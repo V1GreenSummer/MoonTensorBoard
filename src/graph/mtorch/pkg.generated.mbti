@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "V1GreenSummer/moontensorboard/graph/mtorch"
 
 import {
@@ -48,9 +48,7 @@ pub struct MTorchSparseGradient {
 pub fn MTorchSparseGradient::indices(Self) -> @numeric.NumericArray raise @record.LogError
 pub fn MTorchSparseGradient::values(Self) -> @numeric.NumericArray raise @record.LogError
 
-pub struct Trace {
-  // private fields
-}
+type Trace
 pub fn Trace::apply(Self, String, String, Array[TraceValue], (Array[@numeric.NumericArray]) -> @numeric.NumericArray raise, description? : String) -> TraceValue raise
 pub fn[T : @numeric.NumericSource] Trace::input(Self, String, T) -> TraceValue raise @record.LogError
 

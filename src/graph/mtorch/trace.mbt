@@ -1,10 +1,10 @@
 ///|
 /// A single execution of a MoonBit model. Values from different executions
 /// cannot be mixed. An operator is recorded only after it succeeds.
-pub struct Trace {
-  priv recorded : Array[JitNode]
-  priv names : Map[String, Bool]
-  priv mut finished : Bool
+struct Trace {
+  recorded : Array[JitNode]
+  names : Map[String, Bool]
+  mut finished : Bool
 }
 
 ///|

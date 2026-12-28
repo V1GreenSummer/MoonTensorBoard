@@ -385,8 +385,8 @@ async fn run_background(
 
 ///|
 /// A scoped queue for pre-encoded bytes. No file header or TFRecord framing.
-pub struct AsyncByteWriter {
-  priv writer : SummaryWriter
+struct AsyncByteWriter {
+  writer : SummaryWriter
 }
 
 ///|

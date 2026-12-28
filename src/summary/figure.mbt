@@ -1,11 +1,11 @@
 ///|
 /// A host drawing surface. Rendering returns packed HWC RGB or RGBA pixels.
 /// The release callback runs at most once, after successful capture.
-pub struct Figure {
-  priv render : () -> NumericArray raise
-  priv release : () -> Unit
-  priv mut closed : Bool
-  priv mut last_draw : Int32
+struct Figure {
+  render : () -> NumericArray raise
+  release : () -> Unit
+  mut closed : Bool
+  mut last_draw : Int32
 }
 
 ///|

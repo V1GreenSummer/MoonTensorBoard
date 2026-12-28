@@ -337,11 +337,11 @@ fn SummaryWriter::grouped_history(self : SummaryWriter) -> Json {
 
 ///|
 /// Bare TFRecord stream without TensorBoard file header.
-pub struct RecordWriter {
-  priv buffer : Buffer
-  priv destination : @storage.Destination?
-  priv staging : String?
-  priv stream : EventWriter
+struct RecordWriter {
+  buffer : Buffer
+  destination : @storage.Destination?
+  staging : String?
+  stream : EventWriter
 }
 
 ///|
@@ -514,10 +514,10 @@ pub async fn with_record_writer(
 ///|
 /// Raw object writer for locally registered destinations.
 /// Unlike RecordWriter, this layer writes unframed bytes.
-pub struct ObjectWriter {
-  priv file : RecordWriter
-  priv bucket : String
-  priv key : String
+struct ObjectWriter {
+  file : RecordWriter
+  bucket : String
+  key : String
 }
 
 ///|

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "V1GreenSummer/moontensorboard/embedding"
 
 import {
@@ -39,9 +39,7 @@ pub async fn Projector::make_tsv(Self, Array[String]) -> Unit
 pub async fn Projector::maybe_upload_file(Self, String) -> Unit
 pub fn Projector::open(String, remote? : String) -> Self raise
 
-pub struct ProjectorMetadata {
-  // private fields
-}
+type ProjectorMetadata
 pub fn ProjectorMetadata::for_embedding(Array[@json.Json], header? : Array[@json.Json]) -> Self
 pub fn ProjectorMetadata::from_json(Array[@json.Json], header? : Array[@json.Json]) -> Self raise @record.LogError
 pub fn ProjectorMetadata::length(Self) -> Int32

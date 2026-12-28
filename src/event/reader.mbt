@@ -237,11 +237,11 @@ pub fn decode_event(raw : Bytes) -> Event raise LogError {
 
 ///|
 /// Read one checked record at a time. The offset only advances on success.
-pub struct EventReader {
-  priv file : @fs.File
-  priv mut pos : Int64
-  priv limit : Int32
-  priv mut closed : Bool
+struct EventReader {
+  file : @fs.File
+  mut pos : Int64
+  limit : Int32
+  mut closed : Bool
 }
 
 ///|

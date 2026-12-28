@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "V1GreenSummer/moontensorboard/summary"
 
 import {
@@ -17,9 +17,7 @@ pub fn figures_to_images(Array[Figure], close? : Bool) -> @numeric.NumericArray 
 // Errors
 
 // Types and methods
-pub struct Figure {
-  // private fields
-}
+type Figure
 pub fn Figure::close(Self) -> Unit
 pub fn Figure::create(() -> @numeric.NumericArray raise, release? : () -> Unit) -> Self
 pub fn Figure::figure_summary(Self, String, Bool, Bool) -> Summary raise

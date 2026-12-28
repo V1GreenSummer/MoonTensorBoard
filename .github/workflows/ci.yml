@@ -25,6 +25,8 @@ jobs:
       - name: Show toolchain and update registry
         run: |
           moon version --all
+          version=$(moonc -v | cut -d+ -f1 | sed "s/^v//;s/-/~/")
+          dpkg --compare-versions "$version" ge "1.0.0~rc3"
           moon update
 
       - name: Check

@@ -1,11 +1,11 @@
 ///|
 /// Typed rows for tensorboardX.embedding.make_tsv. Without a header each
 /// element is converted with str(). With a header each cell uses str().
-pub struct ProjectorMetadata {
-  priv deferred : (Array[Json], Array[Json]?)?
-  priv labels : Array[String]?
-  priv header : Array[String]?
-  priv rows : Array[Array[String]]?
+struct ProjectorMetadata {
+  deferred : (Array[Json], Array[Json]?)?
+  labels : Array[String]?
+  header : Array[String]?
+  rows : Array[Array[String]]?
 }
 
 ///|

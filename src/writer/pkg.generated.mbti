@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "V1GreenSummer/moontensorboard/writer"
 
 import {
@@ -40,9 +40,7 @@ pub async fn with_writer(String, async (SummaryWriter) -> Unit, max_queue? : Int
 // Errors
 
 // Types and methods
-pub struct AsyncByteWriter {
-  // private fields
-}
+type AsyncByteWriter
 pub async fn AsyncByteWriter::close(Self) -> Unit nocancel
 pub async fn AsyncByteWriter::flush(Self) -> Unit
 pub async fn AsyncByteWriter::write(Self, Bytes) -> Unit
@@ -98,18 +96,14 @@ pub async fn GlobalSummaryWriter::open(log_dir? : String, comment? : String, coa
 pub async fn GlobalSummaryWriter::shared(String) -> Self
 pub async fn GlobalSummaryWriter::start(@async.TaskGroup, log_dir? : String, comment? : String, max_queue? : Int32, flush_secs? : Double, coalesce_process? : Bool, write_to_disk? : Bool, filename_suffix? : String, purge_step? : Int64) -> Self
 
-pub struct ObjectWriter {
-  // private fields
-}
+type ObjectWriter
 pub fn ObjectWriter::bucket_and_path(Self) -> (String, String)
 pub async fn ObjectWriter::close(Self) -> Unit nocancel
 pub async fn ObjectWriter::create(String) -> Self
 pub async fn ObjectWriter::flush(Self) -> Unit
 pub async fn ObjectWriter::write(Self, Bytes) -> Unit
 
-pub struct RecordWriter {
-  // private fields
-}
+type RecordWriter
 pub async fn RecordWriter::close(Self) -> Unit nocancel
 pub async fn RecordWriter::create(String, overwrite? : Bool) -> Self
 pub async fn RecordWriter::flush(Self) -> Unit

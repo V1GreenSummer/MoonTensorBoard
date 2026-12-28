@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "V1GreenSummer/moontensorboard/event"
 
 import {
@@ -42,9 +42,7 @@ pub(all) enum EventData {
   MetaGraphDef(Bytes)
 }
 
-pub struct EventReader {
-  // private fields
-}
+type EventReader
 pub fn EventReader::close(Self) -> Unit
 pub async fn EventReader::next(Self, tail? : Bool) -> Event?
 pub async fn EventReader::next_record(Self, tail? : Bool) -> Bytes?
