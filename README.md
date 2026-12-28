@@ -13,7 +13,7 @@ MoonTensorBoard 将 [tensorboardX](https://github.com/lanpa/tensorboardX) 的训
 
 ## 快速开始
 
-当前源码使用 MoonBit Native，已在 Linux 上通过 `moon 0.1.20261207` 验证。编译需要本机 C 工具链。
+项目使用 MoonBit Native，已在 Linux 上使用 `moonc 1.0.0-rc3` 验证。编译需要本机 C 工具链。
 
 **安装到现有项目**
 
@@ -67,6 +67,10 @@ moon run src/cmd/inspect -- "$log" --tag train/loss --csv > loss.csv
 
 `--tag` 精确匹配标签，`--from` 和 `--to` 包含两端的步数，可单独使用。`--csv` 仅输出标量，列为 `step,tag,value,wall_time`。
 
+用 TensorBoard 打开 `runs`，在 Scalars 中查看 40 步训练的 `train/loss` 曲线。
+
+![MTorch 训练示例在 TensorBoard 中的损失曲线](src/examples/train/tensorboard.png)
+
 使用 [walkzzz/torch](https://github.com/walkzzz/torch.mbt) 0.1.159 时，在 `moon.pkg` 中额外导入 `"walkzzz/torch/nn" @mtnn` 和 `"walkzzz/torch/tensor" @mt`。
 
 下例记录模型计算图和输出分数。返回的张量保留梯度关系，可以继续反向传播。
@@ -93,4 +97,4 @@ async fn main {
 
 本项目采用 MIT 许可证，移植自 [tensorboardX](https://github.com/lanpa/tensorboardX)。
 
-第三方版权与许可声明见 [LICENSE](LICENSE) 和 [NOTICE](src/proto/NOTICE)。
+[MIT 许可证](LICENSE) · [图像算法声明](src/media/NOTICE) · [协议声明](src/proto/NOTICE)

@@ -1,5 +1,5 @@
 // RGB median cut for the adaptive GIF palette. References: Pillow 13.0.0
-// src/libImaging/Quant.c and QuantHeap.c. See LICENSE for attribution.
+// src/libImaging/Quant.c and QuantHeap.c. See src/media/NOTICE for attribution.
 
 ///|
 priv struct GifFrame {

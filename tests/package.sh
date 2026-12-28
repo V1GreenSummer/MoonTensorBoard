@@ -19,7 +19,7 @@ done
   cd "$stage/check/$name"
   test -z "$(find . -type f \( -name '*.py*' -o -name '*.so' -o -name '*.exe' \) -print)"
   test ! -e src/testsupport
-  test -s LICENSE && test -s src/proto/NOTICE && test -s src/proto/LICENSE-APACHE
+  test -s LICENSE && test -s src/media/NOTICE && test -s src/proto/NOTICE && test -s src/proto/LICENSE-APACHE
   mkdir src/cmd/readme
   sed "\|moonbitlang/core/env|d" src/examples/demo/moon.pkg > src/cmd/readme/base.pkg
   awk '/^```moonbit$/ {n++;inside=1;next} /^```$/ {inside=0} inside {print > ("src/cmd/readme/example" n ".txt")}' README.md
