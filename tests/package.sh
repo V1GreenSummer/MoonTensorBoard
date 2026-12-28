@@ -20,6 +20,9 @@ done
   test -z "$(find . -type f \( -name '*.py*' -o -name '*.so' -o -name '*.exe' \) -print)"
   test ! -e src/testsupport
   test -s LICENSE && test -s src/media/NOTICE && test -s src/proto/NOTICE && test -s src/proto/LICENSE-APACHE
+  for file in NOTICE LICENSE-UNICODE LICENSE-PYTHON; do
+    test -s "src/internal/textdata/$file"
+  done
   mkdir src/cmd/readme
   sed "\|moonbitlang/core/env|d" src/examples/demo/moon.pkg > src/cmd/readme/base.pkg
   awk '/^```moonbit$/ {n++;inside=1;next} /^```$/ {inside=0} inside {print > ("src/cmd/readme/example" n ".txt")}' README.md

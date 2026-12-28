@@ -18,7 +18,7 @@ MoonTensorBoard 将 [tensorboardX](https://github.com/lanpa/tensorboardX) 的训
 **安装到现有项目**
 
 ```sh
-moon add V1GreenSummer/moontensorboard@0.1.2
+moon add V1GreenSummer/moontensorboard@0.1.3
 ```
 
 **运行仓库示例**　在 MoonTensorBoard 仓库根目录运行以下命令，生成模拟训练日志并查看记录。
@@ -97,4 +97,4 @@ async fn main {
 
 本项目采用 MIT 许可证，移植自 [tensorboardX](https://github.com/lanpa/tensorboardX)。
 
-[MIT 许可证](LICENSE) · [图像算法声明](src/media/NOTICE) · [协议声明](src/proto/NOTICE)
+[MIT 许可证](LICENSE) · [图像算法声明](src/media/NOTICE) · [协议声明](src/proto/NOTICE) · [字符数据与字体声明](src/internal/textdata/NOTICE)
